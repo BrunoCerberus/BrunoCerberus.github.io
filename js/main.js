@@ -379,10 +379,14 @@
 
     /* ---------- Glass specular tracking ---------- */
     function setupGlassSpecular() {
+        // cache the pane's rect instead of measuring on every move: tilt writes a transform
+        // in the same event, so a fresh getBoundingClientRect forced a style + layout pass
+        var pane = null, r = null;
+        on(window, 'scroll', function () { r = null; }, { passive: true });
         on(doc, 'pointermove', function (e) {
             var g = e.target.closest && e.target.closest('.glass');
-            if (!g) return;
-            var r = g.getBoundingClientRect();
+            if (!g) { pane = null; return; }
+            if (g !== pane || !r) { pane = g; r = g.getBoundingClientRect(); }
             g.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
             g.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
         }, { passive: true });
@@ -568,7 +572,7 @@
     /* ---------- Main RAF loop (dirty-driven: idles when nothing moves) ---------- */
     var rafId = null;
     var scrollY = window.pageYOffset, lastScrollY = -1;
-    var lastPx = -1, lastPy = -1, dirty = true;
+    var lastPx = -1, lastPy = -1, dirty = true, lastFrame = performance.now();
     var nav = null, scrollProgress = null, envAurora = null, envStars = null;
 
     function kick() { if (!rafId) startRAF(); }
@@ -606,10 +610,14 @@
             }
             lastPx = pointer.x; lastPy = pointer.y;
             if (cursorLight && cursorHalo) {
-                lightPos.x = lerp(lightPos.x, pointer.x, 0.12);
-                lightPos.y = lerp(lightPos.y, pointer.y, 0.12);
-                haloPos.x = lerp(haloPos.x, pointer.x, 0.28);
-                haloPos.y = lerp(haloPos.y, pointer.y, 0.28);
+                // frame-rate independent easing; the halo stands in for the cursor, so it stays tight
+                var now = performance.now(), step = clamp((now - lastFrame) / 16.67, 0.5, 3);
+                lastFrame = now;
+                var kl = 1 - Math.pow(1 - 0.12, step), kh = 1 - Math.pow(1 - 0.6, step);
+                lightPos.x = lerp(lightPos.x, pointer.x, kl);
+                lightPos.y = lerp(lightPos.y, pointer.y, kl);
+                haloPos.x = lerp(haloPos.x, pointer.x, kh);
+                haloPos.y = lerp(haloPos.y, pointer.y, kh);
                 cursorLight.style.setProperty('--clx', lightPos.x + 'px');
                 cursorLight.style.setProperty('--cly', lightPos.y + 'px');
                 cursorHalo.style.setProperty('--hx', haloPos.x + 'px');
