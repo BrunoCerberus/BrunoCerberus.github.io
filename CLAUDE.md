@@ -61,6 +61,7 @@ A graphite void lit by one slow "breathing" aurora, with content floating as she
 - **Constellation links** — `drawConstellation()` loops over all `.constellation` containers (Education, Certifications), not a single hardcoded ID.
 - **Role typewriter** — cycles through roles in `#roleText` (Senior iOS & AI Engineer, on-device AI, local LLMs). The reduced-motion fallback string in `main.js` must match the first role.
 - Stats counter, FLIP nav pill, "Lens Calibration" loader, contact-form validation.
+- **Globe** (`setupGlobe`) — lazy-loads [cobe](https://github.com/shuding/cobe) 2.0.1 from jsDelivr via dynamic `import()` when `#globe` nears the viewport. It runs its own rAF only while on screen and the tab is visible (not the shared dirty loop), auto-rotates unless reduced motion, spins on horizontal drag with inertia (`touch-action: pan-y` keeps vertical page scroll), and re-colors on `data-theme` changes via a MutationObserver. Arcs go from Brazil to San Jose (PayPal), New York (Venmo) and Boston (WHOOP).
 
 ### Page Sections (01–09)
 Order in HTML: Hero → About → Experience → Skills → Selected Work → Education → Certifications → Writing → Location → Contact.
@@ -72,7 +73,7 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 - **Education** — 5 items in constellation grid (SVG dashed lines connect nodes).
 - **Certifications** — 2 cards, reuse of `.constellation` / `.edu` classes.
 - **Writing** — 3 article cards (1 featured spans full width), `.articles` grid matching project card pattern, links to dev.to.
-- **Location** — city info + interactive map window with iframe glass clip trick (see Gotchas).
+- **Location** — "World Citizen" copy + a glass window holding the 3D globe (`.globe-frame` / `.globe-stage` / `#globe`), with labels pinned by CSS anchor positioning.
 - **Contact** — info rows + validated form.
 
 ### Accessibility & graceful degradation
@@ -93,7 +94,8 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 - **Reveal `.is-in` must out-specify the hidden states.** The hidden states are `.js .reveal*` (specificity 0,2,0); a bare `.is-in` (0,1,0) loses, so the `transform` never resets and elements stay frozen at their initial offset. Reset with a matching-specificity selector (`.js .reveal*.is-in`), **not `!important`** — the pointer-tilt engine writes inline transforms on `[data-tilt]` reveal cards (stats/skills/projects/edu/certs) and an `!important` rule would clobber them.
 - **`.reveal-left` / `.reveal-right` translate horizontally** (`translateX(±48px)`), which overflows the viewport once the container padding is smaller than the offset. They're verticalized to `translateY` at ≤1024px (where the location/contact grids stack). If you add a horizontal reveal to a near-full-width element, verticalize it on mobile too.
 - **Grid items need `min-width: 0` to shrink below content.** A `1fr` track is `minmax(auto, 1fr)`; its `auto` floor is the item's min-content, so an item with an unbreakable row (e.g. icon + email) forces the track wider than the viewport on narrow screens. Set `min-width: 0` on the grid item (see `.contact-info`).
-- **A filtered iframe ignores an ancestor's rounded clip.** The map iframe paints on its own compositing layer (its `filter` forces this), so `overflow: hidden` plus `border-radius` on `.map-window` never clips its corners and the bottom two render square. Round and clip the iframe's direct wrapper (`.map-frame`) instead, with the radius set to the panel radius minus the 1px window border so it nests inside the frame.
+- **The globe stage must not be sized by its canvas.** cobe resizes the canvas to the stage on every ResizeObserver tick, so a content-sized stage (e.g. a grid item with `place-items: center`) feeds back and the canvas grows without bound. `.globe-stage` gets a definite `width: min(100%, 440px)`, `aspect-ratio: 1` and `contain: size`.
+- **cobe's label visibility vars are boolean-ish.** cobe 2.0.1 writes `--cobe-visible-<id>: N` on `:root` while a point faces the camera and removes it otherwise. `N` is not a number, so `opacity: var(--vis, 0)` resolves to the initial value (1) when visible and to the fallback 0 when hidden. Labels only render under `@supports (anchor-name: --a)`.
 
 ## Content source of truth
 - Copy must agree with Bruno's resume (years of experience, roles, skills). Don't add skills or claims the resume doesn't support.

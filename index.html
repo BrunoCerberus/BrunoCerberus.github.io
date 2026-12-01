@@ -815,12 +815,15 @@
                             </span>
                             <span class="map-title mono">Orbit — Planet Earth</span>
                         </div>
-                        <div class="map-frame">
-                            <iframe
-                                title="Map of Earth"
-                                src="https://www.openstreetmap.org/export/embed.html?bbox=-180%2C-85%2C180%2C85&amp;layer=mapnik"
-                                width="100%" height="420" style="border:0;" allowfullscreen=""
-                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="map-frame globe-frame">
+                            <div class="globe-stage">
+                                <canvas class="globe-canvas" id="globe" role="img" aria-label="3D globe with arcs from Brazil to San Jose, New York and Boston, the cities of teams I've shipped with remotely"></canvas>
+                                <span class="globe-label mono" data-id="home">Home base · Brazil</span>
+                                <span class="globe-label mono" data-id="paypal">PayPal · San Jose</span>
+                                <span class="globe-label mono" data-id="venmo">Venmo · New York</span>
+                                <span class="globe-label mono" data-id="whoop">WHOOP · Boston</span>
+                            </div>
+                            <span class="globe-hint mono" aria-hidden="true"><i class="fas fa-hand-pointer"></i> Drag to spin</span>
                         </div>
                     </div>
                 </div>

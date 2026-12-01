@@ -30,6 +30,7 @@
         setupTimeline();
         setupConstellation();
         setupContact();
+        setupGlobe();
         setTranslateZ();
         if (spatial) {
             setupCursor();
@@ -460,6 +461,108 @@
         doc.body.appendChild(t);
         requestAnimationFrame(function () { t.style.transform = 'translateX(0)'; });
         setTimeout(function () { t.style.transform = 'translateX(130%)'; setTimeout(function () { if (t.parentNode) t.remove(); }, 600); }, 4600);
+    }
+
+    /* ---------- Globe (cobe, lazy-loaded; its own RAF runs only while on screen) ---------- */
+    function setupGlobe() {
+        var canvas = $('#globe');
+        if (!canvas || !('IntersectionObserver' in window)) return;
+        var stage = canvas.parentElement;
+        var HOME = [-20.67, -40.5];
+        var CITIES = [
+            { id: 'paypal', location: [37.34, -121.89] },
+            { id: 'venmo', location: [40.71, -74.01] },
+            { id: 'whoop', location: [42.36, -71.06] }
+        ];
+        var globe = null, loading = false, visible = false, raf = 0, last = 0;
+        var phi = 4.71 + 35 * Math.PI / 180, theta = 0.25, vel = 0, drag = null;
+
+        function palette() {
+            var light = root.getAttribute('data-theme') === 'light';
+            var accent = light ? [0.2, 0.42, 0.85] : [0.5, 0.7, 1];
+            var ember = light ? [0.86, 0.45, 0.2] : [1, 0.7, 0.48];
+            return {
+                dark: light ? 0 : 1,
+                diffuse: light ? 1.4 : 1.2,
+                mapBrightness: light ? 5 : 7,
+                baseColor: light ? [0.93, 0.94, 0.97] : [0.3, 0.34, 0.45],
+                glowColor: light ? [0.8, 0.86, 0.97] : [0.3, 0.44, 0.8],
+                markerColor: accent,
+                arcColor: accent,
+                markers: [{ id: 'home', location: HOME, size: 0.06, color: ember }].concat(CITIES.map(function (c) {
+                    return { id: c.id, location: c.location, size: 0.04 };
+                }))
+            };
+        }
+
+        function frame(t) {
+            raf = 0;
+            var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+            last = t;
+            if (!drag) {
+                phi += (reduce ? 0 : 0.09 * dt) + vel;
+                vel *= 0.92;
+                if (Math.abs(vel) < 1e-4) vel = 0;
+            }
+            globe.update({ phi: phi, theta: theta });
+            if (visible && !doc.hidden && (!reduce || drag || vel)) raf = requestAnimationFrame(frame);
+            else last = 0;
+        }
+        function spin() { if (globe && !raf) raf = requestAnimationFrame(frame); }
+
+        function load() {
+            loading = true;
+            import('https://cdn.jsdelivr.net/npm/cobe@2.0.1/+esm').then(function (mod) {
+                var w = stage.clientWidth;
+                var opts = palette();
+                opts.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                opts.width = w; opts.height = w;
+                opts.phi = phi; opts.theta = theta;
+                opts.mapSamples = 16000; opts.scale = 1;
+                opts.arcs = CITIES.map(function (c) { return { from: HOME, to: c.location }; });
+                opts.arcWidth = 0.9; opts.arcHeight = 0.45; opts.markerElevation = 0.015;
+                globe = mod.default(canvas, opts);
+                canvas.classList.add('is-ready');
+                spin();
+                new ResizeObserver(function () {
+                    var size = stage.clientWidth;
+                    globe.update({ width: size, height: size });
+                    spin();
+                }).observe(stage);
+                new MutationObserver(function () { globe.update(palette()); spin(); })
+                    .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+            }).catch(function () { loading = false; });
+        }
+
+        new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            if (visible && !globe && !loading) load();
+            spin();
+        }, { rootMargin: '200px 0px' }).observe(stage);
+        on(doc, 'visibilitychange', spin);
+
+        on(canvas, 'pointerdown', function (e) {
+            drag = { x: e.clientX, phi: phi };
+            vel = 0;
+            canvas.setPointerCapture(e.pointerId);
+            canvas.classList.add('is-dragging');
+            spin();
+        });
+        on(canvas, 'pointermove', function (e) {
+            if (!drag) return;
+            var next = drag.phi + (e.clientX - drag.x) / 180;
+            vel = clamp(next - phi, -0.08, 0.08);
+            phi = next;
+        });
+        var release = function () {
+            if (!drag) return;
+            drag = null;
+            if (reduce) vel = 0;
+            canvas.classList.remove('is-dragging');
+            spin();
+        };
+        on(canvas, 'pointerup', release);
+        on(canvas, 'pointercancel', release);
     }
 
     /* ---------- Main RAF loop (dirty-driven: idles when nothing moves) ---------- */
