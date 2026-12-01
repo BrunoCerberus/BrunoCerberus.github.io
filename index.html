@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Bruno Mello — Senior iOS Engineer & AI Engineer with 8+ years crafting Swift, SwiftUI, Combine and Clean Architecture. Machine Learning for iOS · Vision Pro SDK.">
-    <meta name="keywords" content="iOS Developer, Swift, SwiftUI, Combine, RxSwift, Clean Architecture, AI, Machine Learning, Computer Vision, visionOS, Spatial Computing, Mobile Development">
+    <meta name="description" content="Bruno Mello, Senior iOS & AI Engineer with 9+ years in Swift, SwiftUI, Combine and Clean Architecture. On-device AI and local LLMs on Apple Silicon with llama.cpp and MLX.">
+    <meta name="keywords" content="iOS Engineer, AI Engineer, Swift, SwiftUI, Combine, RxSwift, Clean Architecture, On-device AI, Local LLMs, llama.cpp, MLX, Ollama, Apple Silicon, Core ML, Mobile Development">
     <meta name="author" content="Bruno Mello">
     <meta name="theme-color" content="#0E0F13">
     <meta name="color-scheme" content="dark light">
-    <meta property="og:title" content="Bruno Mello — Senior iOS Engineer & AI Engineer">
-    <meta property="og:description" content="8+ years crafting exceptional iOS experiences. Swift · SwiftUI · AI · Spatial Computing.">
+    <meta property="og:title" content="Bruno Mello — Senior iOS & AI Engineer">
+    <meta property="og:description" content="9+ years crafting iOS apps used by millions. Swift · SwiftUI · On-device AI · Local LLMs on Apple Silicon.">
     <meta property="og:type" content="website">
-    <title>Bruno Mello — Senior iOS Engineer & AI Engineer</title>
+    <title>Bruno Mello — Senior iOS & AI Engineer</title>
 
     <!-- Set theme + js flag before paint (avoids FOUC and JS-off blank page) -->
     <script>
@@ -96,7 +96,7 @@
         <div class="hero-grid container">
             <div class="hero-copy">
                 <p class="eyebrow reveal" data-d="0">
-                    <span class="eyebrow-dot"></span> Senior iOS Engineer & AI · Earth
+                    <span class="eyebrow-dot"></span> Senior iOS & AI Engineer · Earth
                 </p>
                 <h1 class="hero-name">
                     <span class="line-mask"><span class="line" data-line="0">Hello, I'm</span></span>
@@ -104,11 +104,11 @@
                 </h1>
                 <p class="hero-role"><span id="roleText"></span><span class="caret" aria-hidden="true"></span></p>
                 <p class="hero-desc reveal" data-d="1">
-                    Crafting exceptional mobile experiences with <strong>8+ years</strong> in
+                    Crafting exceptional mobile experiences with <strong>9+ years</strong> in
                     <strong>Swift</strong>, <strong>SwiftUI</strong>, and Clean Architecture —
                     building scalable, performant apps for <strong>PayPal</strong>, <strong>WHOOP</strong>
-                    and <strong>Venmo</strong>. Integrating AI &amp; machine learning into iOS, now reaching
-                    into <strong>Spatial Computing</strong> and <strong>Apple Intelligence</strong>.
+                    and <strong>Venmo</strong>. Now bringing <strong>on-device AI</strong> to iOS and running
+                    <strong>local LLMs on Apple Silicon</strong> with llama.cpp and MLX.
                 </p>
                 <div class="hero-cta reveal" data-d="2">
                     <a href="#contact" class="btn btn-accent" data-magnetic>
@@ -127,18 +127,20 @@
                         <span class="code-bead"></span>
                         <span class="code-bead"></span>
                         <span class="code-bead"></span>
-                        <span class="code-file">PortfolioView.swift</span>
+                        <span class="code-file">SummaryView.swift</span>
                     </div>
                     <pre class="code-body tz" data-tz="8"><code><span class="ln"><span class="c-key">import</span> <span class="c-type">SwiftUI</span></span>
 <span class="ln"></span>
-<span class="ln"><span class="c-key">struct</span> <span class="c-cls">PortfolioView</span>: <span class="c-type">View</span> {</span>
+<span class="ln"><span class="c-key">struct</span> <span class="c-cls">SummaryView</span>: <span class="c-type">View</span> {</span>
+<span class="ln">  @<span class="c-type">State</span> <span class="c-key">var</span> <span class="c-prop">text</span> = <span class="c-str">""</span></span>
+<span class="ln"></span>
 <span class="ln">  <span class="c-key">var</span> <span class="c-prop">body</span>: <span class="c-key">some</span> <span class="c-type">View</span> {</span>
-<span class="ln">    <span class="c-type">VStack</span>(spacing: <span class="c-num">16</span>) {</span>
-<span class="ln">      <span class="c-type">Text</span>(<span class="c-str">"Hello, World!"</span>)</span>
-<span class="ln">        .<span class="c-fn">font</span>(.<span class="c-prop">largeTitle</span>)</span>
-<span class="ln">      <span class="c-type">Spacer</span>()</span>
-<span class="ln">    }</span>
-<span class="ln">    .<span class="c-fn">animation</span>(.<span class="c-prop">spring</span>())</span>
+<span class="ln">    <span class="c-type">Text</span>(<span class="c-prop">text</span>)</span>
+<span class="ln">      .<span class="c-fn">task</span> {</span>
+<span class="ln">        <span class="c-key">for await</span> token <span class="c-key">in</span> <span class="c-fn">llm</span>(prompt) {</span>
+<span class="ln">          <span class="c-prop">text</span> += token</span>
+<span class="ln">        }</span>
+<span class="ln">      }</span>
 <span class="ln">  }</span>
 <span class="ln">}</span></code></pre>
                 </div>
@@ -161,27 +163,31 @@
             <div class="about-grid">
                 <div class="about-bio">
                     <p class="reveal" data-d="0">
-                        I'm a Senior iOS Engineer with over <strong>8 years</strong> building apps that are
+                        I'm a Senior iOS Engineer with over <strong>9 years</strong> building apps that are
                         fast, reliable and a pleasure to use. I started in <strong>Objective-C</strong>,
-                        quickly embraced <strong>Swift</strong> and <strong>SwiftUI</strong>, and I'm now
-                        diving into <strong>Spatial Programming on Vision Pro</strong> and integrating
-                        <strong>AI / Machine Learning</strong> into native iOS workflows. I'm passionate about
-                        clean architecture, reactive programming, and delivering pixel-perfect UX — and I'm
-                        looking to scale my impact as an <strong>iOS Architect</strong>.
+                        quickly embraced <strong>Swift</strong> and <strong>SwiftUI</strong>, and I'm passionate
+                        about clean architecture, reactive programming, and delivering pixel-perfect UX.
                     </p>
                     <p class="reveal" data-d="1">
+                        Lately I've been going deep on <strong>on-device AI</strong>. My side project
+                        <strong>Pulse</strong> summarizes news with <strong>Gemma 3 1B</strong> running entirely
+                        on the iPhone through <strong>llama.cpp</strong>, and a local model on
+                        <strong>MLX</strong> has been my daily coding assistant for over a year. No cloud,
+                        no API keys, full privacy.
+                    </p>
+                    <p class="reveal" data-d="2">
                         I've designed scalable architectures — <strong>MVVM</strong>, <strong>VIPER</strong>,
                         <strong>TCA</strong> — and lean on <strong>Combine</strong> and <strong>RxSwift</strong>
                         to keep apps testable, modular and decoupled.
                     </p>
-                    <p class="reveal" data-d="2">
+                    <p class="reveal" data-d="3">
                         Whether integrating APIs, squeezing out performance, or shaping clean, maintainable
                         code, I enjoy every step of building products people genuinely love.
                     </p>
                 </div>
                 <div class="about-stats">
                     <div class="stat glass glass--card reveal-scale" data-d="0" data-tilt data-tilt-max="5" data-focus-group="stats">
-                        <div class="stat-num" data-count="8" data-suffix="+">0+</div>
+                        <div class="stat-num" data-count="9" data-suffix="+">0+</div>
                         <div class="stat-label">Years crafting iOS</div>
                     </div>
                     <div class="stat glass glass--card reveal-scale" data-d="1" data-tilt data-tilt-max="5" data-focus-group="stats">
@@ -434,6 +440,20 @@
 
             <div class="skills-grid">
                 <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
+                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-brain" aria-hidden="true"></i></span> AI &amp; Machine Learning</h3>
+                    <div class="chips">
+                        <span class="chip chip--ember glass glass--thin"><i class="fas fa-microchip" aria-hidden="true"></i> On-device LLMs</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-terminal" aria-hidden="true"></i> llama.cpp</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-bolt" aria-hidden="true"></i> MLX</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-server" aria-hidden="true"></i> Ollama</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-desktop" aria-hidden="true"></i> LM Studio</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-eye" aria-hidden="true"></i> Core ML</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-shapes" aria-hidden="true"></i> Vision</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-robot" aria-hidden="true"></i> Agentic coding</span>
+                    </div>
+                </div>
+
+                <div class="skill-cat glass glass--card reveal" data-d="1" data-tilt data-tilt-max="5">
                     <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-code" aria-hidden="true"></i></span> Languages</h3>
                     <div class="chips">
                         <span class="chip glass glass--thin"><i class="fab fa-swift" aria-hidden="true"></i> Swift</span>
@@ -443,18 +463,18 @@
                     </div>
                 </div>
 
-                <div class="skill-cat glass glass--card reveal" data-d="1" data-tilt data-tilt-max="5">
+                <div class="skill-cat glass glass--card reveal" data-d="2" data-tilt data-tilt-max="5">
                     <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span> iOS Frameworks</h3>
                     <div class="chips">
                         <span class="chip glass glass--thin"><i class="fas fa-paint-brush" aria-hidden="true"></i> SwiftUI</span>
                         <span class="chip glass glass--thin"><i class="fas fa-window-maximize" aria-hidden="true"></i> UIKit</span>
                         <span class="chip glass glass--thin"><i class="fas fa-link" aria-hidden="true"></i> Combine</span>
                         <span class="chip glass glass--thin"><i class="fas fa-bolt" aria-hidden="true"></i> RxSwift</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-eye" aria-hidden="true"></i> Vision Pro SDK</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> App Intents</span>
                     </div>
                 </div>
 
-                <div class="skill-cat glass glass--card reveal" data-d="2" data-tilt data-tilt-max="5">
+                <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
                     <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-sitemap" aria-hidden="true"></i></span> Architecture</h3>
                     <div class="chips">
                         <span class="chip glass glass--thin"><i class="fas fa-layer-group" aria-hidden="true"></i> MVVM</span>
@@ -464,23 +484,24 @@
                     </div>
                 </div>
 
-                <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
+                <div class="skill-cat glass glass--card reveal" data-d="1" data-tilt data-tilt-max="5">
                     <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-database" aria-hidden="true"></i></span> Data &amp; Backend</h3>
                     <div class="chips">
                         <span class="chip glass glass--thin"><i class="fas fa-cloud" aria-hidden="true"></i> REST APIs</span>
                         <span class="chip glass glass--thin"><i class="fas fa-exchange-alt" aria-hidden="true"></i> gRPC</span>
                         <span class="chip glass glass--thin"><i class="fas fa-fire" aria-hidden="true"></i> Firebase</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-database" aria-hidden="true"></i> CoreData</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-book" aria-hidden="true"></i> Core Data (GRDB)</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-database" aria-hidden="true"></i> Core Data</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-book" aria-hidden="true"></i> GRDB</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> CloudKit</span>
                     </div>
                 </div>
 
-                <div class="skill-cat glass glass--card reveal" data-d="1" data-tilt data-tilt-max="5">
+                <div class="skill-cat glass glass--card reveal" data-d="2" data-tilt data-tilt-max="5">
                     <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-toolbox" aria-hidden="true"></i></span> Tooling &amp; DevOps</h3>
                     <div class="chips">
                         <span class="chip glass glass--thin"><i class="fab fa-github" aria-hidden="true"></i> GitHub</span>
                         <span class="chip glass glass--thin"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> Xcode Cloud</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cloud" aria-hidden="true"></i> Xcode Cloud CI/CD</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-gears" aria-hidden="true"></i> Buildkite</span>
                         <span class="chip glass glass--thin"><i class="fas fa-rocket" aria-hidden="true"></i> Fastlane</span>
                         <span class="chip glass glass--thin"><i class="fas fa-box" aria-hidden="true"></i> SPM</span>
                         <span class="chip glass glass--thin"><i class="fas fa-cube" aria-hidden="true"></i> CocoaPods</span>
@@ -488,7 +509,7 @@
                     </div>
                 </div>
 
-                <div class="skill-cat glass glass--card reveal" data-d="2" data-tilt data-tilt-max="5">
+                <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
                     <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-chart-line" aria-hidden="true"></i></span> Testing &amp; Analytics</h3>
                     <div class="chips">
                         <span class="chip glass glass--thin"><i class="fas fa-vial" aria-hidden="true"></i> Unit Testing</span>
@@ -498,17 +519,6 @@
                         <span class="chip glass glass--thin"><i class="fas fa-bug" aria-hidden="true"></i> Bugsnag</span>
                         <span class="chip glass glass--thin"><i class="fas fa-chart-bar" aria-hidden="true"></i> Firebase Analytics</span>
                         <span class="chip glass glass--thin"><i class="fas fa-chart-pie" aria-hidden="true"></i> Google Analytics</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-brain" aria-hidden="true"></i></span> AI &amp; Machine Learning</h3>
-                    <div class="chips">
-                        <span class="chip chip--ember glass glass--thin"><i class="fas fa-robot" aria-hidden="true"></i> AI Engineer</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-comments" aria-hidden="true"></i> Anthropic Claude</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-eye" aria-hidden="true"></i> Core ML</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-shapes" aria-hidden="true"></i> Vision</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-wave-square" aria-hidden="true"></i> Core ML Tools</span>
                     </div>
                 </div>
 
@@ -544,11 +554,30 @@
         <div class="container">
             <header class="section-head reveal">
                 <p class="eyebrow"><span class="eyebrow-dot"></span> 04 — Selected Work</p>
-                <h2 class="section-title">Apps in millions of pockets</h2>
+                <h2 class="section-title">From millions of pockets to on&#8209;device&nbsp;AI</h2>
             </header>
 
             <div class="projects">
                 <article class="project project--featured glass glass--thick reveal" data-d="0" data-tilt data-tilt-max="5" data-hue="cyan" data-focus-group="proj">
+                    <div class="project-badge glass-well tz" data-tz="40">
+                        <span class="project-mark">Pulse</span>
+                    </div>
+                    <div class="project-body tz" data-tz="8">
+                        <div class="project-tags">
+                            <span class="chip glass glass--thin">On-device AI</span>
+                            <span class="chip glass glass--thin">llama.cpp</span>
+                            <span class="chip glass glass--thin">SwiftUI</span>
+                            <span class="chip glass glass--thin">Combine</span>
+                        </div>
+                        <h3 class="project-title">Pulse</h3>
+                        <p>My iOS news app that summarizes articles and builds a daily digest with Gemma 3 1B running entirely on the device through llama.cpp, using my fork of swift-llama-cpp. SwiftUI and Combine with unidirectional data flow and Clean Architecture, CloudKit sync, widgets and App Intents, backed by a small Go service on Supabase.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/BrunoCerberus/Pulse" target="_blank" rel="noopener noreferrer" class="project-link" data-magnetic><i class="fab fa-github" aria-hidden="true"></i> View code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project glass glass--card reveal" data-d="1" data-tilt data-tilt-max="6" data-hue="ice" data-focus-group="proj">
                     <div class="project-badge glass-well tz" data-tz="40">
                         <span class="project-mark">Venmo</span>
                     </div>
@@ -566,7 +595,7 @@
                     </div>
                 </article>
 
-                <article class="project glass glass--card reveal" data-d="1" data-tilt data-tilt-max="6" data-hue="violet" data-focus-group="proj">
+                <article class="project glass glass--card reveal" data-d="2" data-tilt data-tilt-max="6" data-hue="violet" data-focus-group="proj">
                     <div class="project-badge glass-well tz" data-tz="40">
                         <span class="project-mark">WHOOP</span>
                     </div>
@@ -584,7 +613,7 @@
                     </div>
                 </article>
 
-                <article class="project glass glass--card reveal" data-d="2" data-tilt data-tilt-max="6" data-hue="ember" data-focus-group="proj">
+                <article class="project glass glass--card reveal" data-d="1" data-tilt data-tilt-max="6" data-hue="ember" data-focus-group="proj">
                     <div class="project-badge glass-well tz" data-tz="40">
                         <span class="project-mark">Klever</span>
                     </div>
@@ -602,7 +631,7 @@
                     </div>
                 </article>
 
-                <article class="project glass glass--card reveal" data-d="3" data-tilt data-tilt-max="6" data-hue="ice" data-focus-group="proj">
+                <article class="project glass glass--card reveal" data-d="2" data-tilt data-tilt-max="6" data-hue="ice" data-focus-group="proj">
                     <div class="project-badge glass-well tz" data-tz="40">
                         <span class="project-mark">Glance</span>
                     </div>
@@ -706,7 +735,7 @@
                 <article class="article article--featured glass glass--thick reveal" data-d="0" data-tilt data-tilt-max="5">
                     <div class="article-header">
                         <span class="article-platform glass-well tz" data-tz="40"><i class="fas fa-terminal" aria-hidden="true"></i> DEV.to</span>
-                        <span class="article-date mono">May 2026</span>
+                        <span class="article-date mono">May 2026 · updated Aug</span>
                     </div>
                     <h3 class="article-title">Running a Fully-Local AI Agent on a Mac Studio — OpenClaw + Ollama + MLX</h3>
                     <p>A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon — zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).</p>
@@ -722,10 +751,10 @@
                 <article class="article glass glass--card reveal" data-d="1" data-tilt data-tilt-max="6">
                     <div class="article-header">
                         <span class="article-platform glass-well tz" data-tz="40"><i class="fas fa-terminal" aria-hidden="true"></i> DEV.to</span>
-                        <span class="article-date mono">2026</span>
+                        <span class="article-date mono">Feb 2026 · updated Aug</span>
                     </div>
                     <h3 class="article-title">Running Local LLMs as Your AI Coding Assistant on Apple Silicon</h3>
-                    <p>How to set up and run local language models on Apple Silicon as a daily AI pairing partner for Swift development — no cloud, no API keys, full privacy.</p>
+                    <p>Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.</p>
                     <div class="article-tags">
                         <span class="chip glass glass--thin"><i class="fas fa-robot" aria-hidden="true"></i> AI Coding</span>
                         <span class="chip glass glass--thin"><i class="fab fa-apple" aria-hidden="true"></i> Apple Silicon</span>
@@ -737,14 +766,14 @@
                 <article class="article glass glass--card reveal" data-d="2" data-tilt data-tilt-max="6">
                     <div class="article-header">
                         <span class="article-platform glass-well tz" data-tz="40"><i class="fas fa-terminal" aria-hidden="true"></i> DEV.to</span>
-                        <span class="article-date mono">2026</span>
+                        <span class="article-date mono">Dec 2025</span>
                     </div>
                     <h3 class="article-title">Unidirectional Data Flow Architecture in SwiftUI</h3>
-                    <p>A practical guide to building clean, testable SwiftUI apps using unidirectional data flow — leveraging TCA principles, reducer patterns and predictable state management.</p>
+                    <p>A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.</p>
                     <div class="article-tags">
                         <span class="chip glass glass--thin"><i class="fab fa-apple" aria-hidden="true"></i> SwiftUI</span>
                         <span class="chip glass glass--thin"><i class="fas fa-sitemap" aria-hidden="true"></i> Architecture</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cubes" aria-hidden="true"></i> TCA</span>
+                        <span class="chip glass glass--thin"><i class="fas fa-cubes" aria-hidden="true"></i> Combine</span>
                     </div>
                     <a href="https://dev.to/brunocerberus/unidirectional-data-flow-architecture-in-swiftui-5cpp" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Read article</a>
                 </article>
@@ -805,7 +834,7 @@
             <header class="section-head reveal">
                 <p class="eyebrow"><span class="eyebrow-dot"></span> 09 — Contact</p>
                 <h2 class="section-title">Let's build something</h2>
-                <p class="section-sub">Have a project, a role, or a spatial idea? My inbox is open.</p>
+                <p class="section-sub">Have a project, a role, or an AI idea? My inbox is open.</p>
             </header>
 
             <div class="contact-grid">

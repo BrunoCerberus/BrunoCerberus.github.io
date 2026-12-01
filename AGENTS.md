@@ -4,7 +4,7 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## Project Overview
 
-This is a personal portfolio website for Bruno Mello, a Senior iOS Engineer. It's a static site hosted on GitHub Pages at `brunocerberus.github.io`. The design language is **GRAPHITE AURORA** — a dark-first visionOS / Spatial-Glass aesthetic.
+This is a personal portfolio website for Bruno Mello, a Senior iOS & AI Engineer (on-device AI, local LLMs on Apple Silicon). It's a static site hosted on GitHub Pages at `brunocerberus.github.io`. The design language is **GRAPHITE AURORA** — a dark-first visionOS / Spatial-Glass aesthetic.
 
 ## Tech Stack
 
@@ -59,16 +59,16 @@ A graphite void lit by one slow "breathing" aurora, with content floating as she
 - **Scroll-linked timeline pour:** `#timelineFill` height + `.tl-item.lit`; current role is `.is-now` (ember beacon).
 - **Reveal on scroll:** `.reveal` / `.reveal-left` / `.reveal-right` / `.reveal-scale` → `.is-in` via `IntersectionObserver` (staggered by `data-d`).
 - **Constellation links** — `drawConstellation()` loops over all `.constellation` containers (Education, Certifications), not a single hardcoded ID.
-- **Role typewriter** — cycles through roles in `#roleText`, updated to include "AI Engineer" and related titles.
+- **Role typewriter** — cycles through roles in `#roleText` (Senior iOS & AI Engineer, on-device AI, local LLMs). The reduced-motion fallback string in `main.js` must match the first role.
 - Stats counter, FLIP nav pill, "Lens Calibration" loader, contact-form validation.
 
 ### Page Sections (01–09)
 Order in HTML: Hero → About → Experience → Skills → Selected Work → Education → Certifications → Writing → Location → Contact.
-- **Hero** — eyebrow, animated name, role typewriter, description, CTAs, code panel.
+- **Hero** — eyebrow, animated name, role typewriter, description, CTAs, code panel (`SummaryView.swift`, an illustrative on-device LLM streaming snippet).
 - **About** — bio copy + 3 stat cards with animated counters.
 - **Experience** — vertical timeline (`#timeline` + `#timelineFill`), 10 roles, ember beacon on current role. Bullets are enriched (~7-11 per role).
-- **Skills** — 9 categories of chips (Languages, iOS Frameworks, Architecture, Data & Backend, Tooling & DevOps, Testing & Analytics, AI & ML, Services & APIs, Design & Patterns).
-- **Selected Work** — 4 project cards (1 featured + 3 standard), glass-morphism, tilt.
+- **Skills** — 9 categories of chips, AI & ML first (AI & ML, Languages, iOS Frameworks, Architecture, Data & Backend, Tooling & DevOps, Testing & Analytics, Services & APIs, Design & Patterns). `data-d` staggers 0,1,2 per row.
+- **Selected Work** — 5 project cards: Pulse featured (on-device LLM side project, links to GitHub) + Venmo, WHOOP, Klever, Glance in a 2×2 grid, glass-morphism, tilt.
 - **Education** — 5 items in constellation grid (SVG dashed lines connect nodes).
 - **Certifications** — 2 cards, reuse of `.constellation` / `.edu` classes.
 - **Writing** — 3 article cards (1 featured spans full width), `.articles` grid matching project card pattern, links to dev.to.
@@ -94,3 +94,6 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 - **`.reveal-left` / `.reveal-right` translate horizontally** (`translateX(±48px)`), which overflows the viewport once the container padding is smaller than the offset. They're verticalized to `translateY` at ≤1024px (where the location/contact grids stack). If you add a horizontal reveal to a near-full-width element, verticalize it on mobile too.
 - **Grid items need `min-width: 0` to shrink below content.** A `1fr` track is `minmax(auto, 1fr)`; its `auto` floor is the item's min-content, so an item with an unbreakable row (e.g. icon + email) forces the track wider than the viewport on narrow screens. Set `min-width: 0` on the grid item (see `.contact-info`).
 - **A filtered iframe ignores an ancestor's rounded clip.** The map iframe paints on its own compositing layer (its `filter` forces this), so `overflow: hidden` plus `border-radius` on `.map-window` never clips its corners and the bottom two render square. Round and clip the iframe's direct wrapper (`.map-frame`) instead, with the radius set to the panel radius minus the 1px window border so it nests inside the frame.
+
+## Content source of truth
+- Copy must agree with Bruno's resume (years of experience, roles, skills). Don't add skills or claims the resume doesn't support.

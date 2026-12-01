@@ -38,7 +38,7 @@
             setupRackFocus();
             setupGlassSpecular();
         }
-        if (!reduce) setupTypewriter(); else $('#roleText').textContent = 'Senior iOS Engineer & AI';
+        if (!reduce) setupTypewriter(); else $('#roleText').textContent = 'Senior iOS & AI Engineer';
         startRAF();
         on(window, 'scroll', kick, { passive: true });
         on(window, 'resize', function () { dirty = true; kick(); }, { passive: true });
@@ -391,7 +391,7 @@
     function setupTypewriter() {
         var el = $('#roleText');
         if (!el) return;
-        var roles = ['Senior iOS Engineer & AI', 'Swift, SwiftUI & Vision Pro developer', 'Spatial computing explorer', 'AI + Machine Learning practitioner', 'Clean Architecture advocate'];
+        var roles = ['Senior iOS & AI Engineer', 'On-device AI engineer', 'Local LLMs on Apple Silicon', 'Swift & SwiftUI craftsman', 'Clean Architecture advocate'];
         var ri = 0, ci = 0, deleting = false;
         function tick() {
             var word = roles[ri];
@@ -530,6 +530,6 @@
     // Console signature
     try {
         console.log('%c GRAPHITE AURORA ', 'background:linear-gradient(135deg,#7FB2FF,#5BE9FF);color:#06070A;font-weight:700;padding:8px 16px;border-radius:8px;font-size:13px;');
-        console.log('%cBruno Mello · Senior iOS Engineer → Spatial Computing', 'color:#9AA4B2;font-size:12px;');
+        console.log('%cBruno Mello · Senior iOS & AI Engineer', 'color:#9AA4B2;font-size:12px;');
     } catch (e) {}
 })();
