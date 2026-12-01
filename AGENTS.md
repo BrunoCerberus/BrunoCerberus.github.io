@@ -98,5 +98,10 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 - **The globe stage must not be sized by its canvas.** cobe resizes the canvas to the stage on every ResizeObserver tick, so a content-sized stage (e.g. a grid item with `place-items: center`) feeds back and the canvas grows without bound. `.globe-stage` gets a definite `width: min(100%, 440px)`, `aspect-ratio: 1` and `contain: size`.
 - **cobe's label visibility vars are boolean-ish.** cobe 2.0.1 writes `--cobe-visible-<id>: N` on `:root` while a point faces the camera and removes it otherwise. `N` is not a number, so `opacity: var(--vis, 0)` resolves to the initial value (1) when visible and to the fallback 0 when hidden. Labels only render under `@supports (anchor-name: --a)`.
 
+## SEO
+- `<head>` carries a JSON-LD `ProfilePage` + `Person` block (job title, `knowsAbout`, `sameAs` profiles), canonical URL, Open Graph and Twitter card tags. Keep them in sync with the visible copy (title, years, skills) whenever those change.
+- `robots.txt` blocks `CLAUDE.md` / `AGENTS.md` from crawling and points to `sitemap.xml`. Bump the sitemap `<lastmod>` and the JSON-LD `dateModified` when content changes.
+- `images/social.jpg` (600px JPEG of the avatar) is the link-preview image. Don't point `og:image` at the 3 MB `avatar.png`.
+
 ## Content source of truth
 - Copy must agree with Bruno's resume (years of experience, roles, skills). Don't add skills or claims the resume doesn't support.

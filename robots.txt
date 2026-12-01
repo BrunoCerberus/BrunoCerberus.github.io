@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /CLAUDE.md
+Disallow: /AGENTS.md
+
+Sitemap: https://brunocerberus.github.io/sitemap.xml
