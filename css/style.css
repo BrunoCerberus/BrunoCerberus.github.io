@@ -646,15 +646,15 @@ img { display: block; max-width: 100%; }
    ============================================================ */
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s5); perspective: 1300px; }
 .project { position: relative; transform-style: preserve-3d; display: flex; flex-direction: column; }
-.project--featured { grid-column: 1 / -1; flex-direction: row; align-items: stretch; gap: var(--s6); padding: var(--s6); }
-.project--featured .project-badge { flex: 0 0 42%; min-height: 260px; }
-.project--featured .project-body { flex: 1; padding: var(--s4) var(--s4) var(--s4) 0; }
+.project--featured, .project--wide { grid-column: 1 / -1; flex-direction: row; align-items: stretch; gap: var(--s6); padding: var(--s6); }
+.project--featured .project-badge, .project--wide .project-badge { flex: 0 0 42%; min-height: 260px; }
+.project--featured .project-body, .project--wide .project-body { flex: 1; padding: var(--s4) var(--s4) var(--s4) 0; }
 
 .project-badge {
     position: relative; min-height: 180px; display: grid; place-items: center; margin: var(--s5); margin-bottom: 0;
     overflow: hidden;
 }
-.project--featured .project-badge { margin: 0; }
+.project--featured .project-badge, .project--wide .project-badge { margin: 0; }
 .project-badge::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 120% at 30% 20%, var(--hue-glow, var(--glow-cyan)), transparent 60%); opacity: .9; }
 .project-mark { position: relative; z-index: 1; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.02em; color: var(--text-primary); text-shadow: 0 2px 20px rgba(0,0,0,.4); }
 .project-body { padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
@@ -863,8 +863,8 @@ body.pointer-active .globe-canvas { cursor: none; }
     .about-stats { flex-direction: column; }
     .skills-grid { grid-template-columns: 1fr; }
     .projects { grid-template-columns: 1fr; }
-    .project--featured { flex-direction: column; }
-    .project--featured .project-badge { min-height: 200px; }
+    .project--featured, .project--wide { flex-direction: column; }
+    .project--featured .project-badge, .project--wide .project-badge { min-height: 200px; }
     .articles { grid-template-columns: 1fr; }
     .article--featured { flex-direction: column; }
     .constellation { grid-template-columns: repeat(2, 1fr); }

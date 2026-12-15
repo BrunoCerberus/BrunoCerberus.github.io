@@ -69,7 +69,7 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 - **About** — bio copy + 3 stat cards with animated counters.
 - **Experience** — vertical timeline (`#timeline` + `#timelineFill`), 10 roles, ember beacon on current role. Bullets are enriched (~7-11 per role).
 - **Skills** — 9 categories of chips, AI & ML first (AI & ML, Languages, iOS Frameworks, Architecture, Data & Backend, Tooling & DevOps, Testing & Analytics, Services & APIs, Design & Patterns). `data-d` staggers 0,1,2 per row.
-- **Selected Work** — 5 project cards: Pulse featured (on-device LLM side project, links to GitHub) + Venmo, WHOOP, Klever, Glance in a 2×2 grid, glass-morphism, tilt.
+- **Selected Work** — 4 project cards: Pulse featured (on-device LLM side project, links to GitHub), Venmo and WHOOP side by side, Klever full width (`.project--wide` reuses the featured row layout), glass-morphism, tilt.
 - **Education** — 5 items in constellation grid (SVG dashed lines connect nodes).
 - **Certifications** — 2 cards, reuse of `.constellation` / `.edu` classes.
 - **Writing** — 3 article cards (1 featured spans full width), `.articles` grid matching project card pattern, links to dev.to.
