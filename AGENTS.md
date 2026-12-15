@@ -72,7 +72,8 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 - **Selected Work** — 4 project cards: Pulse featured (on-device LLM side project, links to GitHub), Venmo and WHOOP side by side, Klever full width (`.project--wide` reuses the featured row layout), glass-morphism, tilt.
 - **Education** — 5 items in constellation grid (SVG dashed lines connect nodes).
 - **Certifications** — 2 cards, reuse of `.constellation` / `.edu` classes.
-- **Writing** — 3 article cards (1 featured spans full width), `.articles` grid matching project card pattern, links to dev.to.
+- **Writing** — 3 article cards (1 featured spans full width), `.articles` grid matching project card pattern, linking to the article pages under `writing/<slug>/`.
+- **Article pages** (`writing/<slug>/index.html`) — static copies of the dev.to posts with their own canonical URL, `BlogPosting` JSON-LD and the lightweight `css/article.css` (no motion engine). The dev.to posts point their canonical URL back here, so add new posts the same way and list each in `sitemap.xml`.
 - **Location** — "World Citizen" copy + a glass window holding the 3D globe (`.globe-frame` / `.globe-stage` / `#globe`), with labels pinned by CSS anchor positioning.
 - **Contact** — info rows + validated form.
 
@@ -101,7 +102,7 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 ## SEO
 - `<head>` carries a JSON-LD `ProfilePage` + `Person` block (job title, `knowsAbout`, `sameAs` profiles), canonical URL, Open Graph and Twitter card tags. Keep them in sync with the visible copy (title, years, skills) whenever those change.
 - `robots.txt` blocks `CLAUDE.md` / `AGENTS.md` from crawling and points to `sitemap.xml`. Bump the sitemap `<lastmod>` and the JSON-LD `dateModified` when content changes.
-- `images/social.jpg` (600px JPEG of the avatar) is the link-preview image. Don't point `og:image` at the 3 MB `avatar.png`.
+- `images/social.jpg` (600px JPEG of the avatar) is the link-preview image. Don't point `og:image` at the 3 MB `avatar.png`. The nav and article bar use `images/avatar-72.png`; `avatar.png` is only the source.
 
 ## Content source of truth
 - Copy must agree with Bruno's resume (years of experience, roles, skills). Don't add skills or claims the resume doesn't support.

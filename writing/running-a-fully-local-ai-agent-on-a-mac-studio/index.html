@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX | Bruno Mello</title>
+    <meta name="description" content="A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon, with zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).">
+    <meta name="author" content="Bruno Mello">
+    <meta name="theme-color" content="#0E0F13">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://brunocerberus.github.io/writing/running-a-fully-local-ai-agent-on-a-mac-studio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX">
+    <meta property="og:description" content="A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon, with zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).">
+    <meta property="og:url" content="https://brunocerberus.github.io/writing/running-a-fully-local-ai-agent-on-a-mac-studio/">
+    <meta property="og:site_name" content="Bruno Mello">
+    <meta property="og:image" content="https://brunocerberus.github.io/images/writing/local-ai-agent-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="525">
+    <meta property="article:published_time" content="2026-05-22T06:18:31Z">
+    <meta property="article:modified_time" content="2026-08-28T04:45:46Z">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX">
+    <meta name="twitter:description" content="A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon, with zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).">
+    <meta name="twitter:image" content="https://brunocerberus.github.io/images/writing/local-ai-agent-cover.jpg">
+    <link rel="icon" href="/images/avatar-72.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX",
+    "description": "A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon, with zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).",
+    "datePublished": "2026-05-22T06:18:31Z",
+    "dateModified": "2026-08-28T04:45:46Z",
+    "url": "https://brunocerberus.github.io/writing/running-a-fully-local-ai-agent-on-a-mac-studio/",
+    "mainEntityOfPage": "https://brunocerberus.github.io/writing/running-a-fully-local-ai-agent-on-a-mac-studio/",
+    "image": "https://brunocerberus.github.io/images/writing/local-ai-agent-cover.jpg",
+    "keywords": [
+        "Local AI",
+        "Apple Silicon",
+        "MLX",
+        "Ollama",
+        "OpenClaw"
+    ],
+    "inLanguage": "en",
+    "author": {
+        "@type": "Person",
+        "@id": "https://brunocerberus.github.io/#bruno",
+        "name": "Bruno Mello",
+        "url": "https://brunocerberus.github.io/"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://brunocerberus.github.io/#bruno",
+        "name": "Bruno Mello"
+    },
+    "sameAs": "https://dev.to/brunocerberus/running-a-fully-local-ai-agent-on-a-mac-studio-openclaw-ollama-mlx-2425"
+}
+    </script>
+    <script>
+        (function () {
+            try {
+                document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="bar">
+        <a class="bar-brand" href="/"><img src="/images/avatar-72.png" alt="" width="32" height="32"> Bruno Mello</a>
+        <a class="bar-link" href="/#writing">All writing</a>
+    </header>
+
+    <main id="main" class="post">
+        <header class="post-head">
+            <p class="post-meta"><time datetime="2026-05-22T06:18:31Z">May 2026</time> · updated Aug 2026 · 18 min read</p>
+            <h1>Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX</h1>
+            <p class="post-lede">A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon, with zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).</p>
+            <ul class="post-tags"><li>Local AI</li><li>Apple Silicon</li><li>MLX</li><li>Ollama</li><li>OpenClaw</li></ul>
+            <img class="post-cover" src="/images/writing/local-ai-agent-cover.jpg" alt="" width="1200" height="525">
+        </header>
+
+        <article class="post-body">
+<p>A real-world, copy-paste guide to running a personal WhatsApp AI agent <strong>entirely on-device</strong> on Apple Silicon, with <strong>zero per-token API billing</strong>. Two agents from one config (a full-access <em>private</em> assistant and a sandboxed <em>public</em> one), swappable local LLM backends (Ollama <strong>and</strong> MLX), local voice (TTS + STT), and LaunchAgents so everything survives reboots.</p>
+
+<blockquote>
+<p>Tested on a <strong>Mac Studio M3 Ultra (96 GB unified memory)</strong>, OpenClaw <code>2026.7.1-2</code>, Ollama <code>0.24.0</code>, <code>mlx-lm 0.31.3</code>, <code>mlx 0.32.2</code>, macOS 27.0 beta.</p>
+
+<p><strong>Updated August 2026.</strong> This agent has now been running continuously for three months, and the things that broke were not the things I expected. New material is marked <strong>[2026]</strong>. If you only read one new section, make it <strong>6b: the kernel panic</strong>, because it will reboot your Mac and it is not your fault.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="tldr-findings">TL;DR findings</h2>
+
+<ul>
+<li>
+<strong>You don't need the cloud.</strong> A 26B-class model (Gemma 4 26B-A4B, a 4B-active MoE) is plenty for a chatty personal agent and runs comfortably in well under half of 96 GB.</li>
+<li>
+<strong>Ollama and MLX can coexist</strong> as two OpenClaw providers; flip the agent's <code>primary</code> model with a one-line config change.</li>
+<li>
+<strong>Benchmark one model at a time.</strong> Two large models resident at once throttle each other on memory bandwidth, which nearly <em>halved</em> throughput and produced a totally wrong "Ollama is faster" conclusion until I unloaded the idle one. In isolation the MLX build hit <strong>~73 tok/s</strong> vs a contended ~35. <strong>[2026] I made this exact mistake again 15 months later. See §7.</strong>
+</li>
+<li>
+<strong>[2026] <code>mlx_lm.server</code> can kernel panic your whole Mac.</strong> An open Apple GPU driver bug, triggered by the <code>set_wired_limit</code> call mlx-lm makes at startup. One line of Python works around it. <strong>§6b.</strong>
+</li>
+<li>
+<strong>[2026] For a chat agent, tok/s is the wrong metric.</strong> Turning reasoning on raised throughput <em>and</em> made replies <strong>8.8x slower to arrive</strong>. <strong>§7b.</strong>
+</li>
+<li>
+<strong>MLX has no separate "warm-up" problem.</strong> <code>mlx_lm.server</code> loads the model at process start and holds it; the LaunchAgent keeps it alive. Ollama lazily unloads, so it needs <code>OLLAMA_KEEP_ALIVE</code> + a tiny warm-up ping.</li>
+</ul>
+
+<hr>
+
+<h2 id="0-prerequisites">0. Prerequisites</h2>
+
+<pre data-lang="shell"><code><span class="c"># OpenClaw (the agent gateway)</span>
+npm install -g openclaw@latest
+
+<span class="c"># Ollama (llama.cpp backend)</span>
+brew install ollama
+
+<span class="c"># MLX (Apple-silicon-native inference) in an isolated venv</span>
+python3 -m venv ~/mlx-env
+~/mlx-env/bin/pip install -U mlx-lm
+
+<span class="c"># ffmpeg (audio transcode for STT)</span>
+brew install ffmpeg
+</code></pre>
+
+<p>Throughout, replace these placeholders with your own values:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;YOUR_NUMBER_E164&gt;</code></td>
+<td>your WhatsApp number, e.g. <code>+15551234567</code>
+</td>
+</tr>
+<tr>
+<td><code>&lt;YOUR_GATEWAY_TOKEN&gt;</code></td>
+<td>a random secret (<code>openssl rand -hex 24</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;YOUR_GROUP_ID&gt;@g.us</code></td>
+<td>a WhatsApp group id (optional)</td>
+</tr>
+<tr>
+<td><code>you@example.com</code></td>
+<td>your provider OAuth email (optional cloud fallback)</td>
+</tr>
+<tr>
+<td><code>/Users/you</code></td>
+<td>your home directory</td>
+</tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="1-architecture">1. Architecture</h2>
+
+<pre data-lang="plaintext"><code>                 ┌───────────────────────────────────────────┐
+   WhatsApp ───► │  OpenClaw gateway (loopback :18789)       │
+                 │                                           │
+                 │  agent "private"  ── full tools           │
+                 │  agent "public"   ── sandboxed (no bash)  │
+                 └───────┬─────────────────────┬─────────────┘
+                         │ model providers       │
+            ┌────────────▼─────────┐   ┌─────────▼──────────────┐
+            │ ollama  :11434       │   │ mlx  :8080             │
+            │ (llama.cpp / Metal)  │   │ mlx_lm.server (OpenAI- │
+            │                      │   │  compatible endpoint)  │
+            └──────────────────────┘   └────────────────────────┘
+            voice:  OmniVoice TTS :17494   ·   mlx-whisper STT :17495
+</code></pre>
+
+<p>One config defines <strong>two agents</strong>: a full-access <code>private</code> agent bound to your DM, and a locked-down <code>public</code> agent for everyone else.</p>
+
+<hr>
+
+<h2 id="2-the-two-local-llm-providers">2. The two local LLM providers</h2>
+
+<p>Both providers live under <code>models.providers</code> in <code>~/.openclaw/openclaw.json</code>. <strong>Ollama</strong> speaks its native API; <strong>MLX</strong> is exposed as an OpenAI-compatible server, so OpenClaw talks to it with <code>api: openai-completions</code>.<br>
+</p>
+
+<pre data-lang="json-doc"><code><span class="p">{</span>
+  <span class="nl">"models"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nl">"providers"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nl">"ollama"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nl">"api"</span><span class="p">:</span> <span class="s2">"ollama"</span><span class="p">,</span>
+        <span class="nl">"apiKey"</span><span class="p">:</span> <span class="s2">"ollama-local"</span><span class="p">,</span>
+        <span class="nl">"baseUrl"</span><span class="p">:</span> <span class="s2">"http://127.0.0.1:11434"</span><span class="p">,</span>
+        <span class="nl">"models"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="nl">"id"</span><span class="p">:</span> <span class="s2">"gemma4:26b-a4b-it-q8_0"</span><span class="p">,</span> <span class="nl">"name"</span><span class="p">:</span> <span class="s2">"Gemma 4 26B (Q8_0)"</span><span class="p">,</span>
+            <span class="nl">"contextWindow"</span><span class="p">:</span> <span class="mi">131072</span><span class="p">,</span> <span class="nl">"input"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"text"</span><span class="p">,</span><span class="s2">"image"</span><span class="p">]</span><span class="p">,</span> <span class="nl">"reasoning"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+            <span class="nl">"cost"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"input"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nl">"output"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nl">"cacheRead"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nl">"cacheWrite"</span><span class="p">:</span> <span class="mi">0</span> <span class="p">}</span> <span class="p">}</span>
+        <span class="p">]</span>
+      <span class="p">}</span><span class="p">,</span>
+      <span class="nl">"mlx"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nl">"api"</span><span class="p">:</span> <span class="s2">"openai-completions"</span><span class="p">,</span>
+        <span class="nl">"apiKey"</span><span class="p">:</span> <span class="s2">"mlx"</span><span class="p">,</span>
+        <span class="nl">"baseUrl"</span><span class="p">:</span> <span class="s2">"http://127.0.0.1:8080/v1"</span><span class="p">,</span>
+        <span class="nl">"models"</span><span class="p">:</span> <span class="p">[</span>
+          <span class="p">{</span> <span class="nl">"id"</span><span class="p">:</span> <span class="s2">"mlx-community/gemma-4-26B-A4B-it-qat-4bit"</span><span class="p">,</span>
+            <span class="nl">"api"</span><span class="p">:</span> <span class="s2">"openai-completions"</span><span class="p">,</span> <span class="nl">"name"</span><span class="p">:</span> <span class="s2">"Gemma 4 26B-A4B QAT-4bit (MLX)"</span><span class="p">,</span>
+            <span class="nl">"contextWindow"</span><span class="p">:</span> <span class="mi">131072</span><span class="p">,</span> <span class="nl">"input"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="p">,</span> <span class="nl">"reasoning"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span> <span class="nl">"maxTokens"</span><span class="p">:</span> <span class="mi">4096</span><span class="p">,</span>
+            <span class="nl">"cost"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"input"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nl">"output"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nl">"cacheRead"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nl">"cacheWrite"</span><span class="p">:</span> <span class="mi">0</span> <span class="p">}</span> <span class="p">}</span>
+        <span class="p">]</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<blockquote>
+<p><code>cost: 0</code> everywhere, these are local, free. It also keeps OpenClaw's usage accounting honest.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="3-wiring-models-into-the-agent-aliases">3. Wiring models into the agent + aliases</h2>
+
+<p>Under <code>agents.defaults</code>, register the models (with short aliases for quick swaps) and pick the <code>primary</code>:<br>
+</p>
+
+<pre data-lang="json-doc"><code><span class="p">{</span>
+  <span class="nl">"agents"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nl">"defaults"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nl">"workspace"</span><span class="p">:</span> <span class="s2">"/Users/you/.openclaw/workspace"</span><span class="p">,</span>
+      <span class="nl">"model"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nl">"primary"</span><span class="p">:</span> <span class="s2">"mlx/mlx-community/gemma-4-26B-A4B-it-qat-4bit"</span>
+      <span class="p">}</span><span class="p">,</span>
+      <span class="nl">"models"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nl">"ollama/gemma4:26b-a4b-it-q8_0"</span><span class="p">:</span>          <span class="p">{</span> <span class="nl">"alias"</span><span class="p">:</span> <span class="s2">"gemma4-26b-q8"</span><span class="p">,</span>   <span class="nl">"params"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"think"</span><span class="p">:</span> <span class="kc">true</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+        <span class="nl">"mlx/mlx-community/gemma-4-26B-A4B-it-qat-4bit"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"alias"</span><span class="p">:</span> <span class="s2">"gemma4-26b-qat"</span><span class="p">,</span> <span class="nl">"params"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"think"</span><span class="p">:</span> <span class="kc">true</span> <span class="p">}</span> <span class="p">}</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<p><strong>Swap Mika's brain with a one-liner</strong> (then restart the gateway):<br>
+</p>
+
+<pre data-lang="shell"><code>openclaw config <span class="nb">set</span> agents.defaults.model.primary <span class="s1">'ollama/gemma4:26b-a4b-it-q8_0'</span>
+openclaw gateway restart
+openclaw config get agents.defaults.model.primary   <span class="c"># verify</span>
+</code></pre>
+
+<hr>
+
+<h2 id="4-two-agents-from-one-config-private-vs-public">4. Two agents from one config (private vs public)</h2>
+
+<p>This is the underrated trick: define a locked-down public persona alongside the full-access private one. The <code>public</code> agent <strong>denies</strong> the dangerous tools.<br>
+</p>
+
+<pre data-lang="json-doc"><code><span class="p">{</span>
+  <span class="nl">"agents"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nl">"list"</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span>
+        <span class="nl">"id"</span><span class="p">:</span> <span class="s2">"private"</span><span class="p">,</span>
+        <span class="nl">"name"</span><span class="p">:</span> <span class="s2">"Mika"</span><span class="p">,</span>
+        <span class="nl">"workspace"</span><span class="p">:</span> <span class="s2">"/Users/you/.openclaw/workspace"</span>
+      <span class="p">}</span><span class="p">,</span>
+      <span class="p">{</span>
+        <span class="nl">"id"</span><span class="p">:</span> <span class="s2">"public"</span><span class="p">,</span>
+        <span class="nl">"name"</span><span class="p">:</span> <span class="s2">"Mika (Public)"</span><span class="p">,</span>
+        <span class="nl">"workspace"</span><span class="p">:</span> <span class="s2">"/Users/you/.openclaw/workspace/public"</span><span class="p">,</span>
+        <span class="nl">"tools"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"deny"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"bash"</span><span class="p">,</span> <span class="s2">"process"</span><span class="p">,</span> <span class="s2">"web_search"</span><span class="p">]</span><span class="p">,</span> <span class="nl">"exec"</span><span class="p">:</span> <span class="p">{</span><span class="p">}</span> <span class="p">}</span>
+      <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span><span class="p">,</span>
+  <span class="nl">"bindings"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span> <span class="nl">"agentId"</span><span class="p">:</span> <span class="s2">"private"</span><span class="p">,</span> <span class="nl">"match"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"channel"</span><span class="p">:</span> <span class="s2">"whatsapp"</span><span class="p">,</span> <span class="nl">"peer"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"id"</span><span class="p">:</span> <span class="s2">"&lt;YOUR_NUMBER_E164&gt;"</span><span class="p">,</span> <span class="nl">"kind"</span><span class="p">:</span> <span class="s2">"dm"</span> <span class="p">}</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+    <span class="p">{</span> <span class="nl">"agentId"</span><span class="p">:</span> <span class="s2">"public"</span><span class="p">,</span>  <span class="nl">"match"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"channel"</span><span class="p">:</span> <span class="s2">"whatsapp"</span> <span class="p">}</span> <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span>
+</code></pre>
+
+<p>Your DM hits <code>private</code> (can run shell, browse, etc.); everyone else hits <code>public</code> (chat + safe tools only).</p>
+
+<hr>
+
+<h2 id="5-ollama-tuning-keeping-the-model-warm">5. Ollama: tuning + keeping the model warm</h2>
+
+<blockquote>
+<p><strong>[2026] Ollama's job in this stack changed.</strong> It no longer serves a chat model here: MLX won that role outright (§7), and I retired the duplicate 33 GB Q8_0 build along with the warm-up LaunchAgent below. Ollama now runs for exactly one thing, <strong>embeddings for memory search</strong> (§8c), which needs no warm-up because a 274 MB embedder loads on demand in well under a second. The section below still stands if you want a chat model on Ollama, or as a second opinion when a quant looks suspicious. Just do not keep both resident, for the reason in §7.</p>
+</blockquote>
+
+<p>Ollama lazily unloads models after <code>OLLAMA_KEEP_ALIVE</code> (default 5 min), so the next request pays a cold-start. Two fixes: tune the service env, and pre-warm on boot.</p>
+
+<h3 id="5a-service-env-launchagent-raw-librarylaunchagentshomebrewmxclollamaplist-endraw-">5a. Service env (LaunchAgent: <code>~/Library/LaunchAgents/homebrew.mxcl.ollama.plist</code>)</h3>
+
+<pre data-lang="xml"><code><span class="nt">&lt;key&gt;</span>EnvironmentVariables<span class="nt">&lt;/key&gt;</span>
+<span class="nt">&lt;dict&gt;</span>
+    <span class="nt">&lt;key&gt;</span>OLLAMA_FLASH_ATTENTION<span class="nt">&lt;/key&gt;</span>  <span class="nt">&lt;string&gt;</span>1<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;key&gt;</span>OLLAMA_KEEP_ALIVE<span class="nt">&lt;/key&gt;</span>       <span class="nt">&lt;string&gt;</span>24h<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;key&gt;</span>OLLAMA_KV_CACHE_TYPE<span class="nt">&lt;/key&gt;</span>    <span class="nt">&lt;string&gt;</span>q8_0<span class="nt">&lt;/string&gt;</span>
+<span class="nt">&lt;/dict&gt;</span>
+</code></pre>
+
+<pre data-lang="shell"><code>launchctl unload ~/Library/LaunchAgents/homebrew.mxcl.ollama.plist
+launchctl load   ~/Library/LaunchAgents/homebrew.mxcl.ollama.plist
+</code></pre>
+
+<h3 id="5b-warmup-script-raw-ollamawarmupsh-endraw-">5b. Warm-up script: <code>~/ollama-warmup.sh</code></h3>
+
+<pre data-lang="shell"><code><span class="c">#!/bin/bash</span>
+<span class="c"># Pre-warm an Ollama model into GPU after service start.</span>
+<span class="nv">MODEL</span><span class="o">=</span><span class="s2">"${1:-gemma4:26b-a4b-it-q8_0}"</span>
+<span class="nv">MAX_RETRIES</span><span class="o">=</span>30<span class="o">;</span> <span class="nv">RETRY_INTERVAL</span><span class="o">=</span>2
+<span class="nb">echo</span> <span class="s2">"[warmup] waiting for Ollama..."</span>
+<span class="k">for</span> i <span class="k">in</span> <span class="nv">$(</span>seq 1 <span class="nv">$MAX_RETRIES</span><span class="o">)</span><span class="o">;</span> <span class="k">do</span>
+  <span class="k">if</span> curl -s http://localhost:11434/api/tags <span class="o">&gt;</span>/dev/null 2<span class="o">&gt;&amp;</span>1<span class="o">;</span> <span class="k">then</span>
+    <span class="nb">echo</span> <span class="s2">"[warmup] loading $MODEL..."</span>
+    curl -s http://localhost:11434/api/generate \
+      -d <span class="s2">"{\"model\":\"$MODEL\",\"prompt\":\"hi\",\"stream\":false,\"keep_alive\":\"24h\"}"</span> <span class="o">&gt;</span>/dev/null 2<span class="o">&gt;&amp;</span>1
+    <span class="nb">echo</span> <span class="s2">"[warmup] $MODEL warm."</span><span class="o">;</span> <span class="nb">exit</span> 0
+  <span class="k">fi</span>
+  sleep <span class="nv">$RETRY_INTERVAL</span>
+<span class="k">done</span>
+<span class="nb">echo</span> <span class="s2">"[warmup] Ollama did not start in time"</span><span class="o">;</span> <span class="nb">exit</span> 1
+</code></pre>
+
+<h3 id="5c-warmup-launchagent-raw-librarylaunchagentscomollamawarmupplist-endraw-">5c. Warm-up LaunchAgent: <code>~/Library/LaunchAgents/com.ollama.warmup.plist</code></h3>
+
+<pre data-lang="xml"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="cp">&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;</span>
+<span class="nt">&lt;plist</span> <span class="na">version</span><span class="o">=</span><span class="s">"1.0"</span><span class="nt">&gt;&lt;dict&gt;</span>
+  <span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;&lt;string&gt;</span>com.ollama.warmup<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+  <span class="nt">&lt;array&gt;</span>
+    <span class="nt">&lt;string&gt;</span>/Users/you/ollama-warmup.sh<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string&gt;</span>gemma4:26b-a4b-it-q8_0<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;/array&gt;</span>
+  <span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;&lt;true/&gt;</span>
+  <span class="nt">&lt;key&gt;</span>StandardOutPath<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/tmp/ollama-warmup.log<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;key&gt;</span>StandardErrorPath<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/tmp/ollama-warmup.log<span class="nt">&lt;/string&gt;</span>
+<span class="nt">&lt;/dict&gt;&lt;/plist&gt;</span>
+</code></pre>
+
+<pre data-lang="shell"><code>chmod +x ~/ollama-warmup.sh
+launchctl load ~/Library/LaunchAgents/com.ollama.warmup.plist
+<span class="c"># disable later (keeps the file):  launchctl unload -w ~/Library/LaunchAgents/com.ollama.warmup.plist</span>
+</code></pre>
+
+<hr>
+
+<h2 id="6-mlx-a-persistent-openaicompatible-server">6. MLX: a persistent OpenAI-compatible server</h2>
+
+<p><code>mlx_lm.server</code> loads the model at startup and holds it for the life of the process, so the LaunchAgent <strong>is</strong> the warm-up. Pull a model once (it caches under <code>~/.cache/huggingface</code>):<br>
+</p>
+
+<pre data-lang="shell"><code>~/mlx-env/bin/hf download mlx-community/gemma-4-26B-A4B-it-qat-4bit
+</code></pre>
+
+<h3 id="launchagent-raw-librarylaunchagentscommlxlmserverplist-endraw-">LaunchAgent: <code>~/Library/LaunchAgents/com.mlx-lm.server.plist</code></h3>
+
+<pre data-lang="xml"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="cp">&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;</span>
+<span class="nt">&lt;plist</span> <span class="na">version</span><span class="o">=</span><span class="s">"1.0"</span><span class="nt">&gt;&lt;dict&gt;</span>
+  <span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;&lt;string&gt;</span>com.mlx-lm.server<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+  <span class="nt">&lt;array&gt;</span>
+    <span class="nt">&lt;string&gt;</span>/Users/you/mlx-env/bin/python3<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string&gt;</span>/Users/you/mlx-env/mlx_server_shim.py<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string&gt;</span>--model<span class="nt">&lt;/string&gt;&lt;string&gt;</span>mlx-community/gemma-4-26B-A4B-it-qat-4bit<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string&gt;</span>--port<span class="nt">&lt;/string&gt;&lt;string&gt;</span>8080<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string&gt;</span>--prompt-cache-size<span class="nt">&lt;/string&gt;&lt;string&gt;</span>8<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;string&gt;</span>--prompt-cache-bytes<span class="nt">&lt;/string&gt;&lt;string&gt;</span>12000000000<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;/array&gt;</span>
+  <span class="nt">&lt;key&gt;</span>EnvironmentVariables<span class="nt">&lt;/key&gt;</span>
+  <span class="nt">&lt;dict&gt;</span>
+    <span class="nt">&lt;key&gt;</span>PATH<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/Users/you/mlx-env/bin:/opt/homebrew/bin:/usr/bin:/bin<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;key&gt;</span>MLX_LM_DISABLE_WIRED_LIMIT<span class="nt">&lt;/key&gt;&lt;string&gt;</span>1<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;/dict&gt;</span>
+  <span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;&lt;true/&gt;</span>
+  <span class="nt">&lt;key&gt;</span>KeepAlive<span class="nt">&lt;/key&gt;&lt;true/&gt;</span>
+  <span class="nt">&lt;key&gt;</span>StandardOutPath<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/tmp/mlx-lm-server.log<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;key&gt;</span>StandardErrorPath<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/tmp/mlx-lm-server.log<span class="nt">&lt;/string&gt;</span>
+<span class="nt">&lt;/dict&gt;&lt;/plist&gt;</span>
+</code></pre>
+
+<pre data-lang="shell"><code>launchctl bootstrap gui/<span class="nv">$(</span>id -u<span class="o">)</span> ~/Library/LaunchAgents/com.mlx-lm.server.plist
+curl -s http://127.0.0.1:8080/v1/models <span class="o">|</span> python3 -m json.tool   <span class="c"># confirm it's serving</span>
+</code></pre>
+
+<blockquote>
+<p><strong>[2026] Two changes in this plist.</strong> It no longer launches <code>mlx_lm.server</code> directly, it goes through a small shim that disables <code>set_wired_limit</code> (see <strong>§6b</strong>, not optional for a 24/7 agent), and it bounds the prompt cache. Also note <code>bootstrap</code> rather than the older <code>launchctl load</code>.</p>
+
+<p><strong>[2026] The launchd trap that cost me an hour.</strong> <code>launchctl kickstart -k</code> restarts the <em>process</em> but reuses launchd's <strong>cached</strong> job definition, so an edited plist is silently ignored. The service comes back, the port answers, the log looks healthy, and your change did nothing. After any plist edit, use <code>launchctl bootout gui/$(id -u)/&lt;label&gt;</code> then <code>bootstrap</code>, and verify against the running process rather than the file with <code>ps -o args= -p $(pgrep -f mlx_server_shim.py)</code>. Corollary: because <code>KeepAlive</code> respawns a dead server transparently, health-check by comparing the <strong>PID</strong>, not by asking whether the port answers. A crash-and-respawn looks identical to healthy uptime from outside.</p>
+
+<p><strong>[2026] Why QAT, not OptiQ?</strong> The original version of this post used <code>OptiQ-4bit</code>, a mixed-precision community quant that keeps the MoE router at 8-bit and the experts at 4-bit. I have since switched to Google's official quantization-aware-trained <strong><code>qat-4bit</code></strong>, for two reasons. It is <strong>faster</strong> (~83 tok/s vs ~73, because it is uniformly 4-bit rather than keeping the router at 8-bit), and it removes a single-maintainer dependency in favour of a standard reproducible build. Same ~15-17 GB resident.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="6b-2026-the-kernel-panic-that-will-reboot-your-mac">6b. <strong>[2026]</strong> The kernel panic that will reboot your Mac</h2>
+
+<p>This is the single most important thing I learned in three months of running this agent 24/7, and it is barely documented anywhere.</p>
+
+<p>If you run <code>mlx_lm.server</code> as a long-lived service, your Mac can <strong>kernel panic and reboot</strong>. Not crash the Python process: reboot the machine, losing whatever else you had open.<br>
+</p>
+
+<pre data-lang="plaintext"><code>panic(cpu 8 caller 0x...): "completeMemory() prepare count underflow" @IOGPUMemory.cpp:550
+Kernel Extensions in backtrace:
+   com.apple.iokit.IOGPUFamily(...)
+</code></pre>
+
+<p>Tracked as <a href="https://github.com/ml-explore/mlx/issues/3186" target="_blank" rel="noopener noreferrer">ml-explore/mlx#3186</a>, open since March 2026 and <strong>still unfixed as of late August, with no response from Apple or the MLX maintainers</strong> anywhere in the thread. Reproduced on M1 Ultra, M3 Ultra, M4, M4 Pro, M4 Max and M5, from 32 GB to 256 GB. Not a "wrong hardware" problem, and not an out-of-memory problem.</p>
+
+<h3 id="what-actually-triggers-it">What actually triggers it</h3>
+
+<p>A commenter did the work everyone else skipped: a controlled single-variable isolation, ten fresh-server soak runs per arm (<a href="https://gist.github.com/ronm92130/9bf97b300175be8e4f578c6e295feeaa" target="_blank" rel="noopener noreferrer">full report</a>). The result overturns the obvious assumption:</p>
+
+<ul>
+<li>
+<strong>Not prefill size.</strong> A replay of a crashing session with prefills up to 23k tokens ran <strong>111 minutes clean</strong>.</li>
+<li>
+<strong>Concurrency plus prompt-cache eviction churn.</strong> Two concurrent streams, plus unique prompts overflowing <code>--prompt-cache-bytes</code>, panics in <strong>102 to 108 seconds, 3 of 3 cold boots</strong>.</li>
+<li>
+<strong>Not OOM.</strong> Real exhaustion gives a clean userspace Metal error. The panic hits with headroom to spare.</li>
+</ul>
+
+<p>For a WhatsApp agent this matters more than it looks. Overlapping messages plus scheduled cron jobs <em>is</em> concurrency, and a long conversation churning the prompt cache <em>is</em> the eviction pattern. This exact setup sits squarely inside the trigger profile.</p>
+
+<h3 id="the-one-mitigation-that-works">The one mitigation that works</h3>
+
+<p><code>mlx_lm.server</code> calls <code>mx.set_wired_limit(...)</code> at startup, claiming roughly 75% of RAM as wired. Wired pages cannot be reclaimed by macOS. That single call is the discriminating factor:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Change (one variable per arm)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none (stock)</td>
+<td>panic x3 @ 102 to 108s</td>
+</tr>
+<tr>
+<td><strong><code>set_wired_limit</code> never called</strong></td>
+<td><strong>no panic, 10/10 runs, 4.2h</strong></td>
+</tr>
+<tr>
+<td>+ also no periodic <code>clear_cache</code>
+</td>
+<td><strong>no panic, 10/10 runs, 5.0h</strong></td>
+</tr>
+<tr>
+<td>only skip periodic <code>clear_cache</code>
+</td>
+<td>panic @ 99.9s</td>
+</tr>
+<tr>
+<td>
+<code>sysctl iogpu.disable_wired_collector=1</code> + metal4 async mapping off</td>
+<td>panic @ 109.6s</td>
+</tr>
+<tr>
+<td>RotatingKVCache / lower wired cap / <code>MLX_MAX_OPS_PER_BUFFER</code>
+</td>
+<td>die earlier as clean userspace OOM</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Note what <strong>fails</strong>: the sysctl workarounds you will find on forums, and bounding the KV cache. Also worth knowing, <code>--max-kv-size</code> is <strong>silently ignored</strong> for architectures that define <code>make_cache</code>.</p>
+
+<p>The cost of the fix is about <strong>3% sequential throughput</strong>, because weights become pageable.</p>
+
+<h3 id="the-shim">The shim</h3>
+
+<p>There is no upstream opt-out. As of mlx-lm 0.31.3, <code>mx.set_wired_limit</code> is still called unconditionally in seven places, including <code>server.py</code>. So wrap the server in a launcher, <code>~/mlx-env/mlx_server_shim.py</code>:<br>
+</p>
+
+<pre data-lang="python"><code><span class="c1">#!/usr/bin/env python3</span>
+<span class="c1"># Launcher that no-ops set_wired_limit before mlx_lm.server starts.</span>
+<span class="c1"># Mitigation for ml-explore/mlx#3186.</span>
+<span class="k">import</span> <span class="n">os</span><span class="p">,</span> <span class="n">sys</span>
+<span class="k">import</span> <span class="n">mlx</span><span class="p">.</span><span class="n">core</span> <span class="k">as</span> <span class="n">mx</span>
+
+<span class="k">def</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">os</span><span class="p">.</span><span class="n">environ</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"MLX_LM_DISABLE_WIRED_LIMIT"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+        <span class="n">mx</span><span class="p">.</span><span class="n">set_wired_limit</span> <span class="o">=</span> <span class="k">lambda</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">:</span> <span class="mi">0</span>
+        <span class="k">print</span><span class="p">(</span><span class="s2">"[shim] wired limit disabled"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="p">.</span><span class="n">stderr</span><span class="p">)</span>
+    <span class="k">from</span> <span class="n">mlx_lm</span><span class="p">.</span><span class="n">server</span> <span class="k">import</span> <span class="n">main</span> <span class="k">as</span> <span class="n">server_main</span>
+    <span class="n">sys</span><span class="p">.</span><span class="n">argv</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mlx_lm.server"</span><span class="p">]</span> <span class="o">+</span> <span class="n">sys</span><span class="p">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span>
+    <span class="nf">server_main</span><span class="p">(</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nf">main</span><span class="p">(</span><span class="p">)</span>
+</code></pre>
+
+<p>Patch at the <code>mlx.core</code> module level: <code>mlx_lm</code> shares that module object, so every call site is covered, including the one inside <code>server.py</code> that a narrower patch would miss. Confirm the <code>[shim]</code> line appears in your log. Do not assume it applied.</p>
+
+<h3 id="the-symptom-you-are-probably-already-living-with">The symptom you are probably already living with</h3>
+
+<p>Long before it panics, this bug has a milder form that I tolerated for months without diagnosing: <strong>the further a session gets through a large context window, the more the whole Mac drags.</strong> Not just the model, everything.</p>
+
+<p>Same root cause. The KV cache grows, wired allocations grow with it, and macOS cannot reclaim any of it, so the entire system starves. With the shim in place that memory is pageable instead: during a heavy session I watched free RAM dip to 44% and then recover to 86% once the task finished. That reclaim is exactly what wiring prevents.</p>
+
+<p>If your Mac gets sluggish at high context, you are not "running a big model", you are on the road to a reboot.</p>
+
+<hr>
+
+<h2 id="7-benchmarking-and-the-gotcha-that-almost-fooled-me">7. Benchmarking: and the gotcha that almost fooled me</h2>
+
+<p>Same model family, same prompt, 200-token generation, steady-state, wall-clock:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Backend / build</th>
+<th>Decode speed</th>
+<th>Resident</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MLX <code>gemma-4-26B-A4B-it-OptiQ-4bit</code> (isolated)</strong></td>
+<td><strong>~73 tok/s</strong></td>
+<td>~17 GB</td>
+</tr>
+<tr>
+<td>Ollama <code>gemma4:26b-a4b-it-q8_0</code>
+</td>
+<td>~60 tok/s</td>
+<td>~33 GB</td>
+</tr>
+<tr>
+<td>MLX <em>while a second model is also resident</em>
+</td>
+<td>~30-36 tok/s</td>
+<td>(contended)</td>
+</tr>
+</tbody>
+</table></div>
+
+<pre data-lang="shell"><code><span class="c"># Ollama: exact decode rate from the API (excludes prompt + load)</span>
+curl -s http://localhost:11434/api/generate -d <span class="s1">'{
+  "model":"gemma4:26b-a4b-it-q8_0","prompt":"Count from 1 to 100 slowly.",
+  "stream":false,"think":false,"options":{"num_predict":200,"temperature":0}}'</span> \
+<span class="o">|</span> python3 -c <span class="s1">'import json,sys;d=json.load(sys.stdin);print(round(d["eval_count"]/(d["eval_duration"]/1e9),1),"tok/s")'</span>
+
+<span class="c"># MLX: wall-clock over completion_tokens (short prompt ⇒ prompt time negligible)</span>
+<span class="k">time</span> curl -s http://127.0.0.1:8080/v1/completions -d <span class="s1">'{
+  "model":"mlx-community/gemma-4-26B-A4B-it-qat-4bit",
+  "prompt":"Count from 1 to 100 slowly.","max_tokens":200,"temperature":0}'</span> <span class="o">&gt;</span>/dev/null
+</code></pre>
+
+<blockquote>
+<p>⚠️ <strong>The lesson:</strong> the first time I ran this, MLX clocked ~35 tok/s and I "concluded" Ollama was 1.7× faster. Wrong. The 33 GB Ollama model was still resident and the two were fighting over memory bandwidth. Unload everything but the model under test (<code>ollama stop &lt;model&gt;</code>), then measure. In its real deployed condition (only the MLX model resident) it runs faster <em>and</em> lighter.<br>
+<strong>[2026] I did it again, 15 months later.</strong> Upgrading MLX, I measured a <strong>2.7x speedup</strong>: 30 tok/s before, 84 after. Wonderful, and entirely fake. A second model was resident during the "before" run and not the "after" run. With the GPU actually quiet, both versions do ~83 tok/s and the upgrade changed nothing. Knowing the trap is not the same as remembering to check for it, so build the check into the harness rather than into your intentions.</p>
+
+<p><strong>The tell is variance.</strong> A contaminated sweep gave 20.5, 36.6 and 72.4 tok/s for the <em>same</em> config. Wild run-to-run spread means contention, not noise. Clean runs are boring and tight, and if your numbers are not boring, stop and find out what else is resident.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="7b-2026-for-a-chat-agent-toks-is-the-wrong-metric">7b. <strong>[2026]</strong> For a chat agent, tok/s is the wrong metric</h2>
+
+<p>I turned reasoning on for the agent because the benchmark said it was faster. It was, and the agent got dramatically worse to use.</p>
+
+<p>With <code>think: true</code> and <code>enable_thinking</code> in the chat template, decode throughput went <strong>up</strong>: the model produces long reasoning traces at full speed, and a longer generation amortises fixed per-request overhead, so tok/s looks great. Measured on a real inbound WhatsApp message:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reasoning</th>
+<th>Time to reply</th>
+<th>Tokens generated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>off</td>
+<td><strong>0.73s</strong></td>
+<td>32</td>
+</tr>
+<tr>
+<td>on</td>
+<td><strong>6.42s</strong></td>
+<td>529</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Same question, same quality of answer, <strong>8.8x longer to arrive</strong>. The model spent 497 extra tokens thinking about a message that needed one sentence.</p>
+
+<p>Throughput measures how fast tokens come out. What a conversational agent actually lives or dies by is <strong>time to first useful reply</strong>, and reasoning trades the second for the first. For an agentic coding tool that ratio is often worth it. For someone texting you on WhatsApp, it is not.</p>
+
+<p>If you want a middle ground, OpenClaw's <code>thinkingDefault</code> accepts <code>off, minimal, low, medium, high, xhigh, adaptive, max</code>. <code>adaptive</code> is the interesting one: reason only when the message looks like it needs it.</p>
+
+<p>A related trap from the original §9: with reasoning on and a small <code>max_tokens</code>, the model can spend the <strong>entire</strong> budget thinking and return empty <code>content</code>. If you enable reasoning, raise the ceiling at the same time.</p>
+
+<hr>
+
+<h2 id="8-bonus-fullylocal-voice-tts-stt">8. Bonus: fully-local voice (TTS + STT)</h2>
+
+<p>OpenClaw treats both as OpenAI-compatible/CLI endpoints, so no cloud and no keys.</p>
+
+<h3 id="tts-omnivoice-on-17494-raw-messagestts-endraw-">TTS: OmniVoice on :17494 (<code>messages.tts</code>)</h3>
+
+<pre data-lang="json-doc"><code><span class="p">{</span>
+  <span class="nl">"messages"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nl">"tts"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nl">"provider"</span><span class="p">:</span> <span class="s2">"openai"</span><span class="p">,</span>
+      <span class="nl">"auto"</span><span class="p">:</span> <span class="s2">"always"</span><span class="p">,</span>
+      <span class="nl">"providers"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nl">"openai"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="nl">"enabled"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+          <span class="nl">"baseUrl"</span><span class="p">:</span> <span class="s2">"http://127.0.0.1:17494/v1"</span><span class="p">,</span>
+          <span class="nl">"apiKey"</span><span class="p">:</span> <span class="s2">"omnivoice-local"</span><span class="p">,</span>
+          <span class="nl">"model"</span><span class="p">:</span> <span class="s2">"omnivoice"</span><span class="p">,</span>
+          <span class="nl">"voice"</span><span class="p">:</span> <span class="s2">"female-young-pt"</span>
+        <span class="p">}</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<p><em>(OmniVoice runs behind a small Python wrapper that exposes <code>/v1/audio/speech</code>, kept alive by its own LaunchAgent, same pattern as the STT server below.)</em></p>
+
+<h3 id="stt-mlxwhisper-on-17495">STT: mlx-whisper on :17495</h3>
+
+<p><code>~/whisper-server.py</code> (FastAPI wrapper around <code>mlx_whisper</code>, loads <code>whisper-large-v3-turbo</code> once):<br>
+</p>
+
+<pre data-lang="python"><code><span class="c1">#!/usr/bin/env python3</span>
+<span class="s2">"""HTTP wrapper for mlx-whisper STT. Loads model once, serves many requests."""</span>
+<span class="k">import</span> <span class="n">os</span><span class="p">,</span> <span class="n">tempfile</span><span class="p">,</span> <span class="n">time</span>
+<span class="k">from</span> <span class="n">contextlib</span> <span class="k">import</span> <span class="n">asynccontextmanager</span>
+<span class="k">import</span> <span class="n">mlx_whisper</span>
+<span class="k">from</span> <span class="n">fastapi</span> <span class="k">import</span> <span class="nc">FastAPI</span><span class="p">,</span> <span class="nc">File</span><span class="p">,</span> <span class="nc">Form</span><span class="p">,</span> <span class="nc">UploadFile</span>
+<span class="k">from</span> <span class="n">fastapi</span><span class="p">.</span><span class="n">responses</span> <span class="k">import</span> <span class="nc">JSONResponse</span>
+
+<span class="no">PORT</span> <span class="o">=</span> <span class="kt">int</span><span class="p">(</span><span class="n">os</span><span class="p">.</span><span class="n">environ</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"WHISPER_PORT"</span><span class="p">,</span> <span class="s2">"17495"</span><span class="p">)</span><span class="p">)</span>
+<span class="no">MODEL_REPO</span> <span class="o">=</span> <span class="n">os</span><span class="p">.</span><span class="n">environ</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"WHISPER_MODEL"</span><span class="p">,</span> <span class="s2">"mlx-community/whisper-large-v3-turbo"</span><span class="p">)</span>
+
+<span class="nd">@asynccontextmanager</span>
+<span class="k">async</span> <span class="k">def</span> <span class="nf">lifespan</span><span class="p">(</span><span class="n">_app</span><span class="p">:</span> <span class="nc">FastAPI</span><span class="p">)</span><span class="p">:</span>
+    <span class="c1"># warm the model on a moment of silence so the first real request is fast</span>
+    <span class="n">silent</span> <span class="o">=</span> <span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">tempfile</span><span class="p">.</span><span class="nf">gettempdir</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">"whisper-warmup.wav"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="nf">exists</span><span class="p">(</span><span class="n">silent</span><span class="p">)</span><span class="p">:</span>
+        <span class="k">import</span> <span class="n">wave</span>
+        <span class="k">with</span> <span class="n">wave</span><span class="p">.</span><span class="nb">open</span><span class="p">(</span><span class="n">silent</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">w</span><span class="p">:</span>
+            <span class="n">w</span><span class="p">.</span><span class="nf">setnchannels</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="p">;</span> <span class="n">w</span><span class="p">.</span><span class="nf">setsampwidth</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="p">;</span> <span class="n">w</span><span class="p">.</span><span class="nf">setframerate</span><span class="p">(</span><span class="mi">16000</span><span class="p">)</span>
+            <span class="n">w</span><span class="p">.</span><span class="nf">writeframes</span><span class="p">(</span><span class="n">b</span><span class="s2">"\x00\x00"</span> <span class="o">*</span> <span class="mi">16000</span><span class="p">)</span>
+    <span class="n">mlx_whisper</span><span class="p">.</span><span class="nf">transcribe</span><span class="p">(</span><span class="n">silent</span><span class="p">,</span> <span class="n">path_or_hf_repo</span><span class="o">=</span><span class="no">MODEL_REPO</span><span class="p">)</span>
+    <span class="k">yield</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="nc">FastAPI</span><span class="p">(</span><span class="n">lifespan</span><span class="o">=</span><span class="n">lifespan</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"/health"</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span> <span class="nf">health</span><span class="p">(</span><span class="p">)</span><span class="p">:</span> <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">:</span> <span class="no">MODEL_REPO</span><span class="p">,</span> <span class="s2">"port"</span><span class="p">:</span> <span class="no">PORT</span><span class="p">}</span>
+
+<span class="nd">@app</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="s2">"/transcribe"</span><span class="p">)</span>
+<span class="k">async</span> <span class="k">def</span> <span class="nf">transcribe</span><span class="p">(</span><span class="n">file</span><span class="p">:</span> <span class="nc">UploadFile</span> <span class="o">=</span> <span class="nc">File</span><span class="p">(</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p">)</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="kt">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nc">Form</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="kt">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nc">Form</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span><span class="p">)</span><span class="p">:</span>
+    <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">(</span><span class="p">)</span>
+    <span class="n">suffix</span> <span class="o">=</span> <span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="nf">splitext</span><span class="p">(</span><span class="n">file</span><span class="p">.</span><span class="n">filename</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">".wav"</span>
+    <span class="k">with</span> <span class="n">tempfile</span><span class="p">.</span><span class="nc">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="n">suffix</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+        <span class="n">tmp</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="k">await</span> <span class="n">file</span><span class="p">.</span><span class="nf">read</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">;</span> <span class="n">path</span> <span class="o">=</span> <span class="n">tmp</span><span class="p">.</span><span class="n">name</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">kw</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"path_or_hf_repo"</span><span class="p">:</span> <span class="n">model</span> <span class="ow">or</span> <span class="no">MODEL_REPO</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">language</span> <span class="ow">and</span> <span class="n">language</span><span class="p">.</span><span class="nf">lower</span><span class="p">(</span><span class="p">)</span> <span class="ow">not</span> <span class="k">in</span> <span class="p">(</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="p">:</span> <span class="n">kw</span><span class="p">[</span><span class="s2">"language"</span><span class="p">]</span> <span class="o">=</span> <span class="n">language</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">mlx_whisper</span><span class="p">.</span><span class="nf">transcribe</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nc">JSONResponse</span><span class="p">(</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="p">.</span><span class="nf">strip</span><span class="p">(</span><span class="p">)</span><span class="p">,</span>
+                             <span class="s2">"language"</span><span class="p">:</span> <span class="n">r</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"language"</span><span class="p">)</span><span class="p">,</span>
+                             <span class="s2">"duration"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">(</span><span class="p">)</span> <span class="o">-</span> <span class="n">started</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">}</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span> <span class="n">os</span><span class="p">.</span><span class="nf">unlink</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="nc">OSError</span><span class="p">:</span> <span class="k">pass</span>
+
+<span class="k">if</span> <span class="n">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">import</span> <span class="n">uvicorn</span>
+    <span class="n">uvicorn</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="no">PORT</span><span class="p">,</span> <span class="n">log_level</span><span class="o">=</span><span class="s2">"info"</span><span class="p">)</span>
+</code></pre>
+
+<p>Install + LaunchAgent (<code>~/Library/LaunchAgents/com.mlx-whisper.server.plist</code>):<br>
+</p>
+
+<pre data-lang="shell"><code>~/mlx-env/bin/pip install mlx-whisper fastapi <span class="s1">'uvicorn[standard]'</span> python-multipart
+</code></pre>
+
+<pre data-lang="xml"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="cp">&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;</span>
+<span class="nt">&lt;plist</span> <span class="na">version</span><span class="o">=</span><span class="s">"1.0"</span><span class="nt">&gt;&lt;dict&gt;</span>
+  <span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;&lt;string&gt;</span>com.mlx-whisper.server<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+  <span class="nt">&lt;array&gt;&lt;string&gt;</span>/Users/you/mlx-env/bin/python3<span class="nt">&lt;/string&gt;&lt;string&gt;</span>/Users/you/whisper-server.py<span class="nt">&lt;/string&gt;&lt;/array&gt;</span>
+  <span class="nt">&lt;key&gt;</span>EnvironmentVariables<span class="nt">&lt;/key&gt;</span>
+  <span class="nt">&lt;dict&gt;</span>
+    <span class="nt">&lt;key&gt;</span>PATH<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/opt/homebrew/bin:/usr/bin:/bin<span class="nt">&lt;/string&gt;</span>   <span class="c">&lt;!-- mlx-whisper shells out to ffmpeg --&gt;</span>
+    <span class="nt">&lt;key&gt;</span>WHISPER_PORT<span class="nt">&lt;/key&gt;&lt;string&gt;</span>17495<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;key&gt;</span>WHISPER_MODEL<span class="nt">&lt;/key&gt;&lt;string&gt;</span>mlx-community/whisper-large-v3-turbo<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;/dict&gt;</span>
+  <span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;&lt;true/&gt;&lt;key&gt;</span>KeepAlive<span class="nt">&lt;/key&gt;&lt;true/&gt;</span>
+  <span class="nt">&lt;key&gt;</span>StandardOutPath<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/tmp/mlx-whisper-server.log<span class="nt">&lt;/string&gt;</span>
+  <span class="nt">&lt;key&gt;</span>StandardErrorPath<span class="nt">&lt;/key&gt;&lt;string&gt;</span>/tmp/mlx-whisper-server.log<span class="nt">&lt;/string&gt;</span>
+<span class="nt">&lt;/dict&gt;&lt;/plist&gt;</span>
+</code></pre>
+
+<p>Hook it into OpenClaw as the audio model (<code>tools.media</code>), transcode to WAV, POST, return text:<br>
+</p>
+
+<pre data-lang="json-doc"><code><span class="p">{</span>
+  <span class="nl">"tools"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nl">"media"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nl">"audio"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"enabled"</span><span class="p">:</span> <span class="kc">true</span> <span class="p">}</span><span class="p">,</span>
+      <span class="nl">"models"</span><span class="p">:</span> <span class="p">[</span><span class="p">{</span>
+        <span class="nl">"type"</span><span class="p">:</span> <span class="s2">"cli"</span><span class="p">,</span> <span class="nl">"command"</span><span class="p">:</span> <span class="s2">"bash"</span><span class="p">,</span> <span class="nl">"provider"</span><span class="p">:</span> <span class="s2">"mlx-whisper"</span><span class="p">,</span> <span class="nl">"model"</span><span class="p">:</span> <span class="s2">"whisper-large-v3-turbo"</span><span class="p">,</span>
+        <span class="nl">"capabilities"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"audio"</span><span class="p">]</span><span class="p">,</span>
+        <span class="nl">"args"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"-c"</span><span class="p">,</span>
+          <span class="s2">"TMP=$(mktemp -t stt) &amp;&amp; /opt/homebrew/bin/ffmpeg -y -i \"$1\" -f wav \"$TMP\" 2&gt;/dev/null &amp;&amp; curl -s -X POST http://localhost:17495/transcribe -F \"file=@$TMP;filename=stt.wav;type=audio/wav\" -F 'language=pt' | python3 -c \"import json,sys;d=json.load(sys.stdin);print(d.get('text',''))\" ; rm -f \"$TMP\""</span><span class="p">,</span>
+          <span class="s2">"--"</span><span class="p">]</span>
+      <span class="p">}</span><span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<blockquote>
+<p>Tip: <code>whisper-base</code> hallucinates a trailing phantom phrase on short clips. <code>whisper-large-v3-turbo</code> (≈809M, ~1.5 GB) fixes it at ~0.3 s/clip on an M3 Ultra.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="8b-2026-voice-delivery-the-duplicatemessage-trap">8b. <strong>[2026]</strong> Voice delivery: the duplicate-message trap</h2>
+
+<p>Adding TTS created a bug that took several rounds to pin down. Asking the agent for a voice note produced the audio <strong>and</strong> a text message repeating the same thing. Once, four identical audios in three seconds.</p>
+
+<p>The structural cause is worth knowing before you build on this: <strong>OpenClaw implements "voice message replaces text" only for Feishu.</strong> There is a <code>shouldSuppressFeishuTextForVoiceMedia()</code> helper, referenced solely from the Feishu path. <strong>WhatsApp has no equivalent.</strong> If a turn produces both text and media, WhatsApp delivers both. There is no config switch for this, so it can only be fixed at the instruction level.</p>
+
+<p>Three separate paths produced the same symptom, and all three had to be closed:</p>
+
+<ol>
+<li>
+<strong>The final turn text.</strong> The agent sent the audio, then ended the turn with a transcription. The rule has to be absolute: after sending media, <strong>end the turn with empty text</strong>. My first attempt allowed "one short, different sentence" and it used that latitude to send the transcription anyway. Leave zero escape hatches.</li>
+<li>
+<strong>The progress update.</strong> With path 1 closed, the order flipped: text first, audio six seconds later. It had switched to sending "one moment, recording that now", which its own instructions permitted. Progress updates need scoping to genuinely long work (multi-step research, browser automation), never to generating a file.</li>
+<li>
+<strong>Session history.</strong> The 4x audio loop was not fixed by instructions at all. The session store contained the looping pattern and the model was imitating its own recent behaviour. Clearing it fixed it. Note there is no <code>openclaw sessions delete</code> command: stop the gateway first (it rewrites stores from memory on shutdown), then write <code>{}</code> to <code>~/.openclaw/agents/&lt;id&gt;/sessions/sessions.json</code>.</li>
+</ol>
+
+<p>The general lesson: when an agent misbehaves repeatedly, check whether it is copying itself from history before you keep rewriting the prompt.</p>
+
+<hr>
+
+<h2 id="8c-2026-memory-search-needs-an-embedding-model-and-it-fails-hard">8c. <strong>[2026]</strong> Memory search needs an embedding model, and it fails hard</h2>
+
+<p>If you enable <code>memorySearch</code>, OpenClaw embeds the query before searching, so it needs a live embedding endpoint:<br>
+</p>
+
+<pre data-lang="json-doc"><code><span class="p">{</span> <span class="nl">"agents"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"defaults"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"memorySearch"</span><span class="p">:</span> <span class="p">{</span>
+  <span class="nl">"provider"</span><span class="p">:</span> <span class="s2">"ollama"</span><span class="p">,</span> <span class="nl">"model"</span><span class="p">:</span> <span class="s2">"nomic-embed-text"</span> <span class="p">}</span> <span class="p">}</span> <span class="p">}</span> <span class="p">}</span>
+</code></pre>
+
+<p>I had this pointed at a GUI app's bundled embedder, and it was <strong>silently broken for weeks</strong>. The failure mode is what makes this worth writing down: I assumed it would degrade to keyword search, because the index is hybrid and carries both FTS and vector paths. It does not. The query path embeds first, so a dead embedder kills the entire search:<br>
+</p>
+
+<pre data-lang="plaintext"><code>Memory search failed: fetch failed | connect ECONNREFUSED 127.0.0.1:1234
+</code></pre>
+
+<p>Ollama is the right home for this. It is already in this stack, it autostarts as a LaunchAgent, and <code>nomic-embed-text</code> is only 274 MB:<br>
+</p>
+
+<pre data-lang="shell"><code>ollama pull nomic-embed-text
+openclaw memory status --deep                       <span class="c"># "Embeddings: ready"</span>
+openclaw memory status --index --agent private      <span class="c"># reindex after changing model</span>
+openclaw memory status --index --agent public
+</code></pre>
+
+<p>Two things to watch. <strong>Reindex after any embedder change</strong>, since the stored index records which model built it and vector search pauses until rebuilt. And <strong>check dimensions match</strong> before switching: both nomic v1.5 builds are 768-dim, so my existing vectors stayed compatible.</p>
+
+<p>Verify semantically, not with a keyword you know is present. Query something whose words do <em>not</em> appear in the target text and confirm you still get the right chunk back.</p>
+
+<hr>
+
+<h2 id="9-gotchas-worth-knowing">9. Gotchas worth knowing</h2>
+
+<ul>
+<li>
+<strong>Co-residency throttles throughput</strong> (see §7). Keep one big model resident; <code>ollama stop &lt;model&gt;</code> frees it instantly.</li>
+<li>
+<strong>Slower model ⇒ blown cron timeouts.</strong> A research-heavy scheduled job that finished on a fast quant can time out on a slower one. Bump the job's <code>timeoutSeconds</code>, or give the cron its own faster model.</li>
+<li>
+<strong>Stale "typing…" indicator.</strong> If WhatsApp's connection drops mid-turn, the "composing" presence may never get its "stop." It's cosmetic; an <code>openclaw gateway restart</code> clears it.</li>
+<li>
+<strong>Reasoning models eat your token budget.</strong> With <code>think: true</code> and a tiny <code>max_tokens</code>, the model can spend the whole budget "thinking" and return empty <code>content</code>. Give it headroom.</li>
+<li>
+<strong>[2026] Your Mac reboots under load.</strong> Not your fault, not your RAM. See §6b, and disable <code>set_wired_limit</code>.</li>
+<li>
+<strong>[2026] Rapid gateway restarts revoke your WhatsApp session.</strong> I restarted the gateway roughly seven times in an hour while iterating on instructions. WhatsApp treated it as abuse and invalidated the linked device: <code>[whatsapp] auto-restart skipped, terminal disconnect</code>. The agent went fully offline until I re-scanned a QR. Batch your config edits and restart <strong>once</strong>. Worse, <code>openclaw channels status</code> still reports <code>linked</code>, because the local credentials survive and only the server side revoked them. Check <code>running</code>, <code>connected</code> and <code>health:</code> instead.</li>
+<li>
+<strong>[2026] Scheduled jobs confabulate.</strong> A cron that asks for facts ("summarise today's crypto news") will happily invent them if the prompt does not name the tool it must use and demand citations. Verify against the gateway log rather than trusting the message you receive. Anything a cron reports that you cannot trace to a tool call did not happen.</li>
+<li>
+<strong>[2026] An agent that "tested" something probably did not.</strong> Mine confidently reported benchmarks it structurally could not run. Check claimed actions against the tools the agent actually has.</li>
+<li>
+<strong>A cloud fallback can stay configured</strong> (e.g. an OpenAI/Anthropic OAuth profile) without ever spending API credits, just don't make it <code>primary</code>. OAuth access tokens expire and re-auth is interactive, so don't rely on it for unattended jobs.</li>
+</ul>
+
+<hr>
+
+<h2 id="10-service-map-what-autostarts">10. Service map (what autostarts)</h2>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LaunchAgent</th>
+<th>Purpose</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ai.openclaw.gateway</code></td>
+<td>the agent gateway</td>
+<td>18789 (loopback)</td>
+</tr>
+<tr>
+<td><code>homebrew.mxcl.ollama</code></td>
+<td>Ollama backend</td>
+<td>11434</td>
+</tr>
+<tr>
+<td><code>com.ollama.warmup</code></td>
+<td>pre-warm Ollama model <em>(optional; *</em>[2026]** disabled here, see §5)*</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>com.mlx-lm.server</code></td>
+<td>MLX LLM (OpenAI-compatible)</td>
+<td>8080</td>
+</tr>
+<tr>
+<td><code>com.mlx-whisper.server</code></td>
+<td>STT</td>
+<td>17495</td>
+</tr>
+<tr>
+<td><code>com.omnivoice.server</code></td>
+<td>TTS</td>
+<td>17494</td>
+</tr>
+<tr>
+<td>
+<strong>[2026]</strong> <code>com.fm-vision.server</code>
+</td>
+<td>local vision shim (image input)</td>
+<td>17496</td>
+</tr>
+</tbody>
+</table></div>
+
+<pre data-lang="shell"><code>launchctl list <span class="o">|</span> grep -E <span class="s1">'openclaw|ollama|mlx|omnivoice|fm-vision'</span>
+</code></pre>
+
+<blockquote>
+<p><strong>[2026] Verify reboot-resilience properly.</strong> <code>launchctl list</code> shows what is loaded <em>now</em>. What survives a reboot is <code>RunAtLoad</code> plus not being disabled, and those are different things. Check both:</p>
+
+<pre data-lang="shell"><code>plutil -extract RunAtLoad raw ~/Library/LaunchAgents/<span class="o">&lt;</span>label<span class="o">&gt;</span>.plist
+launchctl print-disabled gui/<span class="nv">$(</span>id -u<span class="o">)</span> <span class="o">|</span> grep <span class="o">&lt;</span>label<span class="o">&gt;</span>
+</code></pre>
+
+<p>A service can be running happily today and still be <code>=&gt; disabled</code>, in which case it will not come back after a reboot.</p>
+</blockquote>
+
+<hr>
+
+<p><em>Built and debugged interactively with Claude Code. Numbers are from a single M3 Ultra (96 GB); your mileage will vary with chip, RAM, and quant. Updated August 2026 after three months of continuous 24/7 operation, which is where most of the [2026] material came from: none of it showed up in the first week.</em></p>
+        </article>
+
+        <footer class="post-foot">
+            <p>Written by <a href="/">Bruno Mello</a>, Senior iOS &amp; AI Engineer. Also published on <a href="https://dev.to/brunocerberus/running-a-fully-local-ai-agent-on-a-mac-studio-openclaw-ollama-mlx-2425" target="_blank" rel="noopener noreferrer">DEV</a>.</p>
+            <a class="post-back" href="/#writing">&larr; All writing</a>
+        </footer>
+    </main>
+</body>
+</html>

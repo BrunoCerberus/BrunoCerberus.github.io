@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Running Local LLMs as Your AI Coding Assistant on Apple Silicon | Bruno Mello</title>
+    <meta name="description" content="Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.">
+    <meta name="author" content="Bruno Mello">
+    <meta name="theme-color" content="#0E0F13">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://brunocerberus.github.io/writing/running-local-llms-on-apple-silicon/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Running Local LLMs as Your AI Coding Assistant on Apple Silicon">
+    <meta property="og:description" content="Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.">
+    <meta property="og:url" content="https://brunocerberus.github.io/writing/running-local-llms-on-apple-silicon/">
+    <meta property="og:site_name" content="Bruno Mello">
+    <meta property="og:image" content="https://brunocerberus.github.io/images/social.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="629">
+    <meta property="article:published_time" content="2026-02-07T04:25:48Z">
+    <meta property="article:modified_time" content="2026-08-28T04:34:27Z">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Running Local LLMs as Your AI Coding Assistant on Apple Silicon">
+    <meta name="twitter:description" content="Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.">
+    <meta name="twitter:image" content="https://brunocerberus.github.io/images/social.jpg">
+    <link rel="icon" href="/images/avatar-72.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Running Local LLMs as Your AI Coding Assistant on Apple Silicon",
+    "description": "Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.",
+    "datePublished": "2026-02-07T04:25:48Z",
+    "dateModified": "2026-08-28T04:34:27Z",
+    "url": "https://brunocerberus.github.io/writing/running-local-llms-on-apple-silicon/",
+    "mainEntityOfPage": "https://brunocerberus.github.io/writing/running-local-llms-on-apple-silicon/",
+    "image": "https://brunocerberus.github.io/images/social.jpg",
+    "keywords": [
+        "AI Coding",
+        "Apple Silicon",
+        "LLM",
+        "MLX"
+    ],
+    "inLanguage": "en",
+    "author": {
+        "@type": "Person",
+        "@id": "https://brunocerberus.github.io/#bruno",
+        "name": "Bruno Mello",
+        "url": "https://brunocerberus.github.io/"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://brunocerberus.github.io/#bruno",
+        "name": "Bruno Mello"
+    },
+    "sameAs": "https://dev.to/brunocerberus/running-local-llms-on-apple-silicon-2ecm"
+}
+    </script>
+    <script>
+        (function () {
+            try {
+                document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="bar">
+        <a class="bar-brand" href="/"><img src="/images/avatar-72.png" alt="" width="32" height="32"> Bruno Mello</a>
+        <a class="bar-link" href="/#writing">All writing</a>
+    </header>
+
+    <main id="main" class="post">
+        <header class="post-head">
+            <p class="post-meta"><time datetime="2026-02-07T04:25:48Z">Feb 2026</time> · updated Aug 2026 · 14 min read</p>
+            <h1>Running Local LLMs as Your AI Coding Assistant on Apple Silicon</h1>
+            <p class="post-lede">Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.</p>
+            <ul class="post-tags"><li>AI Coding</li><li>Apple Silicon</li><li>LLM</li><li>MLX</li></ul>
+            
+        </header>
+
+        <article class="post-body">
+<blockquote>
+<p><strong>Updated August 2026.</strong> The original version of this post ran Qwen3-Coder-30B on <code>mlx_lm.server</code> under mlx-lm 0.30.6. Eighteen months of daily use later, the architecture still holds, but almost everything I learned since then is about the things that only show up after you run this setup <em>continuously</em>: a still-unfixed Apple GPU driver bug, why your Mac gets slower as context fills, why benchmarks lie to you, and why the "easy" GUI option is not actually faster. Original content is preserved below; new material is marked <strong>[2026]</strong>.</p>
+</blockquote>
+
+<p><strong>Tags:</strong> #llm #ai #programming #apple</p>
+
+<hr>
+
+<h2 id="what-were-building">What We're Building</h2>
+
+<p>The objective is to operate "OpenCode", an open-source agentic coding CLI, powered by a large language model running entirely on your Mac, without cloud dependencies, API costs, or external data transmission.</p>
+
+<h2 id="the-architecture-three-layers">The Architecture (Three Layers)</h2>
+
+<p>Three interconnected components work together:</p>
+
+<ol>
+<li>
+<strong>OpenCode (The App)</strong> - User interface that sends messages and executes tools like file reading and code editing</li>
+<li>
+<strong>mlx_lm.server (The Hub)</strong> - Middleware translating between OpenCode and the model via HTTP on localhost:8080</li>
+<li>
+<strong>The LLM (The Brain)</strong> - Neural network processing numerical representations of text</li>
+</ol>
+
+<h3 id="key-concepts">Key Concepts</h3>
+
+<p><strong>Tokens</strong> are numerical representations of text. Models process these numbers rather than raw text, with tokenizers handling conversion between text and token sequences.</p>
+
+<p><strong>Tool Calls</strong> represent structured requests where the model cannot directly access files but can request actions. The model outputs a tool call, the application executes it, and results feed back to the model for continued reasoning.</p>
+
+<p><strong>Tool Parsers</strong> interpret model-specific output formats. Different architectures use different structures (XML tags, JSON, special tokens), requiring appropriate parsers for proper function.</p>
+
+<h2 id="what-is-mlx">What Is MLX?</h2>
+
+<p>MLX is Apple's machine learning framework optimized for Apple Silicon. The key advantage: unified memory architecture allows the CPU and GPU to share RAM, enabling efficient model loading without copying overhead.</p>
+
+<p><strong>mlx-lm</strong> provides model loading, inference, and an OpenAI-compatible HTTP server through <code>mlx_lm.server</code>.</p>
+
+<hr>
+
+<h2 id="2026-the-bug-nobody-warns-you-about-kernel-panics-from-raw-setwiredlimit-endraw-"><strong>[2026]</strong> The Bug Nobody Warns You About: Kernel Panics from <code>set_wired_limit</code></h2>
+
+<p>This is the most important thing in this post. If you take one thing away, take this.</p>
+
+<p>If you run <code>mlx_lm.server</code> as a long-lived service, your Mac can <strong>kernel panic and reboot</strong>. Not crash the Python process: reboot the entire machine. The signature is:<br>
+</p>
+
+<pre data-lang="plaintext"><code>panic(cpu 8 caller 0x...): "completeMemory() prepare count underflow" @IOGPUMemory.cpp:550
+Kernel Extensions in backtrace:
+   com.apple.iokit.IOGPUFamily(...)
+</code></pre>
+
+<p>This is tracked as <a href="https://github.com/ml-explore/mlx/issues/3186" target="_blank" rel="noopener noreferrer">ml-explore/mlx#3186</a>, open since March 2026. As of late August 2026 it is <strong>still unfixed, with no response from Apple or the MLX maintainers</strong> across the entire thread. It has been reproduced on M1 Ultra, M3 Ultra, M4 base, M4 Pro, M4 Max and M5, from 32GB to 256GB, so it is not a "you bought the wrong Mac" problem.</p>
+
+<h3 id="what-actually-triggers-it">What actually triggers it</h3>
+
+<p>The valuable work in that thread is a controlled single-variable isolation by a commenter running ten fresh-server soak runs per arm (<a href="https://gist.github.com/ronm92130/9bf97b300175be8e4f578c6e295feeaa" target="_blank" rel="noopener noreferrer">full report and shim</a>). The findings overturned the obvious assumption:</p>
+
+<ul>
+<li>
+<strong>It is not prefill size.</strong> A faithful replay of a crashing session, sequential requests with prefills up to 23k tokens, ran <strong>111 minutes clean</strong>.</li>
+<li>
+<strong>It is concurrency plus prompt-cache eviction churn.</strong> Add two concurrent request streams and unique prompts overflowing <code>--prompt-cache-bytes</code>, and it panics in <strong>102 to 108 seconds, 3 out of 3 cold boots</strong>.</li>
+<li>
+<strong>It is not OOM.</strong> Genuine memory exhaustion produces a clean userspace Metal error. The panic happens with headroom to spare.</li>
+</ul>
+
+<h3 id="the-one-mitigation-that-works">The one mitigation that works</h3>
+
+<p><code>mlx_lm.server</code> calls <code>mx.set_wired_limit(...)</code> at startup, raising the wired memory ceiling to roughly 75% of RAM. Wired pages cannot be reclaimed by the OS. That single call is the discriminating factor:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Change (one variable per arm)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none (stock)</td>
+<td>panic x3 @ 102 to 108s</td>
+</tr>
+<tr>
+<td><strong><code>set_wired_limit</code> never called</strong></td>
+<td><strong>no panic, 10/10 runs, 4.2h</strong></td>
+</tr>
+<tr>
+<td>+ also no periodic <code>clear_cache</code>
+</td>
+<td><strong>no panic, 10/10 runs, 5.0h</strong></td>
+</tr>
+<tr>
+<td>only skip periodic <code>clear_cache</code>
+</td>
+<td>panic @ 99.9s</td>
+</tr>
+<tr>
+<td>
+<code>sysctl iogpu.disable_wired_collector=1</code> + metal4 async mapping off</td>
+<td>panic @ 109.6s</td>
+</tr>
+<tr>
+<td>RotatingKVCache / lower wired cap / <code>MLX_MAX_OPS_PER_BUFFER</code>
+</td>
+<td>die earlier as clean userspace OOM</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Note what <strong>fails</strong>: the sysctl workarounds you will find on forums, and bounding the KV cache. Also worth knowing, <code>--max-kv-size</code> is <strong>silently ignored</strong> for architectures that define <code>make_cache</code> (the Qwen3.5 hybrids, for example).</p>
+
+<p>The cost of the fix is about <strong>3% sequential throughput</strong>, because weights become pageable.</p>
+
+<h3 id="implementing-it">Implementing it</h3>
+
+<p>There is <strong>no upstream opt-out</strong>. As of mlx-lm 0.31.3, <code>mx.set_wired_limit</code> is still called unconditionally in seven places, including <code>mlx_lm/server.py</code>. So you wrap the server in a launcher that no-ops it before importing:<br>
+</p>
+
+<pre data-lang="python"><code><span class="c1">#!/usr/bin/env python3</span>
+<span class="s2">"""Launcher that disables set_wired_limit before mlx_lm.server starts.
+Mitigation for ml-explore/mlx#3186."""</span>
+<span class="k">import</span> <span class="n">os</span><span class="p">,</span> <span class="n">sys</span>
+<span class="k">import</span> <span class="n">mlx</span><span class="p">.</span><span class="n">core</span> <span class="k">as</span> <span class="n">mx</span>
+
+<span class="k">def</span> <span class="nf">main</span><span class="p">(</span><span class="p">)</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">os</span><span class="p">.</span><span class="n">environ</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">"MLX_LM_DISABLE_WIRED_LIMIT"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+        <span class="n">mx</span><span class="p">.</span><span class="n">set_wired_limit</span> <span class="o">=</span> <span class="k">lambda</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">**</span><span class="n">k</span><span class="p">:</span> <span class="mi">0</span>
+        <span class="k">print</span><span class="p">(</span><span class="s2">"[shim] wired limit disabled"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="p">.</span><span class="n">stderr</span><span class="p">)</span>
+    <span class="k">from</span> <span class="n">mlx_lm</span><span class="p">.</span><span class="n">server</span> <span class="k">import</span> <span class="n">main</span> <span class="k">as</span> <span class="n">server_main</span>
+    <span class="n">sys</span><span class="p">.</span><span class="n">argv</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mlx_lm.server"</span><span class="p">]</span> <span class="o">+</span> <span class="n">sys</span><span class="p">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="p">]</span>
+    <span class="nf">server_main</span><span class="p">(</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nf">main</span><span class="p">(</span><span class="p">)</span>
+</code></pre>
+
+<p>Patching at the <code>mlx.core</code> module level matters: <code>mlx_lm</code> shares that module object, so every call site is covered, including the one inside <code>server.py</code> that a narrower patch would miss.</p>
+
+<p>Run it with <code>MLX_LM_DISABLE_WIRED_LIMIT=1</code> and confirm the <code>[shim]</code> line appears in your logs. Do not assume it applied.</p>
+
+<hr>
+
+<h2 id="2026-why-your-mac-gets-laggy-as-context-fills"><strong>[2026]</strong> Why Your Mac Gets Laggy as Context Fills</h2>
+
+<p>I lived with this for months without diagnosing it: the further a coding session got through a large context window, the more the <strong>whole machine</strong> dragged. Not just the model, everything.</p>
+
+<p>It is the same wired memory, viewed from a different angle. As the KV cache grows, wired allocations grow with it, and wired pages <strong>cannot be reclaimed by macOS</strong>. So instead of the OS paging something out, your entire system starves.</p>
+
+<p>With the shim in place, the same memory is pageable. Under a heavy multi-compaction session I watched free RAM dip to 44% and then recover to 86% once the task finished. That reclaim is exactly what wiring prevents. Same workload, no lag.</p>
+
+<p>This is worth internalizing: <strong>that lag is not "the model is big", it is the early stage of the same unreclaimable-memory pathology that ends in the kernel panic above.</strong> If your Mac gets sluggish at high context, you are on the road to a reboot.</p>
+
+<hr>
+
+<h2 id="setting-up">Setting Up</h2>
+
+<h3 id="prerequisites">Prerequisites</h3>
+
+<ul>
+<li>Apple Silicon Mac (M1 or newer)</li>
+<li>Minimum 32GB RAM (64GB+ recommended)</li>
+<li>macOS with Homebrew</li>
+</ul>
+
+<h3 id="installation-steps">Installation Steps</h3>
+
+<p><strong>Step 1: Install Python 3.12</strong><br>
+</p>
+
+<pre data-lang="shell"><code>brew install python@3.12
+</code></pre>
+
+<p><strong>Step 2: Create Virtual Environment</strong><br>
+</p>
+
+<pre data-lang="shell"><code>/opt/homebrew/bin/python3.12 -m venv ~/mlx-env
+<span class="nb">source</span> ~/mlx-env/bin/activate
+pip install --upgrade pip
+pip install mlx-lm
+</code></pre>
+
+<p><strong>Step 3: Install OpenCode</strong><br>
+</p>
+
+<pre data-lang="shell"><code>npm install -g opencode-ai
+<span class="c"># or</span>
+brew install anomalyco/tap/opencode
+</code></pre>
+
+<p><strong>Step 4: Start Model Server</strong><br>
+</p>
+
+<pre data-lang="shell"><code><span class="nb">source</span> ~/mlx-env/bin/activate
+mlx_lm.server --model mlx-community/Qwen3-Coder-30B-A3B-Instruct-8bit --port 8080
+</code></pre>
+
+<p><strong>Step 5: Configure OpenCode</strong></p>
+
+<p>Create <code>~/.config/opencode/opencode.json</code>:<br>
+</p>
+
+<pre data-lang="json"><code><span class="p">{</span>
+  <span class="nl">"$schema"</span><span class="p">:</span> <span class="s2">"https://opencode.ai/config.json"</span><span class="p">,</span>
+  <span class="nl">"provider"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nl">"mlx"</span><span class="p">:</span> <span class="p">{</span>
+      <span class="nl">"npm"</span><span class="p">:</span> <span class="s2">"@ai-sdk/openai-compatible"</span><span class="p">,</span>
+      <span class="nl">"name"</span><span class="p">:</span> <span class="s2">"MLX (local)"</span><span class="p">,</span>
+      <span class="nl">"options"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nl">"baseURL"</span><span class="p">:</span> <span class="s2">"http://localhost:8080/v1"</span>
+      <span class="p">}</span><span class="p">,</span>
+      <span class="nl">"models"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="nl">"mlx-community/Qwen3-Coder-30B-A3B-Instruct-8bit"</span><span class="p">:</span> <span class="p">{</span>
+          <span class="nl">"name"</span><span class="p">:</span> <span class="s2">"Qwen3-Coder 30B 8bit"</span><span class="p">,</span>
+          <span class="nl">"tools"</span><span class="p">:</span> <span class="p">{</span> <span class="nl">"task"</span><span class="p">:</span> <span class="kc">true</span> <span class="p">}</span>
+        <span class="p">}</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="2026-running-it-as-a-real-service"><strong>[2026]</strong> Running It as a Real Service</h3>
+
+<p>Step 4 above is fine for trying things out, but a terminal-bound server dies with your terminal. Here is the LaunchAgent I actually use, at <code>~/Library/LaunchAgents/com.mlx-lm.coder.plist</code>, wired through the shim:<br>
+</p>
+
+<pre data-lang="xml"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="cp">&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;</span>
+<span class="nt">&lt;plist</span> <span class="na">version</span><span class="o">=</span><span class="s">"1.0"</span><span class="nt">&gt;</span>
+<span class="nt">&lt;dict&gt;</span>
+    <span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;</span>
+    <span class="nt">&lt;string&gt;</span>com.mlx-lm.coder<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+    <span class="nt">&lt;array&gt;</span>
+        <span class="nt">&lt;string&gt;</span>/Users/you/mlx-env/bin/python3<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>/Users/you/mlx-env/mlx_server_shim.py<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>--model<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>/Users/you/mlx-models/Qwen3.8-27B-MLX-4bit<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>--port<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>8081<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>--chat-template-args<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>{"enable_thinking": true}<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>--prompt-cache-size<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>4<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>--prompt-cache-bytes<span class="nt">&lt;/string&gt;</span>
+        <span class="nt">&lt;string&gt;</span>8000000000<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;/array&gt;</span>
+    <span class="nt">&lt;key&gt;</span>EnvironmentVariables<span class="nt">&lt;/key&gt;</span>
+    <span class="nt">&lt;dict&gt;</span>
+        <span class="nt">&lt;key&gt;</span>MLX_LM_DISABLE_WIRED_LIMIT<span class="nt">&lt;/key&gt;</span>
+        <span class="nt">&lt;string&gt;</span>1<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;/dict&gt;</span>
+    <span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;</span>
+    <span class="nt">&lt;true/&gt;</span>
+    <span class="nt">&lt;key&gt;</span>KeepAlive<span class="nt">&lt;/key&gt;</span>
+    <span class="nt">&lt;true/&gt;</span>
+    <span class="nt">&lt;key&gt;</span>StandardOutPath<span class="nt">&lt;/key&gt;</span>
+    <span class="nt">&lt;string&gt;</span>/tmp/mlx-lm-coder.log<span class="nt">&lt;/string&gt;</span>
+    <span class="nt">&lt;key&gt;</span>StandardErrorPath<span class="nt">&lt;/key&gt;</span>
+    <span class="nt">&lt;string&gt;</span>/tmp/mlx-lm-coder.log<span class="nt">&lt;/string&gt;</span>
+<span class="nt">&lt;/dict&gt;</span>
+<span class="nt">&lt;/plist&gt;</span>
+</code></pre>
+
+<h3 id="2026-the-launchd-trap-that-cost-me-an-hour"><strong>[2026]</strong> The launchd Trap That Cost Me an Hour</h3>
+
+<p><strong><code>launchctl kickstart -k</code> restarts the process but reuses launchd's cached job definition. Your edited plist is silently ignored.</strong></p>
+
+<p>The service comes back, the port answers, the logs look healthy, and your change did nothing. I edited that plist three times (added a token cap, changed concurrency, repointed <code>--model</code> to a new path) and none of it applied. I only noticed when the server failed to load after I moved the weights and the log showed it still opening the <em>old</em> path.</p>
+
+<p>After any plist edit:<br>
+</p>
+
+<pre data-lang="shell"><code>launchctl bootout gui/<span class="nv">$(</span>id -u<span class="o">)</span>/com.mlx-lm.coder
+launchctl bootstrap gui/<span class="nv">$(</span>id -u<span class="o">)</span> ~/Library/LaunchAgents/com.mlx-lm.coder.plist
+</code></pre>
+
+<p>Then verify against the <strong>running process</strong>, never the file:<br>
+</p>
+
+<pre data-lang="shell"><code>ps -o <span class="nv">args</span><span class="o">=</span> -p <span class="nv">$(</span>pgrep -f mlx_server_shim.py<span class="o">)</span> <span class="o">|</span> tr <span class="s1">' '</span> <span class="s1">'\n'</span>
+</code></pre>
+
+<p>A corollary, since <code>KeepAlive</code> respawns a crashed server transparently: when you health-check a long-running service, <strong>compare the PID</strong>, not whether the port responds. A crash and respawn looks identical to healthy uptime from the outside.</p>
+
+<hr>
+
+<h2 id="2026-do-not-trust-your-own-benchmarks"><strong>[2026]</strong> Do Not Trust Your Own Benchmarks</h2>
+
+<p>I nearly published a completely fabricated result, and the mistake is easy to make.</p>
+
+<p>I upgraded MLX, benchmarked, and measured a <strong>2.7x speedup</strong>: 30 tok/s before, 84 tok/s after. Wonderful. Except a second model was resident on the GPU during the "before" run and not during the "after" run. With the GPU actually quiet, both versions do about <strong>83 tok/s</strong>. The upgrade changed nothing.</p>
+
+<p>On unified memory, a co-resident model does not just compete for RAM, it competes for <strong>memory bandwidth</strong>, which is the binding constraint for decode. That is enough to halve your numbers.</p>
+
+<p><strong>The tell is variance.</strong> A contaminated sweep produced 20.5, 36.6 and 72.4 tok/s for the same config. Wild run-to-run spread means contention, not noise. Clean runs are boring and tight.</p>
+
+<p>So: before trusting any local LLM timing, confirm nothing else holds a model.<br>
+</p>
+
+<pre data-lang="shell"><code>pgrep -fl mlx_server_shim.py   <span class="c"># or your equivalent</span>
+</code></pre>
+
+<p>And build the check into the harness so it aborts rather than producing a plausible wrong number.</p>
+
+<hr>
+
+<h2 id="2026-reading-mlx-releases-does-this-commit-help-you"><strong>[2026]</strong> Reading MLX Releases: Does This Commit Help <em>You</em>?</h2>
+
+<p>MLX ships fast, and release notes look exciting. Most of it will not touch your workload. A concrete example from 0.32.2:</p>
+
+<ul>
+<li>
+<strong>"Read each K/V byte once in gqa-8 decode attention"</strong> looked like a direct win for my chat model. It does nothing for it. That path targets a <strong>GQA ratio of 8</strong>, and Gemma 4 26B-A4B is 16 attention heads over 8 KV heads, a <strong>ratio of 2</strong>. It never enters the optimized path.</li>
+<li>
+<strong>"Fused full-attention path for head_dim 256"</strong> was even more tempting, since that model <em>does</em> have <code>head_dim: 256</code>. But it is gated to <strong>NAX</strong> devices, and an M3 Ultra reports <code>applegpu_g15d</code>.</li>
+</ul>
+
+<p>Measured before and after on a quiet GPU: identical within noise.</p>
+
+<p>The practical habit is to check the commit against your model's actual <code>config.json</code> before getting excited:<br>
+</p>
+
+<pre data-lang="shell"><code>python3 -c <span class="s2">"
+import json; c=json.load(open('config.json')); t=c.get('text_config',c)
+h,kv=t['num_attention_heads'],t['num_key_value_heads']
+print('heads',h,'kv',kv,'GQA ratio',h//kv,'head_dim',t.get('head_dim'))"</span>
+</code></pre>
+
+<p>None of this means "skip the upgrade". I kept 0.32.2 because it is a large correctness release with no regression. It just is not a speedup, and I would rather say so than repeat a changelog.</p>
+
+<hr>
+
+<h2 id="2026-lm-studio-vs-direct-raw-mlxlmserver-endraw-"><strong>[2026]</strong> LM Studio vs Direct <code>mlx_lm.server</code></h2>
+
+<p>I ran the coder through LM Studio for a while, because JIT loading with an idle TTL is genuinely convenient. Then I moved it back to a direct <code>mlx_lm.server</code>. The measured difference on an identical agentic task:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>Same task, end to end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct <code>mlx_lm.server</code>
+</td>
+<td><strong>63.7s</strong></td>
+</tr>
+<tr>
+<td>LM Studio (MLX engine)</td>
+<td><strong>65.1s</strong></td>
+</tr>
+</tbody>
+</table></div>
+
+<p>A wash, and it should be: <strong>LM Studio's Apple Silicon engine is mlx-lm underneath.</strong> Same model, same quant, same speed. Anyone telling you one is dramatically faster than the other is measuring something else, probably contention (see above).</p>
+
+<p>The real differences are operational:</p>
+
+<p><strong>Direct <code>mlx_lm.server</code> wins on:</strong></p>
+
+<ul>
+<li>Exact version control over mlx and mlx-lm</li>
+<li>The wired-limit shim, which is the whole ballgame. LM Studio raises the wired limit and gives you no way to stop it</li>
+<li>No cold start, since the model never idles out</li>
+<li>Prompt cache that persists across sessions</li>
+</ul>
+
+<p><strong>LM Studio wins on:</strong></p>
+
+<ul>
+<li>JIT load plus idle TTL, so the model leaves RAM when unused. <code>mlx_lm.server</code> has no TTL and holds the model forever</li>
+<li>A GUI, per-model load profiles, and <code>reasoningEffort</code> in the API</li>
+</ul>
+
+<p>That last point matters if you migrate: <code>reasoningEffort</code> is an LM Studio API extension. <code>mlx_lm.server</code> ignores it. Set reasoning server-side instead, via <code>--chat-template-args '{"enable_thinking": true}'</code>. Check your model's <code>chat_template.jinja</code> for what it accepts. Qwen3.8 takes <code>reasoning_effort</code> of <code>xhigh</code>, <code>medium</code> or <code>low</code>, and raises on anything else.</p>
+
+<p>My conclusion: use LM Studio to <em>explore</em> models, run production through <code>mlx_lm.server</code> with the shim.</p>
+
+<hr>
+
+<h2 id="2026-opencode-harness-gotchas"><strong>[2026]</strong> OpenCode Harness Gotchas</h2>
+
+<p>Two behaviors that cost me real debugging time, because both look exactly like the model hanging:</p>
+
+<ul>
+<li>
+<strong><code>opencode run</code> blocks forever at init waiting on a permission prompt</strong> when there is no TTY. It never sends a single request to your server. Pass <code>--auto</code>.</li>
+<li>
+<strong>It ignores the process working directory</strong>, resolving the project to <code>$HOME</code> and then failing its file picker with "Can not run certain FFF features in a file system root or home directories". Pass <code>--dir &lt;path&gt;</code>.</li>
+</ul>
+
+<p>Both hangs reproduce identically against any backend, so a stall here is never evidence about your model or your server. Check whether a request actually arrived before you blame inference:<br>
+</p>
+
+<pre data-lang="shell"><code>grep -c <span class="s2">"POST /v1/chat/completions"</span> /tmp/mlx-lm-coder.log
+</code></pre>
+
+<hr>
+
+<h2 id="the-model-hunt">The Model Hunt</h2>
+
+<p><em>(Original 2025 content, preserved. Current recommendation follows.)</em></p>
+
+<h3 id="attempt-1-glm47flash4bit">Attempt 1: GLM-4.7-Flash-4bit</h3>
+
+<p>Failed because general-purpose models lack the precision needed for agentic coding workflows, producing repetitive loops on complex tasks.</p>
+
+<h3 id="attempt-2-qwen2572binstruct4bit">Attempt 2: Qwen2.5-72B-Instruct-4bit</h3>
+
+<p>Downloaded successfully (~40GB) but processing took 18 minutes for modest context, causing connection crashes. Dense models activate every parameter per token, making them prohibitively slow despite fitting in RAM.</p>
+
+<h3 id="attempt-3-devstralsmall224b8bit">Attempt 3: Devstral-Small-2-24B-8bit</h3>
+
+<p>Server warning stated: "Received tools but model does not support tool calling." No available parser existed for this architecture in mlx-lm v0.30.6.</p>
+
+<h3 id="attempt-4-qwen3coder30ba3binstruct8bit-winner">Attempt 4: Qwen3-Coder-30B-A3B-Instruct-8bit (Winner)</h3>
+
+<p>Successfully operated with correct tool parsing, strong instruction-following, and adequate speed. Uses approximately 33GB RAM. Mixture of Experts architecture activates only 3B of 30B parameters per token, achieving 3B-model inference speed with 30B-model knowledge.</p>
+
+<h3 id="attempt-5-qwen3codernext4bit-winner-after-bug-fix">Attempt 5: Qwen3-Coder-Next-4bit (Winner After Bug Fix)</h3>
+
+<p>The crash revealed a critical debugging lesson. The model shipped with <code>"tool_parser_type": "json_tools"</code> in its config, but outputs XML-formatted tool calls. The parser attempted JSON parsing on XML content, causing immediate failure.</p>
+
+<p><strong>The Fix:</strong> Manually edit the cached <code>tokenizer_config.json</code>:<br>
+</p>
+
+<pre data-lang="shell"><code>find ~/.cache/huggingface/hub/models--mlx-community--Qwen3-Coder-Next-4bit \
+  -name <span class="s2">"tokenizer_config.json"</span>
+</code></pre>
+
+<p>Change <code>"json_tools"</code> to <code>"qwen3_coder"</code>. After restart, tool calling functions properly.</p>
+
+<h3 id="2026-current-daily-driver-qwen3827b-mlx-4bit"><strong>[2026]</strong> Current Daily Driver: Qwen3.8-27B MLX 4-bit</h3>
+
+<p>Dense 27B, 256k native context, and it loads text-only under <code>mlx_lm</code> despite shipping a vision config (<code>model_type: qwen3_5</code>, with a <code>text_config</code> block). Roughly 15GB on disk, about <strong>34 tok/s</strong> decode on an M3 Ultra.</p>
+
+<p>Yes, dense, after I spent 2025 preaching MoE. The nuance I would add now: MoE still wins decisively on <strong>throughput per parameter</strong>, but a 27B dense model at 4-bit is fast enough for interactive agentic work while being noticeably more reliable at tool calling and long-horizon edits. For comparison, on the same machine a 26B-A4B MoE chat model runs about 83 tok/s, roughly 2.4x the tokens per second, and it is the right pick for conversation. For coding I will trade tok/s for fewer wrong turns.</p>
+
+<p>Measured in real use: multiple compactions in a single session, prefills up to <strong>146,838 tokens</strong>, 324 requests served, zero crashes. That last number is only possible because of the wired-limit shim. The original issue report in mlx#3186 was a panic on a ~173k-token prefill, which is the same territory.</p>
+
+<h3 id="quantization-note">Quantization Note</h3>
+
+<p>The community now publishes many quants of the same model at nearly the same size, and they are not equivalent. Measured against the bf16 original by top-1 token agreement, at ~16GB the various 4-bit builds land around 89%, while a 5.00bpw DWQ build at 17.7GB reaches ~91.5%, and 6-bit at 22.8GB reaches ~96.6%. If you have the RAM headroom, going one step up in bits buys more fidelity than switching between same-size 4-bit builds.</p>
+
+<p>Treat vendor-published agreement charts with mild suspicion, though: DWQ methods are <em>trained</em> to reproduce the parent model's outputs, so "agreement with bf16" is a metric they optimize for directly. It is a fair number, not a neutral one.</p>
+
+<h3 id="model-comparison-table">Model Comparison Table</h3>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Type</th>
+<th>RAM</th>
+<th>Speed</th>
+<th>Tool Calls</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLM-4.7-Flash-4bit</td>
+<td>MoE</td>
+<td>~16GB</td>
+<td>Fast</td>
+<td>Yes</td>
+<td>Loops on complex tasks</td>
+</tr>
+<tr>
+<td>Qwen2.5-72B-4bit</td>
+<td>Dense</td>
+<td>~42GB</td>
+<td>Very slow</td>
+<td>Untested</td>
+<td>Too slow for interactive use</td>
+</tr>
+<tr>
+<td>Devstral-24B-8bit</td>
+<td>Dense</td>
+<td>~25GB</td>
+<td>Medium</td>
+<td>No (no parser)</td>
+<td>Dead on arrival</td>
+</tr>
+<tr>
+<td>Qwen3-Coder-30B-8bit</td>
+<td>MoE</td>
+<td>~33GB</td>
+<td>Fast</td>
+<td>Yes</td>
+<td>Good 2025 pick</td>
+</tr>
+<tr>
+<td>Qwen3-Coder-Next-4bit</td>
+<td>MoE</td>
+<td>~50GB</td>
+<td>Fast</td>
+<td>Yes (after fix)</td>
+<td>Best quality (needs 64GB+ RAM)</td>
+</tr>
+<tr>
+<td><strong>Qwen3.8-27B-MLX-4bit</strong></td>
+<td>Dense</td>
+<td>~15GB</td>
+<td>~34 tok/s</td>
+<td>Yes</td>
+<td><strong>[2026] Current daily driver</strong></td>
+</tr>
+</tbody>
+</table></div>
+
+<hr>
+
+<h2 id="tool-call-flow">Tool Call Flow</h2>
+
+<p>Complete sequence from user input to response:</p>
+
+<ol>
+<li>User enters query in OpenCode</li>
+<li>HTTP POST sends message and available tools to localhost:8080</li>
+<li>Server tokenizes message to token IDs</li>
+<li>Model runs inference on GPU</li>
+<li>Parser (e.g., qwen3_coder) converts XML output to structured JSON</li>
+<li>OpenCode receives parsed tool call and executes it</li>
+<li>Model receives execution results and generates natural language response</li>
+</ol>
+
+<h2 id="ram-and-model-selection-guidance">RAM and Model Selection Guidance</h2>
+
+<p><strong>RAM Requirements:</strong></p>
+
+<ul>
+<li>16GB: Small models only (7B-4bit), tight margins</li>
+<li>32GB: 7B-8bit or 13B-4bit comfortably</li>
+<li>64GB: Qwen3-Coder-30B-8bit (optimal)</li>
+<li>96GB+: Qwen3-Coder-Next-4bit or multiple models</li>
+</ul>
+
+<p>Keep models under 75% of total RAM for system overhead.</p>
+
+<p><strong>[2026] A correction to my own advice above:</strong> "keep models under 75% of RAM" is where the danger actually lives, because ~75% is precisely what <code>set_wired_limit</code> claims by default. The rule is not wrong, but it is not the safety margin I implied. With wiring left enabled you can sit comfortably inside that budget and still panic the kernel, because the problem is <em>unreclaimable</em> memory, not <em>insufficient</em> memory. Disable the wired limit and the same budget behaves the way you expect.</p>
+
+<p><strong>MoE vs Dense Models:</strong><br>
+Mixture of Experts architectures activate only a subset of parameters per token, providing speed comparable to smaller dense models while maintaining quality approaching their full parameter count. For local inference, MoE models deliver superior speed-to-quality ratios.</p>
+
+<h2 id="predownload-checklist">Pre-Download Checklist</h2>
+
+<ol>
+<li>Verify mlx-lm has a tool parser for the architecture</li>
+<li>Confirm it's a coding-focused model</li>
+<li>Prefer MoE over dense architectures for interactive use</li>
+<li>Check quantization level against available RAM</li>
+<li>Validate <code>tool_parser_type</code> in the model's <code>tokenizer_config.json</code> matches actual output format</li>
+<li>
+<strong>[2026]</strong> Check <code>num_attention_heads</code> / <code>num_key_value_heads</code> if you care about specific kernel optimizations</li>
+<li>
+<strong>[2026]</strong> If it ships a vision config, confirm <code>mlx_lm</code> loads it text-only before committing to the download</li>
+</ol>
+
+<h2 id="debugging-tips">Debugging Tips</h2>
+
+<ul>
+<li>
+<strong>Looping responses:</strong> Model may lack agentic coding capability; try alternatives</li>
+<li>
+<strong>"Model does not support tool calling":</strong> No parser available for this architecture in current mlx-lm version</li>
+<li>
+<strong>JSON decode errors on tool calls:</strong> Parser mismatch; verify <code>tool_parser_type</code> in config</li>
+<li>
+<strong>Very slow responses:</strong> Dense model too large; switch to MoE or more quantized variant</li>
+<li>
+<strong>Connection failures:</strong> Ensure server runs on correct port matching OpenCode configuration</li>
+<li>
+<strong>[2026] Machine reboots under load:</strong> Not your fault. mlx#3186. Disable <code>set_wired_limit</code>
+</li>
+<li>
+<strong>[2026] Whole Mac lags as context fills:</strong> Same root cause. Wired memory cannot be reclaimed</li>
+<li>
+<strong>[2026] Config change had no effect:</strong> If it is a LaunchAgent, <code>kickstart</code> ignored your plist edit. Use bootout plus bootstrap</li>
+<li>
+<strong>[2026] Benchmark numbers swing wildly:</strong> Another model is resident. Check before believing anything</li>
+<li>
+<strong>[2026] <code>opencode run</code> hangs with no server request:</strong> Missing <code>--auto</code> or <code>--dir</code>, not a model problem</li>
+</ul>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>Running local AI coding assistants on Apple Silicon is practical and achievable, and eighteen months on I still use this daily instead of a cloud assistant.</p>
+
+<p>What changed is my sense of where the difficulty lives. In 2025 I thought the hard part was model selection and tool parsers. Those are solved problems now. The hard part is everything that only appears once the thing runs continuously: an Apple driver bug nobody has fixed, memory that the OS cannot reclaim, benchmarks that lie when a second model is resident, and service tooling that silently ignores your edits.</p>
+
+<p>None of that is in a quickstart guide, which is why it is in this one.</p>
+
+<h2 id="resources">Resources</h2>
+
+<ul>
+<li><a href="https://github.com/ml-explore/mlx" target="_blank" rel="noopener noreferrer">MLX on GitHub</a></li>
+<li><a href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener noreferrer">mlx-lm on GitHub</a></li>
+<li><a href="https://opencode.ai" target="_blank" rel="noopener noreferrer">OpenCode</a></li>
+<li><a href="https://huggingface.co/mlx-community" target="_blank" rel="noopener noreferrer">MLX Community on HuggingFace</a></li>
+<li>
+<strong>[2026]</strong> <a href="https://github.com/ml-explore/mlx/issues/3186" target="_blank" rel="noopener noreferrer">mlx#3186: the IOGPU kernel panic</a>
+</li>
+<li>
+<strong>[2026]</strong> <a href="https://gist.github.com/ronm92130/9bf97b300175be8e4f578c6e295feeaa" target="_blank" rel="noopener noreferrer">Trigger isolation and launcher shim</a>
+</li>
+</ul>
+        </article>
+
+        <footer class="post-foot">
+            <p>Written by <a href="/">Bruno Mello</a>, Senior iOS &amp; AI Engineer. Also published on <a href="https://dev.to/brunocerberus/running-local-llms-on-apple-silicon-2ecm" target="_blank" rel="noopener noreferrer">DEV</a>.</p>
+            <a class="post-back" href="/#writing">&larr; All writing</a>
+        </footer>
+    </main>
+</body>
+</html>

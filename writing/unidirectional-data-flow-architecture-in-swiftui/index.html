@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Unidirectional Data Flow Architecture in SwiftUI | Bruno Mello</title>
+    <meta name="description" content="A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.">
+    <meta name="author" content="Bruno Mello">
+    <meta name="theme-color" content="#0E0F13">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://brunocerberus.github.io/writing/unidirectional-data-flow-architecture-in-swiftui/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Unidirectional Data Flow Architecture in SwiftUI">
+    <meta property="og:description" content="A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.">
+    <meta property="og:url" content="https://brunocerberus.github.io/writing/unidirectional-data-flow-architecture-in-swiftui/">
+    <meta property="og:site_name" content="Bruno Mello">
+    <meta property="og:image" content="https://brunocerberus.github.io/images/social.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="629">
+    <meta property="article:published_time" content="2025-12-26T00:57:42Z">
+    <meta property="article:modified_time" content="2026-07-10T05:28:19Z">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Unidirectional Data Flow Architecture in SwiftUI">
+    <meta name="twitter:description" content="A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.">
+    <meta name="twitter:image" content="https://brunocerberus.github.io/images/social.jpg">
+    <link rel="icon" href="/images/avatar-72.png">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Unidirectional Data Flow Architecture in SwiftUI",
+    "description": "A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.",
+    "datePublished": "2025-12-26T00:57:42Z",
+    "dateModified": "2026-07-10T05:28:19Z",
+    "url": "https://brunocerberus.github.io/writing/unidirectional-data-flow-architecture-in-swiftui/",
+    "mainEntityOfPage": "https://brunocerberus.github.io/writing/unidirectional-data-flow-architecture-in-swiftui/",
+    "image": "https://brunocerberus.github.io/images/social.jpg",
+    "keywords": [
+        "SwiftUI",
+        "Architecture",
+        "Combine",
+        "iOS"
+    ],
+    "inLanguage": "en",
+    "author": {
+        "@type": "Person",
+        "@id": "https://brunocerberus.github.io/#bruno",
+        "name": "Bruno Mello",
+        "url": "https://brunocerberus.github.io/"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://brunocerberus.github.io/#bruno",
+        "name": "Bruno Mello"
+    },
+    "sameAs": "https://dev.to/brunocerberus/unidirectional-data-flow-architecture-in-swiftui-5cpp"
+}
+    </script>
+    <script>
+        (function () {
+            try {
+                document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/article.css">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="bar">
+        <a class="bar-brand" href="/"><img src="/images/avatar-72.png" alt="" width="32" height="32"> Bruno Mello</a>
+        <a class="bar-link" href="/#writing">All writing</a>
+    </header>
+
+    <main id="main" class="post">
+        <header class="post-head">
+            <p class="post-meta"><time datetime="2025-12-26T00:57:42Z">Dec 2025</time> · updated Jul 2026 · 6 min read</p>
+            <h1>Unidirectional Data Flow Architecture in SwiftUI</h1>
+            <p class="post-lede">A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.</p>
+            <ul class="post-tags"><li>SwiftUI</li><li>Architecture</li><li>Combine</li><li>iOS</li></ul>
+            
+        </header>
+
+        <article class="post-body">
+<p><img src="/images/writing/udf-architecture.jpg" alt=" " width="1000" height="1195" loading="lazy" decoding="async"></p>
+
+<p>Building scalable SwiftUI applications requires a predictable state management pattern. This article presents a <strong>Unidirectional Data Flow (UDF)</strong> architecture that enforces a single direction for data: <strong>User Action → Event → Action → State Change → View Update</strong>.</p>
+
+<h2 id="the-problem">The Problem</h2>
+
+<p>Traditional iOS architectures often suffer from:</p>
+
+<ul>
+<li>
+<strong>Scattered state</strong> across multiple <code>@Published</code> properties</li>
+<li>
+<strong>Testing challenges</strong> due to tight coupling between layers</li>
+<li>
+<strong>Unpredictable updates</strong> when multiple sources modify the same state</li>
+<li>
+<strong>Difficult debugging</strong> when state changes come from multiple directions</li>
+</ul>
+
+<h2 id="the-solution-unidirectional-data-flow">The Solution: Unidirectional Data Flow</h2>
+
+<pre data-lang="plaintext"><code>┌─────────────────────────────────────────────────────────────┐
+│  View (SwiftUI)                                             │
+│  @ObservedObject viewModel                                  │
+└─────────────────────────────────────────────────────────────┘
+       │ handle(event: ViewEvent)           ↑ @Published viewState
+       ↓                                    │
+┌─────────────────────────────────────────────────────────────┐
+│  ViewModel (CombineViewModel)                               │
+│  - EventActionMap: ViewEvent → DomainAction                 │
+│  - Reducer: DomainState → ViewState                         │
+│  - SINGLE @Published viewState (one source of truth)        │
+└─────────────────────────────────────────────────────────────┘
+       │ dispatch(action:)                  ↑ statePublisher
+       ↓                                    │
+┌─────────────────────────────────────────────────────────────┐
+│  DomainInteractor (CombineInteractor)                       │
+│  - CurrentValueSubject&lt;DomainState, Never&gt;                  │
+│  - Business logic + state mutations                         │
+└─────────────────────────────────────────────────────────────┘
+       │                                    ↑
+       ↓                                    │
+┌─────────────────────────────────────────────────────────────┐
+│  Service Layer (Protocol-based)                             │
+│  - Network, Storage, etc.                                   │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+
+<h2 id="four-core-protocols">Four Core Protocols</h2>
+
+<h3 id="1-combineviewmodel">1. CombineViewModel</h3>
+
+<p>The ViewModel protocol enforces a <strong>single source of truth</strong> with one <code>@Published</code> property:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">protocol</span> <span class="nc">CombineViewModel</span><span class="p">:</span> <span class="nc">ObservableObject</span> <span class="p">{</span>
+    <span class="kd">associatedtype</span> <span class="nc">ViewState</span><span class="p">:</span> <span class="nc">Equatable</span>
+    <span class="kd">associatedtype</span> <span class="nc">ViewEvent</span>
+
+    <span class="kd">var</span> <span class="n">viewState</span><span class="p">:</span> <span class="nc">ViewState</span> <span class="p">{</span> <span class="n">get</span> <span class="p">}</span>
+    <span class="k">func</span> <span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="nc">ViewEvent</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+
+<p><strong>Key principle</strong>: One <code>@Published viewState</code> property contains ALL UI state. This eliminates scattered state and makes the view's data source predictable.</p>
+
+<h3 id="2-combineinteractor">2. CombineInteractor</h3>
+
+<p>The DomainInteractor handles business logic and state management:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">protocol</span> <span class="nc">CombineInteractor</span> <span class="p">{</span>
+    <span class="kd">associatedtype</span> <span class="nc">DomainState</span><span class="p">:</span> <span class="nc">Equatable</span>
+    <span class="kd">associatedtype</span> <span class="nc">DomainAction</span>
+
+    <span class="kd">var</span> <span class="n">statePublisher</span><span class="p">:</span> <span class="nc">AnyPublisher</span><span class="o">&lt;</span><span class="nc">DomainState</span><span class="p">,</span> <span class="nc">Never</span><span class="o">&gt;</span> <span class="p">{</span> <span class="n">get</span> <span class="p">}</span>
+    <span class="k">func</span> <span class="nf">dispatch</span><span class="p">(</span><span class="n">action</span><span class="p">:</span> <span class="nc">DomainAction</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="3-viewstatereducing">3. ViewStateReducing</h3>
+
+<p>Pure function that transforms domain state to view state:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">protocol</span> <span class="nc">ViewStateReducing</span> <span class="p">{</span>
+    <span class="kd">associatedtype</span> <span class="nc">DomainState</span>
+    <span class="kd">associatedtype</span> <span class="nc">ViewState</span>
+
+    <span class="k">func</span> <span class="nf">reduce</span><span class="p">(</span><span class="n">domainState</span><span class="p">:</span> <span class="nc">DomainState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">ViewState</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="4-domaineventactionmap">4. DomainEventActionMap</h3>
+
+<p>Maps UI events to business actions:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">protocol</span> <span class="nc">DomainEventActionMap</span> <span class="p">{</span>
+    <span class="kd">associatedtype</span> <span class="nc">ViewEvent</span>
+    <span class="kd">associatedtype</span> <span class="nc">DomainAction</span>
+
+    <span class="k">func</span> <span class="nf">map</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="nc">ViewEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">DomainAction</span><span class="o">?</span>
+<span class="p">}</span>
+</code></pre>
+
+<h2 id="complete-implementation-example">Complete Implementation Example</h2>
+
+<p>Let's build a <strong>User List</strong> feature to demonstrate the architecture.</p>
+
+<h3 id="step-1-define-view-events">Step 1: Define View Events</h3>
+
+<p>Events represent user interactions:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">enum</span> <span class="nc">UserListViewEvent</span><span class="p">:</span> <span class="nc">Equatable</span> <span class="p">{</span>
+    <span class="k">case</span> <span class="n">onAppear</span>
+    <span class="k">case</span> <span class="n">onRefresh</span>
+    <span class="k">case</span> <span class="nf">onUserTapped</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="kt">String</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">onUserNavigated</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-2-define-domain-actions">Step 2: Define Domain Actions</h3>
+
+<p>Actions represent business operations:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">enum</span> <span class="nc">UserListDomainAction</span><span class="p">:</span> <span class="nc">Equatable</span> <span class="p">{</span>
+    <span class="k">case</span> <span class="n">loadUsers</span>
+    <span class="k">case</span> <span class="n">refreshUsers</span>
+    <span class="k">case</span> <span class="nf">selectUser</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="kt">String</span><span class="p">)</span>
+    <span class="k">case</span> <span class="n">clearSelectedUser</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-3-define-domain-state">Step 3: Define Domain State</h3>
+
+<p>Business state with all relevant data:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">struct</span> <span class="nc">UserListDomainState</span><span class="p">:</span> <span class="nc">Equatable</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="n">users</span><span class="p">:</span> <span class="p">[</span><span class="nc">User</span><span class="p">]</span>
+    <span class="kd">var</span> <span class="n">isLoading</span><span class="p">:</span> <span class="kt">Bool</span>
+    <span class="kd">var</span> <span class="n">isRefreshing</span><span class="p">:</span> <span class="kt">Bool</span>
+    <span class="kd">var</span> <span class="n">error</span><span class="p">:</span> <span class="kt">String</span><span class="o">?</span>
+    <span class="kd">var</span> <span class="n">hasLoadedInitialData</span><span class="p">:</span> <span class="kt">Bool</span>
+    <span class="kd">var</span> <span class="n">selectedUser</span><span class="p">:</span> <span class="nc">User</span><span class="o">?</span>
+
+    <span class="k">static</span> <span class="kd">var</span> <span class="n">initial</span><span class="p">:</span> <span class="nc">UserListDomainState</span> <span class="p">{</span>
+        <span class="nc">UserListDomainState</span><span class="p">(</span>
+            <span class="n">users</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span>
+            <span class="n">isLoading</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+            <span class="n">isRefreshing</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+            <span class="n">error</span><span class="p">:</span> <span class="kc">nil</span><span class="p">,</span>
+            <span class="n">hasLoadedInitialData</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+            <span class="n">selectedUser</span><span class="p">:</span> <span class="kc">nil</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-4-define-view-state">Step 4: Define View State</h3>
+
+<p>UI-optimized state derived from domain state:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">struct</span> <span class="nc">UserListViewState</span><span class="p">:</span> <span class="nc">Equatable</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="n">users</span><span class="p">:</span> <span class="p">[</span><span class="nc">UserViewItem</span><span class="p">]</span>
+    <span class="kd">var</span> <span class="n">isLoading</span><span class="p">:</span> <span class="kt">Bool</span>
+    <span class="kd">var</span> <span class="n">isRefreshing</span><span class="p">:</span> <span class="kt">Bool</span>
+    <span class="kd">var</span> <span class="n">errorMessage</span><span class="p">:</span> <span class="kt">String</span><span class="o">?</span>
+    <span class="kd">var</span> <span class="n">showEmptyState</span><span class="p">:</span> <span class="kt">Bool</span>
+    <span class="kd">var</span> <span class="n">selectedUser</span><span class="p">:</span> <span class="nc">User</span><span class="o">?</span>
+
+    <span class="k">static</span> <span class="kd">var</span> <span class="n">initial</span><span class="p">:</span> <span class="nc">UserListViewState</span> <span class="p">{</span>
+        <span class="nc">UserListViewState</span><span class="p">(</span>
+            <span class="n">users</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span>
+            <span class="n">isLoading</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+            <span class="n">isRefreshing</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+            <span class="n">errorMessage</span><span class="p">:</span> <span class="kc">nil</span><span class="p">,</span>
+            <span class="n">showEmptyState</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+            <span class="n">selectedUser</span><span class="p">:</span> <span class="kc">nil</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">struct</span> <span class="nc">UserViewItem</span><span class="p">:</span> <span class="nc">Identifiable</span><span class="p">,</span> <span class="nc">Equatable</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="n">id</span><span class="p">:</span> <span class="kt">String</span>
+    <span class="kd">let</span> <span class="n">displayName</span><span class="p">:</span> <span class="kt">String</span>
+    <span class="kd">let</span> <span class="n">avatarURL</span><span class="p">:</span> <span class="no">URL</span><span class="o">?</span>
+
+    <span class="k">init</span><span class="p">(</span><span class="n">from</span> <span class="n">user</span><span class="p">:</span> <span class="nc">User</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">id</span> <span class="o">=</span> <span class="n">user</span><span class="p">.</span><span class="n">id</span>
+        <span class="n">displayName</span> <span class="o">=</span> <span class="s2">"\(user.firstName) \(user.lastName)"</span>
+        <span class="n">avatarURL</span> <span class="o">=</span> <span class="no">URL</span><span class="p">(</span><span class="n">string</span><span class="p">:</span> <span class="n">user</span><span class="p">.</span><span class="n">avatarUrl</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-5-event-to-action-mapping">Step 5: Event to Action Mapping</h3>
+
+<pre data-lang="swift"><code><span class="k">struct</span> <span class="nc">UserListEventActionMap</span><span class="p">:</span> <span class="nc">DomainEventActionMap</span> <span class="p">{</span>
+    <span class="k">func</span> <span class="nf">map</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="nc">UserListViewEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">UserListDomainAction</span><span class="o">?</span> <span class="p">{</span>
+        <span class="k">switch</span> <span class="n">event</span> <span class="p">{</span>
+        <span class="k">case</span> <span class="p">.</span><span class="n">onAppear</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">.</span><span class="n">loadUsers</span>
+        <span class="k">case</span> <span class="p">.</span><span class="n">onRefresh</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">.</span><span class="n">refreshUsers</span>
+        <span class="k">case</span> <span class="kd">let</span> <span class="p">.</span><span class="nf">onUserTapped</span><span class="p">(</span><span class="n">userId</span><span class="p">)</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">.</span><span class="nf">selectUser</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="n">userId</span><span class="p">)</span>
+        <span class="k">case</span> <span class="p">.</span><span class="n">onUserNavigated</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">.</span><span class="n">clearSelectedUser</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-6-view-state-reducer">Step 6: View State Reducer</h3>
+
+<p>Pure transformation from domain to view state:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">struct</span> <span class="nc">UserListViewStateReducer</span><span class="p">:</span> <span class="nc">ViewStateReducing</span> <span class="p">{</span>
+    <span class="k">func</span> <span class="nf">reduce</span><span class="p">(</span><span class="n">domainState</span><span class="p">:</span> <span class="nc">UserListDomainState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nc">UserListViewState</span> <span class="p">{</span>
+        <span class="nc">UserListViewState</span><span class="p">(</span>
+            <span class="n">users</span><span class="p">:</span> <span class="n">domainState</span><span class="p">.</span><span class="n">users</span><span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="nc">UserViewItem</span><span class="p">(</span><span class="n">from</span><span class="p">:</span> <span class="nv">$0</span><span class="p">)</span> <span class="p">}</span><span class="p">,</span>
+            <span class="n">isLoading</span><span class="p">:</span> <span class="n">domainState</span><span class="p">.</span><span class="n">isLoading</span><span class="p">,</span>
+            <span class="n">isRefreshing</span><span class="p">:</span> <span class="n">domainState</span><span class="p">.</span><span class="n">isRefreshing</span><span class="p">,</span>
+            <span class="n">errorMessage</span><span class="p">:</span> <span class="n">domainState</span><span class="p">.</span><span class="n">error</span><span class="p">,</span>
+            <span class="n">showEmptyState</span><span class="p">:</span> <span class="o">!</span><span class="n">domainState</span><span class="p">.</span><span class="n">isLoading</span>
+                <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="n">domainState</span><span class="p">.</span><span class="n">isRefreshing</span>
+                <span class="o">&amp;&amp;</span> <span class="n">domainState</span><span class="p">.</span><span class="n">users</span><span class="p">.</span><span class="n">isEmpty</span>
+                <span class="o">&amp;&amp;</span> <span class="n">domainState</span><span class="p">.</span><span class="n">hasLoadedInitialData</span><span class="p">,</span>
+            <span class="n">selectedUser</span><span class="p">:</span> <span class="n">domainState</span><span class="p">.</span><span class="n">selectedUser</span>
+        <span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-7-domain-interactor">Step 7: Domain Interactor</h3>
+
+<p>Note the naming convention: <code>*DomainInteractor</code>:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="kd">final</span> <span class="k">class</span> <span class="nc">UserListDomainInteractor</span><span class="p">:</span> <span class="nc">CombineInteractor</span> <span class="p">{</span>
+    <span class="k">typealias</span> <span class="nc">DomainState</span> <span class="o">=</span> <span class="nc">UserListDomainState</span>
+    <span class="k">typealias</span> <span class="nc">DomainAction</span> <span class="o">=</span> <span class="nc">UserListDomainAction</span>
+
+    <span class="k">private</span> <span class="kd">let</span> <span class="n">userService</span><span class="p">:</span> <span class="nc">UserService</span>
+    <span class="k">private</span> <span class="kd">let</span> <span class="n">stateSubject</span> <span class="o">=</span> <span class="nc">CurrentValueSubject</span><span class="o">&lt;</span><span class="nc">UserListDomainState</span><span class="p">,</span> <span class="nc">Never</span><span class="o">&gt;</span><span class="p">(</span><span class="p">.</span><span class="n">initial</span><span class="p">)</span>
+    <span class="k">private</span> <span class="kd">var</span> <span class="n">cancellables</span> <span class="o">=</span> <span class="kt">Set</span><span class="o">&lt;</span><span class="nc">AnyCancellable</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span>
+
+    <span class="kd">var</span> <span class="n">statePublisher</span><span class="p">:</span> <span class="nc">AnyPublisher</span><span class="o">&lt;</span><span class="nc">UserListDomainState</span><span class="p">,</span> <span class="nc">Never</span><span class="o">&gt;</span> <span class="p">{</span>
+        <span class="n">stateSubject</span><span class="p">.</span><span class="nf">eraseToAnyPublisher</span><span class="p">(</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="kd">var</span> <span class="n">currentState</span><span class="p">:</span> <span class="nc">UserListDomainState</span> <span class="p">{</span>
+        <span class="n">stateSubject</span><span class="p">.</span><span class="n">value</span>
+    <span class="p">}</span>
+
+    <span class="k">init</span><span class="p">(</span><span class="n">serviceLocator</span><span class="p">:</span> <span class="nc">ServiceLocator</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kc">self</span><span class="p">.</span><span class="n">userService</span> <span class="o">=</span> <span class="k">try</span><span class="o">!</span> <span class="n">serviceLocator</span><span class="p">.</span><span class="nf">retrieve</span><span class="p">(</span><span class="nc">UserService</span><span class="p">.</span><span class="kc">self</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="k">func</span> <span class="nf">dispatch</span><span class="p">(</span><span class="n">action</span><span class="p">:</span> <span class="nc">UserListDomainAction</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">switch</span> <span class="n">action</span> <span class="p">{</span>
+        <span class="k">case</span> <span class="p">.</span><span class="n">loadUsers</span><span class="p">:</span>
+            <span class="nf">loadUsers</span><span class="p">(</span><span class="p">)</span>
+        <span class="k">case</span> <span class="p">.</span><span class="n">refreshUsers</span><span class="p">:</span>
+            <span class="nf">refreshUsers</span><span class="p">(</span><span class="p">)</span>
+        <span class="k">case</span> <span class="kd">let</span> <span class="p">.</span><span class="nf">selectUser</span><span class="p">(</span><span class="n">userId</span><span class="p">)</span><span class="p">:</span>
+            <span class="nf">selectUser</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="n">userId</span><span class="p">)</span>
+        <span class="k">case</span> <span class="p">.</span><span class="n">clearSelectedUser</span><span class="p">:</span>
+            <span class="nf">clearSelectedUser</span><span class="p">(</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">func</span> <span class="nf">loadUsers</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">guard</span> <span class="o">!</span><span class="n">currentState</span><span class="p">.</span><span class="n">isLoading</span><span class="p">,</span> <span class="o">!</span><span class="n">currentState</span><span class="p">.</span><span class="n">hasLoadedInitialData</span> <span class="k">else</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>
+
+        <span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+            <span class="n">state</span><span class="p">.</span><span class="n">isLoading</span> <span class="o">=</span> <span class="kc">true</span>
+            <span class="n">state</span><span class="p">.</span><span class="n">error</span> <span class="o">=</span> <span class="kc">nil</span>
+        <span class="p">}</span>
+
+        <span class="n">userService</span><span class="p">.</span><span class="nf">fetchUsers</span><span class="p">(</span><span class="p">)</span>
+            <span class="p">.</span><span class="n">sink</span> <span class="p">{</span> <span class="p">[</span><span class="kd">weak</span> <span class="kc">self</span><span class="p">]</span> <span class="n">completion</span> <span class="k">in</span>
+                <span class="k">if</span> <span class="k">case</span> <span class="kd">let</span> <span class="p">.</span><span class="nf">failure</span><span class="p">(</span><span class="n">error</span><span class="p">)</span> <span class="o">=</span> <span class="n">completion</span> <span class="p">{</span>
+                    <span class="kc">self</span><span class="o">?</span><span class="p">.</span><span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+                        <span class="n">state</span><span class="p">.</span><span class="n">isLoading</span> <span class="o">=</span> <span class="kc">false</span>
+                        <span class="n">state</span><span class="p">.</span><span class="n">error</span> <span class="o">=</span> <span class="n">error</span><span class="p">.</span><span class="n">localizedDescription</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span> <span class="n">receiveValue</span><span class="p">:</span> <span class="p">{</span> <span class="p">[</span><span class="kd">weak</span> <span class="kc">self</span><span class="p">]</span> <span class="n">users</span> <span class="k">in</span>
+                <span class="kc">self</span><span class="o">?</span><span class="p">.</span><span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+                    <span class="n">state</span><span class="p">.</span><span class="n">users</span> <span class="o">=</span> <span class="n">users</span>
+                    <span class="n">state</span><span class="p">.</span><span class="n">isLoading</span> <span class="o">=</span> <span class="kc">false</span>
+                    <span class="n">state</span><span class="p">.</span><span class="n">hasLoadedInitialData</span> <span class="o">=</span> <span class="kc">true</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+            <span class="p">.</span><span class="nf">store</span><span class="p">(</span><span class="k">in</span><span class="p">:</span> <span class="o">&amp;</span><span class="n">cancellables</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">func</span> <span class="nf">refreshUsers</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+            <span class="n">state</span><span class="p">.</span><span class="n">isRefreshing</span> <span class="o">=</span> <span class="kc">true</span>
+            <span class="n">state</span><span class="p">.</span><span class="n">error</span> <span class="o">=</span> <span class="kc">nil</span>
+        <span class="p">}</span>
+
+        <span class="n">userService</span><span class="p">.</span><span class="nf">fetchUsers</span><span class="p">(</span><span class="p">)</span>
+            <span class="p">.</span><span class="n">sink</span> <span class="p">{</span> <span class="p">[</span><span class="kd">weak</span> <span class="kc">self</span><span class="p">]</span> <span class="n">completion</span> <span class="k">in</span>
+                <span class="k">if</span> <span class="k">case</span> <span class="kd">let</span> <span class="p">.</span><span class="nf">failure</span><span class="p">(</span><span class="n">error</span><span class="p">)</span> <span class="o">=</span> <span class="n">completion</span> <span class="p">{</span>
+                    <span class="kc">self</span><span class="o">?</span><span class="p">.</span><span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+                        <span class="n">state</span><span class="p">.</span><span class="n">isRefreshing</span> <span class="o">=</span> <span class="kc">false</span>
+                        <span class="n">state</span><span class="p">.</span><span class="n">error</span> <span class="o">=</span> <span class="n">error</span><span class="p">.</span><span class="n">localizedDescription</span>
+                    <span class="p">}</span>
+                <span class="p">}</span>
+            <span class="p">}</span> <span class="n">receiveValue</span><span class="p">:</span> <span class="p">{</span> <span class="p">[</span><span class="kd">weak</span> <span class="kc">self</span><span class="p">]</span> <span class="n">users</span> <span class="k">in</span>
+                <span class="kc">self</span><span class="o">?</span><span class="p">.</span><span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+                    <span class="n">state</span><span class="p">.</span><span class="n">users</span> <span class="o">=</span> <span class="n">users</span>
+                    <span class="n">state</span><span class="p">.</span><span class="n">isRefreshing</span> <span class="o">=</span> <span class="kc">false</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+            <span class="p">.</span><span class="nf">store</span><span class="p">(</span><span class="k">in</span><span class="p">:</span> <span class="o">&amp;</span><span class="n">cancellables</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">func</span> <span class="nf">selectUser</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="kt">String</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">guard</span> <span class="kd">let</span> <span class="n">user</span> <span class="o">=</span> <span class="n">currentState</span><span class="p">.</span><span class="n">users</span><span class="p">.</span><span class="nf">first</span><span class="p">(</span><span class="k">where</span><span class="p">:</span> <span class="p">{</span> <span class="nv">$0</span><span class="p">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">userId</span> <span class="p">}</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>
+        <span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+            <span class="n">state</span><span class="p">.</span><span class="n">selectedUser</span> <span class="o">=</span> <span class="n">user</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">func</span> <span class="nf">clearSelectedUser</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">updateState</span> <span class="p">{</span> <span class="n">state</span> <span class="k">in</span>
+            <span class="n">state</span><span class="p">.</span><span class="n">selectedUser</span> <span class="o">=</span> <span class="kc">nil</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">func</span> <span class="nf">updateState</span><span class="p">(</span><span class="n">_</span> <span class="n">transform</span><span class="p">:</span> <span class="p">(</span><span class="k">inout</span> <span class="nc">UserListDomainState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="n">state</span> <span class="o">=</span> <span class="n">stateSubject</span><span class="p">.</span><span class="n">value</span>
+        <span class="nf">transform</span><span class="p">(</span><span class="o">&amp;</span><span class="n">state</span><span class="p">)</span>
+        <span class="n">stateSubject</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-8-viewmodel-single-source-of-truth">Step 8: ViewModel (Single Source of Truth)</h3>
+
+<p><strong>Critical</strong>: The ViewModel has a <strong>single <code>@Published viewState</code></strong> property:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="nd">@MainActor</span>
+<span class="kd">final</span> <span class="k">class</span> <span class="nc">UserListViewModel</span><span class="p">:</span> <span class="nc">CombineViewModel</span><span class="p">,</span> <span class="nc">ObservableObject</span> <span class="p">{</span>
+    <span class="k">typealias</span> <span class="nc">ViewState</span> <span class="o">=</span> <span class="nc">UserListViewState</span>
+    <span class="k">typealias</span> <span class="nc">ViewEvent</span> <span class="o">=</span> <span class="nc">UserListViewEvent</span>
+
+    <span class="c1">// SINGLE source of truth - one @Published property</span>
+    <span class="nd">@Published</span> <span class="k">private</span><span class="p">(</span><span class="n">set</span><span class="p">)</span> <span class="kd">var</span> <span class="n">viewState</span><span class="p">:</span> <span class="nc">UserListViewState</span> <span class="o">=</span> <span class="p">.</span><span class="n">initial</span>
+
+    <span class="k">private</span> <span class="kd">let</span> <span class="n">domainInteractor</span><span class="p">:</span> <span class="nc">UserListDomainInteractor</span>
+    <span class="k">private</span> <span class="kd">let</span> <span class="n">reducer</span><span class="p">:</span> <span class="nc">UserListViewStateReducer</span>
+    <span class="k">private</span> <span class="kd">let</span> <span class="n">eventMap</span><span class="p">:</span> <span class="nc">UserListEventActionMap</span>
+    <span class="k">private</span> <span class="kd">var</span> <span class="n">cancellables</span> <span class="o">=</span> <span class="kt">Set</span><span class="o">&lt;</span><span class="nc">AnyCancellable</span><span class="o">&gt;</span><span class="p">(</span><span class="p">)</span>
+
+    <span class="k">init</span><span class="p">(</span>
+        <span class="n">serviceLocator</span><span class="p">:</span> <span class="nc">ServiceLocator</span><span class="p">,</span>
+        <span class="n">reducer</span><span class="p">:</span> <span class="nc">UserListViewStateReducer</span> <span class="o">=</span> <span class="nc">UserListViewStateReducer</span><span class="p">(</span><span class="p">)</span><span class="p">,</span>
+        <span class="n">eventMap</span><span class="p">:</span> <span class="nc">UserListEventActionMap</span> <span class="o">=</span> <span class="nc">UserListEventActionMap</span><span class="p">(</span><span class="p">)</span>
+    <span class="p">)</span> <span class="p">{</span>
+        <span class="kc">self</span><span class="p">.</span><span class="n">domainInteractor</span> <span class="o">=</span> <span class="nc">UserListDomainInteractor</span><span class="p">(</span><span class="n">serviceLocator</span><span class="p">:</span> <span class="n">serviceLocator</span><span class="p">)</span>
+        <span class="kc">self</span><span class="p">.</span><span class="n">reducer</span> <span class="o">=</span> <span class="n">reducer</span>
+        <span class="kc">self</span><span class="p">.</span><span class="n">eventMap</span> <span class="o">=</span> <span class="n">eventMap</span>
+
+        <span class="nf">setupBindings</span><span class="p">(</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="k">func</span> <span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="nc">UserListViewEvent</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">guard</span> <span class="kd">let</span> <span class="n">action</span> <span class="o">=</span> <span class="n">eventMap</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">event</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span> <span class="k">return</span> <span class="p">}</span>
+        <span class="n">domainInteractor</span><span class="p">.</span><span class="nf">dispatch</span><span class="p">(</span><span class="n">action</span><span class="p">:</span> <span class="n">action</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">func</span> <span class="nf">setupBindings</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">domainInteractor</span><span class="p">.</span><span class="n">statePublisher</span>
+            <span class="p">.</span><span class="n">map</span> <span class="p">{</span> <span class="p">[</span><span class="n">reducer</span><span class="p">]</span> <span class="n">state</span> <span class="k">in</span> <span class="n">reducer</span><span class="p">.</span><span class="nf">reduce</span><span class="p">(</span><span class="n">domainState</span><span class="p">:</span> <span class="n">state</span><span class="p">)</span> <span class="p">}</span>
+            <span class="p">.</span><span class="nf">removeDuplicates</span><span class="p">(</span><span class="p">)</span>
+            <span class="p">.</span><span class="nf">receive</span><span class="p">(</span><span class="n">on</span><span class="p">:</span> <span class="nc">DispatchQueue</span><span class="p">.</span><span class="n">main</span><span class="p">)</span>
+            <span class="p">.</span><span class="nf">assign</span><span class="p">(</span><span class="n">to</span><span class="p">:</span> <span class="o">&amp;</span><span class="nv">$viewState</span><span class="p">)</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="step-9-swiftui-view">Step 9: SwiftUI View</h3>
+
+<p>The view reads from the single <code>viewState</code> and emits events:<br>
+</p>
+
+<pre data-lang="swift"><code><span class="k">struct</span> <span class="nc">UserListView</span><span class="o">&lt;</span><span class="no">R</span><span class="p">:</span> <span class="nc">UserListNavigationRouter</span><span class="o">&gt;:</span> <span class="nc">View</span> <span class="p">{</span>
+    <span class="k">private</span> <span class="kd">var</span> <span class="n">router</span><span class="p">:</span> <span class="no">R</span>
+    <span class="nd">@ObservedObject</span> <span class="kd">var</span> <span class="n">viewModel</span><span class="p">:</span> <span class="nc">UserListViewModel</span>
+
+    <span class="k">init</span><span class="p">(</span><span class="n">router</span><span class="p">:</span> <span class="no">R</span><span class="p">,</span> <span class="n">viewModel</span><span class="p">:</span> <span class="nc">UserListViewModel</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kc">self</span><span class="p">.</span><span class="n">router</span> <span class="o">=</span> <span class="n">router</span>
+        <span class="kc">self</span><span class="p">.</span><span class="n">viewModel</span> <span class="o">=</span> <span class="n">viewModel</span>
+    <span class="p">}</span>
+
+    <span class="kd">var</span> <span class="n">body</span><span class="p">:</span> <span class="k">some</span> <span class="nc">View</span> <span class="p">{</span>
+        <span class="n">content</span>
+            <span class="p">.</span><span class="nf">navigationTitle</span><span class="p">(</span><span class="s2">"Users"</span><span class="p">)</span>
+            <span class="p">.</span><span class="n">refreshable</span> <span class="p">{</span>
+                <span class="n">viewModel</span><span class="p">.</span><span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="p">.</span><span class="n">onRefresh</span><span class="p">)</span>
+            <span class="p">}</span>
+            <span class="p">.</span><span class="n">onAppear</span> <span class="p">{</span>
+                <span class="n">viewModel</span><span class="p">.</span><span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="p">.</span><span class="n">onAppear</span><span class="p">)</span>
+            <span class="p">}</span>
+            <span class="p">.</span><span class="nf">onChange</span><span class="p">(</span><span class="n">of</span><span class="p">:</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">viewState</span><span class="p">.</span><span class="n">selectedUser</span><span class="p">)</span> <span class="p">{</span> <span class="n">_</span><span class="p">,</span> <span class="n">newValue</span> <span class="k">in</span>
+                <span class="k">if</span> <span class="kd">let</span> <span class="n">user</span> <span class="o">=</span> <span class="n">newValue</span> <span class="p">{</span>
+                    <span class="n">router</span><span class="p">.</span><span class="nf">route</span><span class="p">(</span><span class="n">navigationEvent</span><span class="p">:</span> <span class="p">.</span><span class="nf">userDetail</span><span class="p">(</span><span class="n">user</span><span class="p">)</span><span class="p">)</span>
+                    <span class="n">viewModel</span><span class="p">.</span><span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="p">.</span><span class="n">onUserNavigated</span><span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="nd">@ViewBuilder</span>
+    <span class="k">private</span> <span class="kd">var</span> <span class="n">content</span><span class="p">:</span> <span class="k">some</span> <span class="nc">View</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">viewState</span><span class="p">.</span><span class="n">isLoading</span> <span class="p">{</span>
+            <span class="nc">ProgressView</span><span class="p">(</span><span class="p">)</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="kd">let</span> <span class="n">error</span> <span class="o">=</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">viewState</span><span class="p">.</span><span class="n">errorMessage</span> <span class="p">{</span>
+            <span class="nc">ErrorView</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">viewModel</span><span class="p">.</span><span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="p">.</span><span class="n">onRefresh</span><span class="p">)</span>
+            <span class="p">}</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="n">viewModel</span><span class="p">.</span><span class="n">viewState</span><span class="p">.</span><span class="n">showEmptyState</span> <span class="p">{</span>
+            <span class="nc">EmptyStateView</span><span class="p">(</span><span class="n">message</span><span class="p">:</span> <span class="s2">"No users found"</span><span class="p">)</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="n">userList</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="kd">var</span> <span class="n">userList</span><span class="p">:</span> <span class="k">some</span> <span class="nc">View</span> <span class="p">{</span>
+        <span class="nc">List</span><span class="p">(</span><span class="n">viewModel</span><span class="p">.</span><span class="n">viewState</span><span class="p">.</span><span class="n">users</span><span class="p">)</span> <span class="p">{</span> <span class="n">user</span> <span class="k">in</span>
+            <span class="nc">UserRow</span><span class="p">(</span><span class="n">user</span><span class="p">:</span> <span class="n">user</span><span class="p">)</span>
+                <span class="p">.</span><span class="n">onTapGesture</span> <span class="p">{</span>
+                    <span class="n">viewModel</span><span class="p">.</span><span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="p">.</span><span class="nf">onUserTapped</span><span class="p">(</span><span class="n">userId</span><span class="p">:</span> <span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="p">)</span>
+                <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+
+<h2 id="why-single-published-matters">Why Single @Published Matters</h2>
+
+<p>Having a <strong>single <code>@Published viewState</code></strong> property is crucial:</p>
+
+<h3 id="before-antipattern">Before (Anti-pattern)</h3>
+
+<pre data-lang="swift"><code><span class="c1">// DON'T DO THIS - Multiple sources of truth</span>
+<span class="nd">@Published</span> <span class="kd">var</span> <span class="n">users</span><span class="p">:</span> <span class="p">[</span><span class="nc">User</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span>
+<span class="nd">@Published</span> <span class="kd">var</span> <span class="n">isLoading</span><span class="p">:</span> <span class="kt">Bool</span> <span class="o">=</span> <span class="kc">false</span>
+<span class="nd">@Published</span> <span class="kd">var</span> <span class="n">error</span><span class="p">:</span> <span class="kt">String</span><span class="o">?</span> <span class="o">=</span> <span class="kc">nil</span>
+</code></pre>
+
+<p>Problems:</p>
+
+<ul>
+<li>View can receive partial updates</li>
+<li>State can become inconsistent</li>
+<li>Harder to reason about current state</li>
+<li>Testing requires checking multiple properties</li>
+</ul>
+
+<h3 id="after-correct-pattern">After (Correct Pattern)</h3>
+
+<pre data-lang="swift"><code><span class="c1">// DO THIS - Single source of truth</span>
+<span class="nd">@Published</span> <span class="k">private</span><span class="p">(</span><span class="n">set</span><span class="p">)</span> <span class="kd">var</span> <span class="n">viewState</span><span class="p">:</span> <span class="nc">UserListViewState</span> <span class="o">=</span> <span class="p">.</span><span class="n">initial</span>
+</code></pre>
+
+<p>Benefits:</p>
+
+<ul>
+<li>Atomic state updates</li>
+<li>Consistent state guaranteed</li>
+<li>Easy to snapshot and debug</li>
+<li>Single property to test</li>
+</ul>
+
+<h2 id="testing-strategy">Testing Strategy</h2>
+
+<h3 id="testing-the-reducer-pure-function">Testing the Reducer (Pure Function)</h3>
+
+<pre data-lang="swift"><code><span class="nd">@Test</span>
+<span class="k">func</span> <span class="nf">testReducerShowsEmptyState</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="n">reducer</span> <span class="o">=</span> <span class="nc">UserListViewStateReducer</span><span class="p">(</span><span class="p">)</span>
+    <span class="kd">let</span> <span class="n">domainState</span> <span class="o">=</span> <span class="nc">UserListDomainState</span><span class="p">(</span>
+        <span class="n">users</span><span class="p">:</span> <span class="p">[</span><span class="p">]</span><span class="p">,</span>
+        <span class="n">isLoading</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+        <span class="n">isRefreshing</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+        <span class="n">error</span><span class="p">:</span> <span class="kc">nil</span><span class="p">,</span>
+        <span class="n">hasLoadedInitialData</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+        <span class="n">selectedUser</span><span class="p">:</span> <span class="kc">nil</span>
+    <span class="p">)</span>
+
+    <span class="kd">let</span> <span class="n">viewState</span> <span class="o">=</span> <span class="n">reducer</span><span class="p">.</span><span class="nf">reduce</span><span class="p">(</span><span class="n">domainState</span><span class="p">:</span> <span class="n">domainState</span><span class="p">)</span>
+
+    <span class="cp">#expect(viewState.showEmptyState == true)</span>
+    <span class="cp">#expect(viewState.users.isEmpty == true)</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="testing-the-event-map">Testing the Event Map</h3>
+
+<pre data-lang="swift"><code><span class="nd">@Test</span>
+<span class="k">func</span> <span class="nf">testEventMapMapsOnAppearToLoadUsers</span><span class="p">(</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="n">eventMap</span> <span class="o">=</span> <span class="nc">UserListEventActionMap</span><span class="p">(</span><span class="p">)</span>
+
+    <span class="kd">let</span> <span class="n">action</span> <span class="o">=</span> <span class="n">eventMap</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="p">.</span><span class="n">onAppear</span><span class="p">)</span>
+
+    <span class="cp">#expect(action == .loadUsers)</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="testing-the-domaininteractor">Testing the DomainInteractor</h3>
+
+<pre data-lang="swift"><code><span class="nd">@Test</span>
+<span class="k">func</span> <span class="nf">testDomainInteractorLoadsUsers</span><span class="p">(</span><span class="p">)</span> <span class="k">async</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="n">mockService</span> <span class="o">=</span> <span class="nc">MockUserService</span><span class="p">(</span><span class="p">)</span>
+    <span class="n">mockService</span><span class="p">.</span><span class="n">usersToReturn</span> <span class="o">=</span> <span class="p">[</span><span class="nc">User</span><span class="p">(</span><span class="n">id</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span> <span class="n">firstName</span><span class="p">:</span> <span class="s2">"John"</span><span class="p">,</span> <span class="n">lastName</span><span class="p">:</span> <span class="s2">"Doe"</span><span class="p">)</span><span class="p">]</span>
+
+    <span class="kd">let</span> <span class="n">serviceLocator</span> <span class="o">=</span> <span class="nc">ServiceLocator</span><span class="p">(</span><span class="p">)</span>
+    <span class="n">serviceLocator</span><span class="p">.</span><span class="nf">register</span><span class="p">(</span><span class="nc">UserService</span><span class="p">.</span><span class="kc">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="n">mockService</span><span class="p">)</span>
+
+    <span class="kd">let</span> <span class="n">interactor</span> <span class="o">=</span> <span class="nc">UserListDomainInteractor</span><span class="p">(</span><span class="n">serviceLocator</span><span class="p">:</span> <span class="n">serviceLocator</span><span class="p">)</span>
+
+    <span class="n">interactor</span><span class="p">.</span><span class="nf">dispatch</span><span class="p">(</span><span class="n">action</span><span class="p">:</span> <span class="p">.</span><span class="n">loadUsers</span><span class="p">)</span>
+
+    <span class="c1">// Wait for async operation</span>
+    <span class="k">try</span><span class="o">?</span> <span class="k">await</span> <span class="nc">Task</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="n">nanoseconds</span><span class="p">:</span> <span class="mi">100_000_000</span><span class="p">)</span>
+
+    <span class="cp">#expect(interactor.currentState.users.count == 1)</span>
+    <span class="cp">#expect(interactor.currentState.hasLoadedInitialData == true)</span>
+<span class="p">}</span>
+</code></pre>
+
+<h3 id="testing-the-viewmodel">Testing the ViewModel</h3>
+
+<pre data-lang="swift"><code><span class="nd">@Test</span>
+<span class="nd">@MainActor</span>
+<span class="k">func</span> <span class="nf">testViewModelUpdatesViewStateOnLoad</span><span class="p">(</span><span class="p">)</span> <span class="k">async</span> <span class="p">{</span>
+    <span class="kd">let</span> <span class="n">serviceLocator</span> <span class="o">=</span> <span class="nc">ServiceLocator</span><span class="p">(</span><span class="p">)</span>
+    <span class="n">serviceLocator</span><span class="p">.</span><span class="nf">register</span><span class="p">(</span><span class="nc">UserService</span><span class="p">.</span><span class="kc">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="nc">MockUserService</span><span class="p">(</span><span class="p">)</span><span class="p">)</span>
+
+    <span class="kd">let</span> <span class="n">viewModel</span> <span class="o">=</span> <span class="nc">UserListViewModel</span><span class="p">(</span><span class="n">serviceLocator</span><span class="p">:</span> <span class="n">serviceLocator</span><span class="p">)</span>
+
+    <span class="n">viewModel</span><span class="p">.</span><span class="nf">handle</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="p">.</span><span class="n">onAppear</span><span class="p">)</span>
+
+    <span class="c1">// Wait for state propagation</span>
+    <span class="k">try</span><span class="o">?</span> <span class="k">await</span> <span class="nc">Task</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="n">nanoseconds</span><span class="p">:</span> <span class="mi">100_000_000</span><span class="p">)</span>
+
+    <span class="cp">#expect(viewModel.viewState.users.isEmpty == false)</span>
+<span class="p">}</span>
+</code></pre>
+
+<h2 id="file-structure">File Structure</h2>
+
+<p>Organize each feature with this structure:<br>
+</p>
+
+<pre data-lang="plaintext"><code>UserList/
+├── API/
+│   └── UserService.swift           # Protocol + Live/Mock implementations
+├── Domain/
+│   ├── UserListDomainInteractor.swift
+│   ├── UserListDomainState.swift
+│   ├── UserListDomainAction.swift
+│   ├── UserListViewStateReducer.swift
+│   └── UserListEventActionMap.swift
+├── ViewModel/
+│   └── UserListViewModel.swift
+├── View/
+│   └── UserListView.swift
+├── ViewEvents/
+│   └── UserListViewEvent.swift
+├── ViewStates/
+│   └── UserListViewState.swift
+└── Router/
+    └── UserListNavigationRouter.swift
+</code></pre>
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ol>
+<li>
+<strong>Single Source of Truth</strong>: One <code>@Published viewState</code> in the ViewModel</li>
+<li>
+<strong>Pure Reducers</strong>: Transform domain state to view state without side effects</li>
+<li>
+<strong>Event Mapping</strong>: Separate UI events from business actions</li>
+<li>
+<strong>Testability</strong>: Each layer can be tested in isolation</li>
+<li>
+<strong>Predictable Flow</strong>: Data flows in one direction only</li>
+</ol>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>This Unidirectional Data Flow architecture provides:</p>
+
+<ul>
+<li>
+<strong>Predictable state management</strong> through single source of truth</li>
+<li>
+<strong>Easy debugging</strong> with clear data flow</li>
+<li>
+<strong>Excellent testability</strong> at every layer</li>
+<li>
+<strong>Scalable patterns</strong> that work for small and large features</li>
+<li>
+<strong>Clean separation</strong> between UI, presentation, and business logic</li>
+</ul>
+
+<p>The pattern requires more initial setup but pays dividends in maintainability, testability, and developer experience as your application grows.</p>
+
+<hr>
+        </article>
+
+        <footer class="post-foot">
+            <p>Written by <a href="/">Bruno Mello</a>, Senior iOS &amp; AI Engineer. Also published on <a href="https://dev.to/brunocerberus/unidirectional-data-flow-architecture-in-swiftui-5cpp" target="_blank" rel="noopener noreferrer">DEV</a>.</p>
+            <a class="post-back" href="/#writing">&larr; All writing</a>
+        </footer>
+    </main>
+</body>
+</html>
