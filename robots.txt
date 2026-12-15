@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /CLAUDE.md
 Disallow: /AGENTS.md
 
-Sitemap: https://brunocerberus.github.io/sitemap.xml
+Sitemap: https://brunomello.dev/sitemap.xml

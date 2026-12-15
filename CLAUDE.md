@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a personal portfolio website for Bruno Mello, a Senior iOS & AI Engineer (on-device AI, local LLMs on Apple Silicon). It's a static site hosted on GitHub Pages at `brunocerberus.github.io`. The design language is **GRAPHITE AURORA** — a dark-first visionOS / Spatial-Glass aesthetic.
+This is a personal portfolio website for Bruno Mello, a Senior iOS & AI Engineer (on-device AI, local LLMs on Apple Silicon). It's a static site hosted on GitHub Pages at `brunomello.dev` (custom domain set by the `CNAME` file; `brunocerberus.github.io` redirects there). The design language is **GRAPHITE AURORA** — a dark-first visionOS / Spatial-Glass aesthetic.
 
 ## Tech Stack
 
