@@ -67,7 +67,7 @@ A graphite void lit by one slow "breathing" aurora, with content floating as she
 Order in HTML: Hero → About → Experience → Skills → Selected Work → Education → Certifications → Writing → Location → Contact.
 - **Hero** — eyebrow, animated name, role typewriter, description, CTAs, code panel (`SummaryView.swift`, an illustrative on-device LLM streaming snippet).
 - **About** — bio copy + 3 stat cards with animated counters.
-- **Experience** — vertical timeline (`#timeline` + `#timelineFill`), 10 roles, ember beacon on current role. Bullets are enriched (~7-11 per role).
+- **Experience** — vertical timeline (`#timeline` + `#timelineFill`), 12 roles, ember beacon on current role. Bullets are enriched (~7-11 per role).
 - **Skills** — 9 categories of chips, AI & ML first (AI & ML, Languages, iOS Frameworks, Architecture, Data & Backend, Tooling & DevOps, Testing & Analytics, Services & APIs, Design & Patterns). `data-d` staggers 0,1,2 per row.
 - **Selected Work** — 4 project cards: Pulse featured (on-device LLM side project, links to GitHub), Venmo and WHOOP side by side, Klever full width (`.project--wide` reuses the featured row layout), glass-morphism, tilt.
 - **Education** — 5 items in constellation grid (SVG dashed lines connect nodes).
