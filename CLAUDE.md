@@ -65,7 +65,7 @@ A graphite void lit by one slow "breathing" aurora, with content floating as she
 
 ### Page Sections (01–09)
 Order in HTML: Hero → About → Experience → Skills → Selected Work → Education → Certifications → Writing → Location → Contact.
-- **Hero** — eyebrow, animated name, role typewriter, description, CTAs, code panel (`SummaryView.swift`, an illustrative on-device LLM streaming snippet).
+- **Hero** — eyebrow, animated name, role typewriter, description, CTAs (Get in touch, View experience, Resume download), code panel (`SummaryView.swift`, an illustrative on-device LLM streaming snippet).
 - **About** — bio copy + 3 stat cards with animated counters.
 - **Experience** — vertical timeline (`#timeline` + `#timelineFill`), 12 roles, ember beacon on current role. Bullets are enriched (~7-11 per role).
 - **Skills** — 9 categories of chips, AI & ML first (AI & ML, Languages, iOS Frameworks, Architecture, Data & Backend, Tooling & DevOps, Testing & Analytics, Services & APIs, Design & Patterns). `data-d` staggers 0,1,2 per row.
@@ -75,7 +75,7 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 - **Writing** — 3 article cards (1 featured spans full width), `.articles` grid matching project card pattern, linking to the article pages under `writing/<slug>/`.
 - **Article pages** (`writing/<slug>/index.html`) — static copies of the dev.to posts with their own canonical URL, `BlogPosting` JSON-LD and the lightweight `css/article.css` (no motion engine). The dev.to posts point their canonical URL back here, so add new posts the same way and list each in `sitemap.xml`.
 - **Location** — "World Citizen" copy + a glass window holding the 3D globe (`.globe-frame` / `.globe-stage` / `#globe`), with labels pinned by CSS anchor positioning.
-- **Contact** — info rows + validated form.
+- **Contact** — info rows (Email, LinkedIn, GitHub, Resume PDF) + validated form.
 
 ### Accessibility & graceful degradation
 - A pre-paint **`js` class** on `<html>` gates hidden-by-default states (reveal/loader/hero lines) so the page is fully readable with JS disabled.
@@ -106,3 +106,4 @@ Order in HTML: Hero → About → Experience → Skills → Selected Work → Ed
 
 ## Content source of truth
 - Copy must agree with Bruno's resume (years of experience, roles, skills). Don't add skills or claims the resume doesn't support.
+- `Bruno-Mello-iOS-Resume.pdf` at the root is the public download: Bruno's English resume rendered without his phone number. Replace it whenever the resume changes, and keep the filename so the hero and Contact links keep working.
