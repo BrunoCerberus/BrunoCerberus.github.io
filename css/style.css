@@ -486,6 +486,7 @@ img { display: block; max-width: 100%; }
    ============================================================ */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding-top: 120px; padding-bottom: var(--s9); }
 .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--s8); align-items: center; }
+.hero-grid > * { min-width: 0; }
 
 .hero-name { font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 700; line-height: .95; letter-spacing: -.03em; margin: var(--s6) 0 var(--s4); }
 .line-mask { display: block; overflow: hidden; padding-bottom: .04em; }
