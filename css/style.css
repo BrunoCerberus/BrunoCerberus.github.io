@@ -139,7 +139,8 @@ nav { position: sticky; top: 0; z-index: 4; }
 /* Workstation */
 .cover { position: relative; }
 .cover img, dialog img { display: block; width: 100%; height: auto; }
-.cover img { object-fit: cover; min-height: 230px; }
+/* Anchor the crop to the floor so the puppy stays in frame. */
+.cover img { aspect-ratio: 2.35; object-fit: cover; object-position: center bottom; }
 .cover-controls { position: absolute; bottom: 16px; left: 20px; right: 20px; justify-content: space-between; }
 .cover-controls button[hidden] { display: none; }
 .cover-controls button, dialog button {
@@ -155,7 +156,7 @@ nav { position: sticky; top: 0; z-index: 4; }
 .cover-controls svg { width: 16px; height: 16px; }
 #sound { font: 500 .675rem var(--mono); letter-spacing: .05em; text-transform: uppercase; padding-inline: 10px; gap: 8px; }
 #sound[aria-pressed="true"] svg { color: #ffb37a; }
-dialog { padding: 0; width: min(96vw, 275dvh); max-width: none; border: 1px solid var(--line); background: var(--canvas); }
+dialog { padding: 0; width: min(96vw, 164dvh); max-width: none; border: 1px solid var(--line); background: var(--canvas); }
 dialog::backdrop { background: #070708ed; }
 dialog button { position: absolute; right: 10px; top: 10px; display: flex; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -410,7 +411,7 @@ footer a { gap: 8px; }
     .number { font-size: .85rem; }
     .number::after { height: 14px; }
     .more > summary { top: 21px; gap: 4px; font-size: .65rem; }
-    .cover img { min-height: 0; height: 54vw; }
+    .cover img { aspect-ratio: 16 / 9; }
     .cover-controls { left: 10px; right: 10px; bottom: 10px; }
     #sound { font-size: .6rem; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; }
