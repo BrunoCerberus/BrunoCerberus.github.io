@@ -109,7 +109,7 @@ nav { position: sticky; top: 0; z-index: 4; }
 }
 .brand .stripes { height: .8em; }
 #navLinks { gap: clamp(18px, 2.3vw, 32px); }
-#navLinks a, .location, .dates, .tags, .more > summary, .hint, .globe-label, footer, .cover-controls {
+#navLinks a, .location, .dates, .tags, .more > summary, .teams li, footer, .cover-controls {
     font: 500 .75rem/1.5 var(--mono);
     letter-spacing: .045em;
     text-transform: uppercase;
@@ -243,7 +243,7 @@ h2.stencil { font-size: 1.9rem; word-spacing: .12em; letter-spacing: .022em; }
 .tools svg { width: 32px; height: 32px; color: var(--text-primary); }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary:hover, .job[open] summary, .compose[open] summary { color: var(--text-primary); }
+summary:hover, .job[open] summary { color: var(--text-primary); }
 summary .icon { transition: transform .2s; }
 details[open] > summary .icon { transform: rotate(45deg); }
 .more > summary {
@@ -262,15 +262,15 @@ dt { font-weight: 700; color: var(--text-primary); }
 
 /* Work history and education */
 .job, .post, .degree { border-top: 1px solid var(--edge); }
-.job summary, .post, .degree, .compose summary {
+.job summary, .post, .degree {
     display: grid;
     grid-template-columns: 1fr 1.35fr auto auto;
     align-items: center;
     gap: 16px;
     padding-block: 18px;
 }
-.job summary > strong, h3, .compose summary { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
-.dates, .tags, .hint { font-size: .74rem; color: var(--label); }
+.job summary > strong, h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.dates, .tags { font-size: .74rem; color: var(--label); }
 em { font-style: normal; color: var(--text-primary); }
 em::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--ember); }
 .job ul { padding: 0 4% 24px 24px; font-size: 1rem; }
@@ -299,34 +299,48 @@ em::before { content: ""; display: inline-block; width: 7px; height: 7px; border
 .post:hover svg, .projects a:hover svg:last-child { color: var(--ember); }
 
 /* Location */
-.remote { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 24px; }
+.remote { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 40px; }
 .remote h3 { font-size: 1.5rem; margin-bottom: 10px; }
-.globe-frame { text-align: center; overflow: clip; }
-.globe-stage { width: min(100%, 440px); aspect-ratio: 1; contain: size; position: relative; margin-inline: auto; }
-.globe-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-.globe-canvas.is-dragging { cursor: grabbing; }
-.globe-frame:not(:has(.is-ready)) .hint { visibility: hidden; }
-html:not(.js) .remote, .remote:has(.unavailable) { display: block; }
-html:not(.js) .globe-frame, .globe-frame:has(.unavailable) { display: none; }
-.globe-label { display: none; }
-@supports (anchor-name: --a) {
-    .globe-label {
-        display: block; position: absolute; pointer-events: none; white-space: nowrap;
-        left: clamp(36px, anchor(center), 100% - 36px); bottom: anchor(top); translate: -50% -10px;
-        padding: .3rem .55rem; border-radius: 3px; font-size: .65rem;
-        color: var(--text-primary); background: var(--raised); border: 1px solid var(--line);
-        opacity: var(--vis, 0); transition: opacity .35s ease;
-    }
-    .globe-label[data-id="home"]   { position-anchor: --cobe-home;   --vis: var(--cobe-visible-home, 0); bottom: auto; top: anchor(bottom); translate: -50% 10px; border-color: rgba(255,179,122,.35); }
-    .globe-label[data-id="paypal"] { position-anchor: --cobe-paypal; --vis: var(--cobe-visible-paypal, 0); bottom: anchor(top); translate: -50% -30px; }
-    .globe-label[data-id="venmo"]  { position-anchor: --cobe-venmo;  --vis: var(--cobe-visible-venmo, 0); bottom: auto; top: anchor(bottom); translate: -50% 10px; }
-    .globe-label[data-id="whoop"]  { position-anchor: --cobe-whoop;  --vis: var(--cobe-visible-whoop, 0); translate: -50% -6px; }
+.teams { padding: 0; margin-top: 24px; list-style: none; }
+.teams li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding-block: 12px;
 }
+.teams strong { font: 700 1rem 'Hanken Grotesk', sans-serif; text-transform: none; letter-spacing: normal; }
+
+.route-map {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background:
+        linear-gradient(var(--edge) 1px, transparent 1px) center / 100% 14.2857%,
+        linear-gradient(90deg, var(--edge) 1px, transparent 1px) center / 10% 100%,
+        var(--canvas);
+}
+.route-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, var(--label) 1.1px, transparent 1.3px) center / 5px 5px;
+    opacity: .58;
+    -webkit-mask: url('../images/americas.svg') center / contain no-repeat;
+    mask: url('../images/americas.svg') center / contain no-repeat;
+}
+.route-map svg { position: relative; display: block; width: 100%; }
+.routes { stroke: var(--ember); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.leaders { stroke: var(--text-muted); stroke-width: 1.3; }
+.stops { fill: var(--text-primary); stroke: var(--canvas); stroke-width: 2; }
+.map-labels, .north { fill: var(--text-primary); font: 600 16px var(--mono); text-transform: uppercase; letter-spacing: .035em; }
+.map-labels { stroke: var(--canvas); stroke-width: 5; paint-order: stroke; stroke-linejoin: round; }
+.north { fill: var(--label); }
 
 /* Contact */
 .email { gap: 10px; color: var(--text-primary); font-size: clamp(1rem, 4vw, 1.5rem); width: fit-content; }
-.compose { margin-top: 32px; border-top: 1px solid var(--line); }
-.compose summary { grid-template-columns: 1fr auto; }
+.compose { margin-top: 32px; padding-block: 20px; border-top: 1px solid var(--line); }
 #contactForm { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; font-size: 1rem; }
 label:nth-of-type(n+3) { grid-column: 1 / -1; }
 input, textarea {
@@ -336,7 +350,7 @@ input, textarea {
     padding: 10px;
     background: var(--plane);
     color: var(--text-primary);
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--label) 64%, var(--plane));
     border-radius: 4px;
     resize: vertical;
 }
@@ -380,7 +394,7 @@ footer a { gap: 8px; }
     .dates { font-size: .675rem; }
     .tools { grid-template-columns: repeat(4, 1fr); row-gap: 16px; }
     .tools li:nth-child(5) { border: none; }
-    .remote { grid-template-columns: 1fr; }
+    .remote { grid-template-columns: 1fr; gap: 16px; }
     .degree { grid-template-columns: 1fr auto; gap: 4px; }
     .degree span:first-of-type { grid-area: 2 / 1 / auto / 3; }
 }
@@ -412,6 +426,10 @@ footer a { gap: 8px; }
     .job summary svg { grid-area: 1 / 2 / 4; }
     .job summary span:first-of-type { grid-area: auto; }
     footer { font-size: .65rem; }
+}
+@media (max-width: 415px) {
+    .map-labels, .north { font-size: 19px; }
+    .route-map::before { background-size: 4px 4px; }
 }
 @media (max-width: 375px) {
     .more > summary { position: static; margin-top: 14px; font-size: .75rem; }

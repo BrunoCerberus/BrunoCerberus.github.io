@@ -35,7 +35,7 @@
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://brunomello.dev/",
-        "dateModified": "2026-12-17T01:18:22-03:00",
+        "dateModified": "2026-12-17T01:39:56-03:00",
         "mainEntity": {
             "@type": "Person",
             "@id": "https://brunomello.dev/#bruno",
@@ -537,17 +537,38 @@
             <div class="remote">
                 <div>
                     <h3>Based in Brazil</h3>
-                    <p>I work remotely across time zones. My teams have included PayPal in San Jose, Venmo in New York, and WHOOP in Boston.</p>
+                    <p>I’ve worked remotely with teams on both US coasts.</p>
+                    <ul class="teams">
+                        <li><strong>PayPal</strong> San Jose</li>
+                        <li><strong>Venmo</strong> New York</li>
+                        <li><strong>WHOOP</strong> Boston</li>
+                    </ul>
                 </div>
-                <div class="globe-frame">
-                    <div class="globe-stage">
-                        <canvas class="globe-canvas" id="globe" role="img" aria-label="3D globe with arcs from Brazil to San Jose, New York and Boston, the cities of teams I've shipped with remotely"></canvas>
-                        <span class="globe-label" data-id="home">Brazil</span>
-                        <span class="globe-label" data-id="paypal">PayPal</span>
-                        <span class="globe-label" data-id="venmo">Venmo</span>
-                        <span class="globe-label" data-id="whoop">WHOOP</span>
-                    </div>
-                    <span class="hint">Drag to spin</span>
+                <div class="route-map" aria-hidden="true">
+                    <!-- Matches images/americas.svg. x = (longitude + 156) × 3.25, y = (62 − latitude) × 3.25. -->
+                    <svg viewBox="0 0 480 350" fill="none">
+                        <path class="routes" d="M111 80 Q284 95 375 269 M266 69 Q358 133 375 269 M276 64 Q410 110 375 269"/>
+                        <g class="leaders">
+                            <path d="M111 80 86 105H38 M266 69 237 40H154 M276 64 300 40H370 M375 269 400 294H458"/>
+                        </g>
+                        <g class="stops">
+                            <circle cx="111" cy="80" r="4.5"/>
+                            <circle cx="266" cy="69" r="4.5"/>
+                            <circle cx="276" cy="64" r="4.5"/>
+                        </g>
+                        <circle cx="375" cy="269" r="12" stroke="var(--ember)"/>
+                        <circle cx="375" cy="269" r="6" fill="var(--ember)" stroke="var(--canvas)" stroke-width="2"/>
+                        <g class="map-labels">
+                            <text x="38" y="125">San Jose</text>
+                            <text x="145" y="32">New York</text>
+                            <text x="304" y="32">Boston</text>
+                            <text x="392" y="314">Brazil</text>
+                        </g>
+                        <g class="north">
+                            <text x="36" y="294" text-anchor="middle">N</text>
+                            <path d="M36 301 44 326 36 320 28 326Z"/>
+                        </g>
+                    </svg>
                 </div>
             </div>
         </section>
@@ -564,17 +585,15 @@
                 <a class="button" href="https://www.linkedin.com/in/bruno-lopes-de-mello" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
                 <a class="button" href="Bruno-Mello-iOS-Resume.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Resume</a>
             </div>
-            <details class="compose">
-                <summary>Write a message <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-                <form id="contactForm" action="mailto:bruno.guitarpro@gmail.com" method="post" enctype="text/plain">
-                    <label>Name<input name="name" autocomplete="name" required></label>
-                    <label>Email<input type="email" name="email" autocomplete="email" required></label>
-                    <label>Subject<input name="subject" required></label>
-                    <label>Message<textarea name="message" rows="5" required></textarea></label>
-                    <button type="submit" class="button primary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Open in email app</button>
-                    <p role="status">Review and send your draft in your email app.</p>
-                </form>
-            </details>
+            <h3 class="compose" id="messageTitle">Write a message</h3>
+            <form id="contactForm" aria-labelledby="messageTitle" action="mailto:bruno.guitarpro@gmail.com" method="post" enctype="text/plain">
+                <label>Name<input name="name" autocomplete="name" required></label>
+                <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                <label>Subject<input name="subject" required></label>
+                <label>Message<textarea name="message" rows="5" required></textarea></label>
+                <button type="submit" class="button primary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Open in email app</button>
+                <p role="status">Review and send your draft in your email app.</p>
+            </form>
         </section>
     </main>
     <footer>
