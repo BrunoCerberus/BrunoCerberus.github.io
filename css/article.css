@@ -1,12 +1,19 @@
-/* Article pages (writing/*). Tokens mirror style.css, without the motion engine. */
+/* Article pages keep long titles and body copy in reading faces. */
+@font-face {
+    font-family: 'Mello Stencil';
+    src: url('../fonts/mello-stencil.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
 :root,
 [data-theme="dark"] {
-    --canvas: #0E0F13;
-    --plane: #15161C;
-    --plane-raised: #1C1E26;
+    --canvas: #101112;
+    --plane: #1a1b1d;
+    --plane-raised: #242528;
     --border: rgba(170,195,255,0.14);
-    --text: #ECEFF5;
-    --muted: #9AA4B2;
+    --text: #f0efeb;
+    --muted: #b6b7ba;
     --accent: #7FB2FF;
     --accent-strong: #5BE9FF;
     --ember: #FFB37A;
@@ -19,9 +26,9 @@
 }
 
 [data-theme="light"] {
-    --canvas: #EEF0F4;
-    --plane: #F7F8FB;
-    --plane-raised: #FFFFFF;
+    --canvas: #f2f1ed;
+    --plane: #e9e8e4;
+    --plane-raised: #e1e0dc;
     --border: rgba(20,30,55,0.12);
     --text: #14161B;
     --muted: #41474F;
@@ -42,10 +49,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
     margin: 0;
-    background:
-        radial-gradient(900px 500px at 85% -10%, rgba(91,233,255,0.08), transparent 70%),
-        radial-gradient(700px 420px at -10% 10%, rgba(139,123,255,0.08), transparent 70%),
-        var(--canvas);
+    background: var(--canvas);
     color: var(--text);
     font: 400 1.0625rem/1.75 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
 }
@@ -70,10 +74,14 @@ a:hover { color: var(--accent-strong); }
 .bar-brand {
     display: inline-flex; align-items: center; gap: 10px;
     color: var(--text); text-decoration: none;
-    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; letter-spacing: -.01em;
+    font: 700 1.3rem 'Mello Stencil', sans-serif; text-transform: uppercase;
 }
-.bar-brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--accent); }
-.bar-link { font-size: .95rem; text-decoration: none; }
+.bar-brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--ember); }
+.bar-link {
+    font: 500 .75rem 'Geist Mono', monospace;
+    text-transform: uppercase; letter-spacing: .045em; text-decoration: none; color: var(--text);
+    border-bottom: 1px solid var(--ember);
+}
 
 .post { width: min(100% - 40px, 760px); margin: 0 auto; padding: 56px 0 96px; }
 
@@ -89,10 +97,10 @@ a:hover { color: var(--accent-strong); }
 .post-lede { margin: 0 0 20px; color: var(--muted); font-size: 1.15rem; line-height: 1.6; }
 .post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .post-tags li {
-    padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border);
+    padding: 4px 12px; border-radius: 4px; border: 1px solid var(--border);
     background: var(--plane); color: var(--muted); font-size: .8rem;
 }
-.post-cover { display: block; width: 100%; height: auto; margin-top: 32px; border-radius: 20px; border: 1px solid var(--border); }
+.post-cover { display: block; width: 100%; height: auto; margin-top: 32px; border-radius: 6px; border: 1px solid var(--border); }
 
 .post-body > * { margin-top: 0; margin-bottom: 1.15em; }
 .post-body h2, .post-body h3, .post-body h4 {

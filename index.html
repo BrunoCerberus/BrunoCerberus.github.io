@@ -6,7 +6,7 @@
     <meta name="description" content="Bruno Mello (Bruno Lopes de Mello), Senior iOS & AI Engineer with 9+ years in Swift, SwiftUI, Combine and Clean Architecture. On-device AI and local LLMs on Apple Silicon with llama.cpp and MLX.">
     <meta name="keywords" content="iOS Engineer, AI Engineer, Swift, SwiftUI, Combine, RxSwift, Clean Architecture, On-device AI, Local LLMs, llama.cpp, MLX, Ollama, Apple Silicon, Core ML, Mobile Development">
     <meta name="author" content="Bruno Mello">
-    <meta name="theme-color" content="#0E0F13">
+    <meta name="theme-color" content="#101112">
     <meta name="color-scheme" content="dark light">
     <meta property="og:title" content="Bruno Mello — Senior iOS & AI Engineer">
     <meta property="og:description" content="9+ years crafting iOS apps used by millions. Swift · SwiftUI · On-device AI · Local LLMs on Apple Silicon.">
@@ -24,6 +24,7 @@
     <meta name="twitter:title" content="Bruno Mello — Senior iOS & AI Engineer">
     <meta name="twitter:description" content="9+ years crafting iOS apps used by millions. Swift · SwiftUI · On-device AI · Local LLMs on Apple Silicon.">
     <meta name="twitter:image" content="https://brunomello.dev/images/social.jpg">
+    <link rel="icon" href="./images/mark.svg" type="image/svg+xml">
     <link rel="canonical" href="https://brunomello.dev/">
     <meta name="google-site-verification" content="1VX5day6bJWArgyVaSxd2PWj8vDt--DeCNbxExiMrIs">
     <title>Bruno Mello — Senior iOS & AI Engineer</title>
@@ -32,7 +33,7 @@
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://brunomello.dev/",
-        "dateModified": "2026-12-16T13:20:00-03:00",
+        "dateModified": "2026-12-17T01:02:00-03:00",
         "mainEntity": {
             "@type": "Person",
             "@id": "https://brunomello.dev/#bruno",
@@ -74,904 +75,510 @@
         })();
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" href="./fonts/mello-stencil.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
-    <!-- Skip link -->
+<body id="hero">
     <a href="#main" class="skip-link">Skip to content</a>
-
-    <!-- ============ Spatial Environment (fixed, behind everything) ============ -->
-    <div class="env" aria-hidden="true">
-        <div class="env-void"></div>
-        <div class="env-aurora">
-            <span class="orb orb-cyan"></span>
-            <span class="orb orb-violet"></span>
-            <span class="orb orb-ember"></span>
-        </div>
-        <div class="env-stars" id="stars"></div>
-        <div class="env-grain"></div>
-        <div class="env-vignette"></div>
-        <div class="cursor-light" id="cursorLight"></div>
-    </div>
-
-    <!-- Custom cursor halo -->
-    <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
-
-    <!-- ============ Lens-Calibration Loader ============ -->
-    <div class="loader" id="loader" aria-hidden="true">
-        <div class="loader-bloom"></div>
-    </div>
-
-    <!-- Scroll progress hairline -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-    <!-- ============ Navigation ============ -->
-    <nav class="nav" id="nav" aria-label="Primary">
-        <div class="nav-inner glass glass--thin">
-            <a href="#hero" class="nav-brand" aria-label="Bruno Mello — home">
-                <span class="nav-brand-avatar"><img src="./images/avatar-72.png" alt="" width="36" height="36"></span>
-                <span class="nav-brand-name">Bruno Mello</span>
-            </a>
-            <div class="nav-links" id="navLinks">
-                <span class="nav-pill" id="navPill" aria-hidden="true"></span>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Work</a>
-                <a href="#education" class="nav-link">Education</a>
-                <a href="#certifications" class="nav-link">Certifications</a>
-                <a href="#writing" class="nav-link">Writing</a>
-                <a href="#location" class="nav-link">Location</a>
-                <a href="#contact" class="nav-link">Contact</a>
+    <!-- Local SVG sprite. Attribution in images/icons-LICENSE.txt -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprite" aria-hidden="true">
+        <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 448 512" fill="currentColor"><path d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" />  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />  <path d="m7 10 5 5 5-5" /></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" />  <path d="M12 2v2" />  <path d="M12 20v2" />  <path d="m4.93 4.93 1.41 1.41" />  <path d="m17.66 17.66 1.41 1.41" />  <path d="M2 12h2" />  <path d="M20 12h2" />  <path d="m6.34 17.66-1.41 1.41" />  <path d="m19.07 4.93-1.41 1.41" /></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" />  <path d="M4 12h16" />  <path d="M4 19h16" /></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />  <path d="m6 6 12 12" /></symbol>
+        <symbol id="i-audio-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3" />  <path d="M6 6v11" />  <path d="M10 3v18" />  <path d="M14 8v7" />  <path d="M18 5v13" />  <path d="M22 10v3" /></symbol>
+        <symbol id="i-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3" />  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />  <path d="M3 16v3a2 2 0 0 0 2 2h3" />  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
+        <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />  <circle cx="12" cy="10" r="3" /></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+        <symbol id="i-swift" viewBox="0 0 24 24" fill="currentColor"><path d="M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z"/></symbol>
+        <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+        <symbol id="i-xcode" viewBox="0 0 24 24" fill="currentColor"><path d="M19.06 5.3327c.4517-.1936.7744-.2581 1.097-.1936.5163.1291.7744.5163.968.7098.1936.3872.9034.7744 1.2261.8389.2581.0645.7098-.6453 1.0325-1.2906.3227-.5808.5163-1.3552.4517-1.5488-.0645-.1936-.968-.5808-1.1616-.5808-.1291 0-.3872.1291-.8389.0645-.4517-.0645-.9034-.5808-1.1616-.968-.4517-.6453-1.097-1.0325-1.6778-1.3552-.6453-.3227-1.3552-.5163-2.065-.6453-1.0325-.2581-2.065-.4517-3.0975-.3227-.5808.0645-1.2906.1291-1.8069.3227-.0645 0-.1936.1936-.0645.1936s.5808.0645.5808.0645-.5807.1292-.5807.2583c0 .1291.0645.1291.1291.1291.0645 0 1.4842-.0645 2.065 0 .6453.1291 1.3552.4517 1.8069 1.2261.7744 1.4197.4517 2.7749.2581 3.2266-.968 2.1295-8.6472 15.2294-9.0344 16.1328-.3873.9034-.5163 1.4842.5807 2.065s1.6778.3227 2.0005-.0645c.3872-.5163 7.0339-17.1654 9.2925-18.2624zm-3.6138 8.7117h1.5488c1.0325 0 1.2261.5163 1.2261.7098.0645.5163-.1936 1.1616-1.2261 1.1616h-.968l.7744 1.2906c.4517.7744.2581 1.1616 0 1.4197-.3872.3872-1.2261.3872-1.6778-.4517l-.9034-1.5488c-.6453 1.4197-1.2906 2.9684-2.065 4.7753h4.0009c1.9359 0 3.5492-1.6133 3.5492-3.5492V6.5588c-.0645-.1291-.1936-.0645-.2581 0-.3872.4517-1.4842 2.0004-4.001 7.4856zm-9.8087 8.0019h-.3227c-2.3231 0-4.1945-1.8714-4.1945-4.1945V7.0105c0-2.3231 1.8714-4.1945 4.1945-4.1945h9.3571c-.1936-.1936-.968-.5163-1.7423-.4517-.3227 0-.968.1291-1.3552-.1291-.3872-.3227-.3227-.5163-.9034-.5163H4.9277c-2.6458 0-4.7753 2.1295-4.7753 4.7753v11.7447c0 2.6458 2.1295 4.7753 4.4527 4.7108.6452 0 .8388-.5162 1.0324-.9034zM20.4152 6.9459v10.9058c0 2.3231-1.8714 4.1945-4.1945 4.1945H11.897s-.3872 1.0325.8389 1.0325h3.8719c2.6458 0 4.7753-2.1295 4.7753-4.7753V8.8173c.0646-.9034-.7098-1.4842-.9679-1.8714zm-18.5851.0646v10.8413c0 1.9359 1.6133 3.5492 3.5492 3.5492h.5808c0-.0645.7744-1.4197 2.4522-4.2591.1936-.3872.4517-.7744.7098-1.2261H4.4114c-.5808 0-.9034-.3872-.968-.7098-.1291-.5163.1936-1.1616.9034-1.1616h2.3877l3.033-5.2916s-.7098-1.2906-.9034-1.6133c-.2582-.4517-.1291-.9034.129-1.1615.3872-.3872 1.0325-.5808 1.6778.4517l.2581.3872.2581-.3872c.5808-.8389.968-.7744 1.2906-.7098.5163.1291.8389.7098.3872 1.6133L8.864 14.0444h1.3552c.4517-.7744.9034-1.5488 1.3552-2.3877-.0645-.3227-.1291-.7098-.0645-1.0325.0645-.5163.3227-.968.6453-1.3552l.3872.6453c1.2261-2.1295 2.1295-3.9364 2.3877-4.6463.1291-.3872.3227-1.1616.1291-1.8069H5.3794c-2.0005.0001-3.5493 1.6134-3.5493 3.5494zM4.605 17.7872c0-.0645.7744-1.4197.7744-1.4197 1.2261-.3227 1.8069.4517 1.8714.5163 0 0-.8389 1.4842-1.097 1.7423s-.5808.3227-.9034.2581c-.5164-.129-.839-.6453-.6454-1.097z"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2" />  <path d="M12 2v2" />  <path d="M17 20v2" />  <path d="M17 2v2" />  <path d="M2 12h2" />  <path d="M2 17h2" />  <path d="M2 7h2" />  <path d="M20 12h2" />  <path d="M20 17h2" />  <path d="M20 7h2" />  <path d="M7 20v2" />  <path d="M7 2v2" />  <rect x="4" y="4" width="16" height="16" rx="2" />  <rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19h8" />  <path d="m4 17 6-6-6-6" /></symbol>
+        <symbol id="i-ollama" viewBox="0 0 24 24" fill="currentColor"><path d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"/></symbol>
+        <symbol id="i-firebase" viewBox="0 0 24 24" fill="currentColor"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />  <path d="M12 5v14" /></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" />  <path d="M7 17 17 7" /></symbol>
+        <symbol id="i-venmo" viewBox="0 0 24 24" fill="currentColor"><path d="M21.772 13.119c-.267 0-.381-.251-.38-.655 0-.533.121-1.575.712-1.575.267 0 .357.243.357.598 0 .533-.13 1.632-.689 1.632Zm.502-3.377c-1.677 0-2.405 1.285-2.405 2.658 0 1.042.421 1.874 1.693 1.874 1.717 0 2.438-1.406 2.438-2.763 0-1.025-.462-1.769-1.726-1.769Zm-3.833 0c-.558 0-.964.17-1.393.477-.154-.275-.462-.477-.932-.477-.542 0-.947.219-1.247.437l-.04-.364H13.54l-.688 4.354h1.506l.479-3.053c.129-.065.323-.154.518-.154.145 0 .267.049.267.267 0 .056-.016.145-.024.218l-.429 2.722h1.498l.478-3.053c.138-.073.324-.154.51-.154.146 0 .268.049.268.267 0 .056-.017.145-.025.218l-.429 2.722h1.499l.461-2.908c.025-.153.049-.388.049-.549 0-.582-.267-.97-1.037-.97Zm-6.871 0c-.575 0-.98.219-1.287.421l-.017-.348H8.962l-.689 4.354H9.78l.478-3.053c.13-.065.324-.154.518-.154.147 0 .268.049.268.242 0 .081-.024.227-.032.299l-.422 2.666h1.499l.462-2.908c.024-.153.049-.388.049-.549 0-.582-.268-.97-1.03-.97Zm-5.631 1.834c.041-.485.413-.824.697-.824.162 0 .299.097.299.291 0 .404-.713.533-.996.533Zm.843-1.834c-1.604 0-2.382 1.39-2.382 2.698 0 1.01.478 1.817 1.814 1.817.527 0 1.07-.113 1.418-.282l.186-1.26c-.494.25-.874.347-1.271.347-.365 0-.64-.194-.64-.687.826-.008 2.252-.347 2.252-1.453 0-.687-.494-1.18-1.377-1.18Zm-4.239.267c.089.186.146.412.146.743 0 .606-.429 1.494-.777 2.06l-.373-2.989L0 9.969l.705 4.2h1.757c.77-1.01 1.718-2.448 1.718-3.554 0-.347-.073-.622-.235-.889l-1.402.283Z"/></symbol>
+        <symbol id="i-chart-no-axes-column" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6" />  <path d="M12 21V3" />  <path d="M19 21V9" /></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" />  <path d="M12 19V5" /></symbol>
+    </svg>
+    <nav aria-label="Primary">
+        <div class="nav-inner">
+            <a class="brand stencil" href="#hero" aria-label="BM — Bruno Mello home">BM<span class="stripes"></span></a>
+            <div id="navLinks">
+                <a href="#about" aria-current="page">About</a>
+                <a href="#skills">Stack</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Work</a>
+                <a href="#writing">Writing</a>
+                <a href="#contact">Contact</a>
             </div>
-            <div class="nav-actions">
-                <button class="bead theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
-                </button>
-                <button class="bead menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+            <button id="themeToggle" aria-pressed="false" aria-label="Light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+            <button id="menuToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
     </nav>
 
     <main id="main">
-
-    <!-- ============ Hero ============ -->
-    <section class="hero" id="hero">
-        <div class="hero-grid container">
-            <div class="hero-copy">
-                <p class="eyebrow reveal" data-d="0">
-                    <span class="eyebrow-dot"></span> Senior iOS & AI Engineer · Earth
-                </p>
-                <h1 class="hero-name">
-                    <span class="line-mask"><span class="line" data-line="0">Hello, I'm</span></span>
-                    <span class="line-mask"><span class="line hero-name-main" data-line="1">Bruno Mello</span></span>
-                </h1>
-                <p class="hero-role"><span id="roleText"></span><span class="caret" aria-hidden="true"></span></p>
-                <p class="hero-desc reveal" data-d="1">
-                    Crafting exceptional mobile experiences with <strong>9+ years</strong> in
-                    <strong>Swift</strong>, <strong>SwiftUI</strong>, and Clean Architecture —
-                    building scalable, performant apps for <strong>PayPal</strong>, <strong>WHOOP</strong>
-                    and <strong>Venmo</strong>. Now bringing <strong>on-device AI</strong> to iOS and running
-                    <strong>local LLMs on Apple Silicon</strong> with llama.cpp and MLX.
-                </p>
-                <div class="hero-cta reveal" data-d="2">
-                    <a href="#contact" class="btn btn-accent" data-magnetic>
-                        <span>Get in touch</span>
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                    <a href="#experience" class="btn btn-ghost" data-magnetic>
-                        <span>View experience</span>
-                    </a>
-                    <a href="Bruno-Mello-iOS-Resume.pdf" class="btn btn-ghost" download data-magnetic>
-                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
-                        <span>Resume</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-visual reveal-scale" data-d="1">
-                <div class="code-panel glass glass--thick" data-tilt data-tilt-max="6">
-                    <div class="code-bar">
-                        <span class="code-bead"></span>
-                        <span class="code-bead"></span>
-                        <span class="code-bead"></span>
-                        <span class="code-file">SummaryView.swift</span>
-                    </div>
-                    <pre class="code-body tz" data-tz="8"><code><span class="ln"><span class="c-key">import</span> <span class="c-type">SwiftUI</span></span>
-<span class="ln"></span>
-<span class="ln"><span class="c-key">struct</span> <span class="c-cls">SummaryView</span>: <span class="c-type">View</span> {</span>
-<span class="ln">  @<span class="c-type">State</span> <span class="c-key">var</span> <span class="c-prop">text</span> = <span class="c-str">""</span></span>
-<span class="ln"></span>
-<span class="ln">  <span class="c-key">var</span> <span class="c-prop">body</span>: <span class="c-key">some</span> <span class="c-type">View</span> {</span>
-<span class="ln">    <span class="c-type">Text</span>(<span class="c-prop">text</span>)</span>
-<span class="ln">      .<span class="c-fn">task</span> {</span>
-<span class="ln">        <span class="c-key">for await</span> token <span class="c-key">in</span> <span class="c-fn">llm</span>(prompt) {</span>
-<span class="ln">          <span class="c-prop">text</span> += token</span>
-<span class="ln">        }</span>
-<span class="ln">      }</span>
-<span class="ln">  }</span>
-<span class="ln">}</span></code></pre>
-                </div>
-            </div>
-        </div>
-
-        <a href="#about" class="scroll-cue" aria-label="Scroll to content">
-            <span class="scroll-cue-line"></span>
-            <span class="scroll-cue-text">Scroll</span>
-        </a>
-    </section>
-
-    <!-- ============ About ============ -->
-    <section class="section" id="about">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 01 — About</p>
-                <h2 class="section-title">The human behind the&nbsp;craft</h2>
-            </header>
-            <div class="about-grid">
-                <div class="about-bio">
-                    <p class="reveal" data-d="0">
-                        I'm <strong>Bruno Lopes de Mello</strong>, a Senior iOS Engineer with over <strong>9 years</strong> building apps that are
-                        fast, reliable and a pleasure to use. I started in <strong>Objective-C</strong>,
-                        quickly embraced <strong>Swift</strong> and <strong>SwiftUI</strong>, and I'm passionate
-                        about clean architecture, reactive programming, and delivering pixel-perfect UX.
-                    </p>
-                    <p class="reveal" data-d="1">
-                        Lately I've been going deep on <strong>on-device AI</strong>. My side project
-                        <strong>Pulse</strong> summarizes news with <strong>Gemma 3 1B</strong> running entirely
-                        on the iPhone through <strong>llama.cpp</strong>, and a local model on
-                        <strong>MLX</strong> has been my daily coding assistant for over a year. No cloud,
-                        no API keys, full privacy.
-                    </p>
-                    <p class="reveal" data-d="2">
-                        I've designed scalable architectures — <strong>MVVM</strong>, <strong>VIPER</strong>,
-                        <strong>TCA</strong> — and lean on <strong>Combine</strong> and <strong>RxSwift</strong>
-                        to keep apps testable, modular and decoupled.
-                    </p>
-                    <p class="reveal" data-d="3">
-                        Whether integrating APIs, squeezing out performance, or shaping clean, maintainable
-                        code, I enjoy every step of building products people genuinely love.
-                    </p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat glass glass--card reveal-scale" data-d="0" data-tilt data-tilt-max="5" data-focus-group="stats">
-                        <div class="stat-num" data-count="9" data-suffix="+">0+</div>
-                        <div class="stat-label">Years crafting iOS</div>
-                    </div>
-                    <div class="stat glass glass--card reveal-scale" data-d="1" data-tilt data-tilt-max="5" data-focus-group="stats">
-                        <div class="stat-num" data-count="10" data-suffix="+">0+</div>
-                        <div class="stat-label">Roles &amp; shipped apps</div>
-                    </div>
-                    <div class="stat stat--ember glass glass--card reveal-scale" data-d="2" data-tilt data-tilt-max="5" data-focus-group="stats">
-                        <div class="stat-num" data-count="100" data-suffix="%">0%</div>
-                        <div class="stat-label">Swift native</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Experience ============ -->
-    <section class="section" id="experience">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 02 — Experience</p>
-                <h2 class="section-title">A flight path through iOS</h2>
-                <p class="section-sub">Twelve roles, one obsession: shipping apps that feel inevitable.</p>
-            </header>
-
-            <div class="timeline" id="timeline">
-                <div class="timeline-spine" aria-hidden="true">
-                    <span class="timeline-fill" id="timelineFill"></span>
-                </div>
-
-                <article class="tl-item is-now reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Software Engineer</h3>
-                            <span class="tl-company">PayPal</span>
-                            <span class="tl-date mono">Mar 2024 — <em>Present</em></span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Built features with <strong>Swift</strong> and <strong>UIKit</strong> using View Code</li>
-                            <li>Maintained legacy <strong>Objective-C</strong> codebases alongside Swift modules</li>
-                            <li>Implemented reactive data flows with <strong>RxSwift</strong> and <strong>RxCocoa</strong></li>
-                            <li>Wrote unit and automation tests for reliability and performance</li>
-                            <li>Consumed RESTful services to power real-time app data</li>
-                            <li><strong>Firebase Remote</strong> for server-driven feature flags on/off without app updates</li>
-                            <li><strong>Crashlytics</strong> for crash triangulation and bug resolution across millions of users</li>
-                            <li><strong>Google Analytics</strong> to track usage patterns and identify UX improvements</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Engineer</h3>
-                            <span class="tl-company">QUITTR</span>
-                            <span class="tl-date mono">Oct 2025 — Dec 2025</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Built features for QUITTR, a subscription self-improvement app</li>
-                            <li>Added an <strong>on-device AI</strong> feature using Apple's <strong>Foundation Models</strong></li>
-                            <li>Added <strong>analytics</strong> for user properties and engagement</li>
-                            <li>Removed an old onboarding <strong>A/B test</strong> and retired unused features to simplify the app</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Developer (SDK)</h3>
-                            <span class="tl-company">Glance Networks</span>
-                            <span class="tl-date mono">Oct 2023 — May 2025</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Worked on Glance's <strong>iOS SDK</strong>, which companies embed so support agents can see and guide the customer's screen</li>
-                            <li>Helped move the SDK to an <strong>event-driven API</strong> so each app builds its own UI</li>
-                            <li>Rewrote the presence <strong>WebSocket</strong> with <strong>Swift actors</strong></li>
-                            <li>Shipped the SDK as an <strong>xcframework</strong> through <strong>Swift Package Manager</strong></li>
-                            <li>Added logging and <strong>dSYM</strong> build scripts</li>
-                            <li>Wrote the migration guides for apps moving to the new SDK</li>
-                            <li>Worked across a mixed <strong>Objective-C</strong> and <strong>Swift</strong> codebase</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Software Engineer</h3>
-                            <span class="tl-company">WHOOP</span>
-                            <span class="tl-date mono">Feb 2023 — Feb 2024</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Built features with <strong>SwiftUI</strong> and <strong>UIKit</strong></li>
-                            <li>Maintained legacy code written in <strong>Objective-C</strong></li>
-                            <li>Leveraged the <strong>Combine</strong> framework for reactive event handling and data binding</li>
-                            <li>Wrote unit and UI tests to ensure app quality and stability</li>
-                            <li>Consumed RESTful services for seamless data synchronization</li>
-                            <li><strong>Firebase Remote</strong> for server-driven feature flag management</li>
-                            <li><strong>Crashlytics</strong> for crash analytics and bug triage across high-traffic usage</li>
-                            <li><strong>Google Analytics</strong> to monitor engagement and inform product decisions</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Software Engineer</h3>
-                            <span class="tl-company">Klever</span>
-                            <span class="tl-date mono">Apr 2021 — Jun 2023</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Developed apps with <strong>SwiftUI 3.0</strong>, <strong>Combine</strong> and iOS 15, improving performance</li>
-                            <li>Implemented <strong>gRPC</strong> via Protocol Buffers for efficient data communication</li>
-                            <li>Adopted <strong>TCA (The Composable Architecture)</strong> for testable, reusable modules</li>
-                            <li>Gained hands-on experience with <strong>blockchain technology</strong> and crypto wallets</li>
-                            <li>Built data layer with <strong>GRDB</strong>, CoreData, UserDefaults and FileManager</li>
-                            <li><strong>Firebase</strong> for real-time data sync and user authentication</li>
-                            <li><strong>Bugsnag + Crashlytics</strong> for error tracking — significantly reduced crash rates</li>
-                            <li><strong>Xcode Cloud CI/CD</strong> for faster deployment cycles and version control with GitHub</li>
-                            <li><strong>OneSignal push notifications</strong> boosting user engagement; <strong>Deep Links</strong> for navigation</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Software Engineer</h3>
-                            <span class="tl-company">Venmo</span>
-                            <span class="tl-date mono">May 2022 — Feb 2023</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Built features with <strong>Swift</strong>, <strong>UIKit</strong> and View Code</li>
-                            <li>Built reactive programming model with <strong>RxSwift</strong>, <strong>RxCocoa</strong> and RxTests</li>
-                            <li>Managed dependencies using <strong>CocoaPods</strong>, <strong>Carthage</strong> and <strong>SPM</strong></li>
-                            <li>Implemented <strong>MVVM</strong> design pattern and Coordinators for maintainable architecture</li>
-                            <li>Led app <strong>Modularization</strong>, implemented Deep Links and Dynamic Links</li>
-                            <li>CI/CD with <strong>Buildkite</strong>; wrote and ran unit, regression and UI tests</li>
-                            <li>Ensured all products met <strong>accessibility standards</strong> for inclusive experiences</li>
-                            <li><strong>Jira</strong> task management, analytics and Crashlytics for performance monitoring</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Software Engineer</h3>
-                            <span class="tl-company">SKY Brasil</span>
-                            <span class="tl-date mono">Aug 2020 — Aug 2021</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Led implementation of new features, enhancing app functionality and UX</li>
-                            <li>Designed components aligned to the company's <strong>Design System</strong></li>
-                            <li>Used View Code and Coordinators for clean, modular code organization</li>
-                            <li>Optimized algorithms for faster execution and improved performance</li>
-                            <li>Rigorous testing: unit, performance and interface tests for quality assurance</li>
-                            <li>Maintained legacy code ensuring continuous app functionality and risk mitigation</li>
-                            <li><strong>Firebase Analytics</strong> for in-depth error analysis, reducing bug occurrence</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Software Engineer</h3>
-                            <span class="tl-company">ModalMais Home Broker</span>
-                            <span class="tl-date mono">Mar 2020 — Aug 2020</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Spearheaded innovative feature implementations driving app enhancements</li>
-                            <li>Crafted components aligned to the company's <strong>Design System</strong></li>
-                            <li>Used Xibs and Coordinators for efficient, modular code structure</li>
-                            <li>Built reactive functionality with <strong>RxSwift</strong> and RxCocoa</li>
-                            <li>Optimized existing algorithms for improved execution times</li>
-                            <li>Meticulous testing: unit, performance and interface tests for quality assurance</li>
-                            <li>Maintained legacy code reducing system vulnerabilities and ensuring continuity</li>
-                            <li><strong>Fabric + Firebase Analytics</strong> for detailed error analysis and rapid bug resolution</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Software Engineer</h3>
-                            <span class="tl-company">PagSeguro PagBank</span>
-                            <span class="tl-date mono">Jul 2019 — Mar 2020</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Built new features using Xibs and Coordinators for clean architecture</li>
-                            <li>Maintained legacy code optimizing performance, speed and stability</li>
-                            <li>Implemented accessibility support ensuring inclusive experiences for all users</li>
-                            <li>Rigorous testing: unit, performance and interface tests for app stability</li>
-                            <li>Managed legacy code reducing vulnerabilities and ensuring continuous performance</li>
-                            <li><strong>Fabric + Firebase Analytics</strong> for in-depth error analysis and rapid remediation</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">Lead iOS Developer</h3>
-                            <span class="tl-company">Megaleios Mobile</span>
-                            <span class="tl-date mono">Jan 2019 — Jul 2019</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Maintained and developed features in Objective-C and Swift, improving app stability</li>
-                            <li>Built new features using Storyboards and Xibs with Coordinators for better UX</li>
-                            <li>Deployed numerous apps to the App Store with full distribution management</li>
-                            <li>Analyzed app analytics via Fabric and Firebase to drive feature development decisions</li>
-                            <li>Integrated Firebase and Cloud Firestore for real-time data synchronization</li>
-                            <li>Implemented geolocation with Google Maps, Mapbox and MapKit</li>
-                            <li>Managed internal testing via TestFlight and Installr, reducing post-release bugs</li>
-                            <li>Integrated SOAP, REST and JSON/XML services for robust data communication</li>
-                            <li>Managed App Store Connect, Ad Hoc and Enterprise certificates for distribution readiness</li>
-                            <li>Integrated Facebook APIs expanding social networking capabilities</li>
-                            <li><strong>OneSignal push notifications</strong> boosting user engagement</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Developer</h3>
-                            <span class="tl-company">Mobile Saúde</span>
-                            <span class="tl-date mono">Jan 2018 — Jan 2019</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Maintained Objective-C legacy codebase and developed new Swift features</li>
-                            <li>Built UI using Storyboards and Xibs for polished user experiences</li>
-                            <li>Used fastlane for continuous app updates, fixes and App Store releases</li>
-                            <li>Managed TestFlight internal testing reducing post-release bugs</li>
-                            <li>Firebase integration for real-time data updates and user authentication</li>
-                            <li>Integrated REST/JSON services for app communication layer</li>
-                            <li><strong>Fabric + Firebase Analytics</strong> tracking usage patterns and engagement metrics</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="tl-item reveal" data-d="0" data-focus-group="tl">
-                    <span class="tl-bead" aria-hidden="true"></span>
-                    <div class="tl-card glass glass--card" data-tilt data-tilt-max="4">
-                        <div class="tl-head">
-                            <h3 class="tl-title">iOS Jr Developer / Trainee</h3>
-                            <span class="tl-company">Pag!</span>
-                            <span class="tl-date mono">Jan 2017 — Jan 2018</span>
-                        </div>
-                        <ul class="tl-list">
-                            <li>Maintained and developed features in Swift, improving performance</li>
-                            <li>Built UI with Storyboards and Xibs for responsive interfaces</li>
-                            <li>Firebase integration for real-time database synchronization</li>
-                            <li>Google Maps and MapKit for geolocation features</li>
-                            <li>Managed TestFlight internal testing cycles</li>
-                            <li>Interactive REST/JSON service integrations for data flow</li>
-                            <li><strong>Fabric + Firebase Analytics</strong> tracking user engagement patterns</li>
-                        </ul>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Skills ============ -->
-    <section class="section" id="skills">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 03 — Skills</p>
-                <h2 class="section-title">An engineer's toolkit</h2>
-                <p class="section-sub">Languages, frameworks and patterns I reach for.</p>
-            </header>
-
-            <div class="skills-grid">
-                <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-brain" aria-hidden="true"></i></span> AI &amp; Machine Learning</h3>
-                    <div class="chips">
-                        <span class="chip chip--ember glass glass--thin"><i class="fas fa-microchip" aria-hidden="true"></i> On-device LLMs</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-terminal" aria-hidden="true"></i> llama.cpp</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-bolt" aria-hidden="true"></i> MLX</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-server" aria-hidden="true"></i> Ollama</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-desktop" aria-hidden="true"></i> LM Studio</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-eye" aria-hidden="true"></i> Core ML</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-shapes" aria-hidden="true"></i> Vision</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-robot" aria-hidden="true"></i> Agentic coding</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="1" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-code" aria-hidden="true"></i></span> Languages</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fab fa-swift" aria-hidden="true"></i> Swift</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cube" aria-hidden="true"></i> Objective-C</span>
-                        <span class="chip glass glass--thin"><i class="fab fa-java" aria-hidden="true"></i> Java</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-microchip" aria-hidden="true"></i> C/C++</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="2" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-mobile-screen" aria-hidden="true"></i></span> iOS Frameworks</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fas fa-paint-brush" aria-hidden="true"></i> SwiftUI</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-window-maximize" aria-hidden="true"></i> UIKit</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-link" aria-hidden="true"></i> Combine</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-bolt" aria-hidden="true"></i> RxSwift</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> App Intents</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-sitemap" aria-hidden="true"></i></span> Architecture</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fas fa-layer-group" aria-hidden="true"></i> MVVM</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-project-diagram" aria-hidden="true"></i> VIPER</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cubes" aria-hidden="true"></i> TCA</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-broom" aria-hidden="true"></i> Clean Arch</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="1" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-database" aria-hidden="true"></i></span> Data &amp; Backend</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fas fa-cloud" aria-hidden="true"></i> REST APIs</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-exchange-alt" aria-hidden="true"></i> gRPC</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-fire" aria-hidden="true"></i> Firebase</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-database" aria-hidden="true"></i> Core Data</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-book" aria-hidden="true"></i> GRDB</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> CloudKit</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="2" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-toolbox" aria-hidden="true"></i></span> Tooling &amp; DevOps</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fab fa-github" aria-hidden="true"></i> GitHub</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> Xcode Cloud</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-gears" aria-hidden="true"></i> Buildkite</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-rocket" aria-hidden="true"></i> Fastlane</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-box" aria-hidden="true"></i> SPM</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cube" aria-hidden="true"></i> CocoaPods</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-hammer" aria-hidden="true"></i> Carthage</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="0" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-chart-line" aria-hidden="true"></i></span> Testing &amp; Analytics</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fas fa-vial" aria-hidden="true"></i> Unit Testing</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-vial" aria-hidden="true"></i> UI Testing</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-vial" aria-hidden="true"></i> Integration Testing</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-bug" aria-hidden="true"></i> Crashlytics</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-bug" aria-hidden="true"></i> Bugsnag</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-chart-bar" aria-hidden="true"></i> Firebase Analytics</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-chart-pie" aria-hidden="true"></i> Google Analytics</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="1" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-plug" aria-hidden="true"></i></span> Services &amp; APIs</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fas fa-bell" aria-hidden="true"></i> OneSignal Push</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-link" aria-hidden="true"></i> Deep Links / Dynamic Links</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-map" aria-hidden="true"></i> Mapbox / Google Maps</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-fire" aria-hidden="true"></i> Firebase Firestore</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-share-nodes" aria-hidden="true"></i> Facebook APIs</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-file-code" aria-hidden="true"></i> SOAP / REST / GraphQL</span>
-                    </div>
-                </div>
-
-                <div class="skill-cat glass glass--card reveal" data-d="2" data-tilt data-tilt-max="5">
-                    <h3 class="skill-cat-title"><span class="skill-cat-icon tz" data-tz="40"><i class="fas fa-puzzle-piece" aria-hidden="true"></i></span> Design &amp; Patterns</h3>
-                    <div class="chips">
-                        <span class="chip glass glass--thin"><i class="fas fa-sitemap" aria-hidden="true"></i> Coordinators</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-border-all" aria-hidden="true"></i> View Code</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-palette" aria-hidden="true"></i> Design Systems</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-universal-access" aria-hidden="true"></i> Accessibility (a11y)</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-boxes-stacked" aria-hidden="true"></i> Modularization</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Feature Flags</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Projects ============ -->
-    <section class="section" id="projects">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 04 — Selected Work</p>
-                <h2 class="section-title">From millions of pockets to on&#8209;device&nbsp;AI</h2>
-            </header>
-
-            <div class="projects">
-                <article class="project project--featured glass glass--thick reveal" data-d="0" data-tilt data-tilt-max="5" data-hue="cyan" data-focus-group="proj">
-                    <div class="project-badge glass-well tz" data-tz="40">
-                        <span class="project-mark">Pulse</span>
-                    </div>
-                    <div class="project-body tz" data-tz="8">
-                        <div class="project-tags">
-                            <span class="chip glass glass--thin">On-device AI</span>
-                            <span class="chip glass glass--thin">llama.cpp</span>
-                            <span class="chip glass glass--thin">SwiftUI</span>
-                            <span class="chip glass glass--thin">Combine</span>
-                        </div>
-                        <h3 class="project-title">Pulse</h3>
-                        <p>My iOS news app that summarizes articles and builds a daily digest with Gemma 3 1B running entirely on the device through llama.cpp, using my fork of swift-llama-cpp. SwiftUI and Combine with unidirectional data flow and Clean Architecture, CloudKit sync, widgets and App Intents, backed by a small Go service on Supabase.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/BrunoCerberus/Pulse" target="_blank" rel="noopener noreferrer" class="project-link" data-magnetic><i class="fab fa-github" aria-hidden="true"></i> View code</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project glass glass--card reveal" data-d="1" data-tilt data-tilt-max="6" data-hue="ice" data-focus-group="proj">
-                    <div class="project-badge glass-well tz" data-tz="40">
-                        <span class="project-mark">Venmo</span>
-                    </div>
-                    <div class="project-body tz" data-tz="8">
-                        <div class="project-tags">
-                            <span class="chip glass glass--thin">Swift</span>
-                            <span class="chip glass glass--thin">UIKit</span>
-                            <span class="chip glass glass--thin">MVVM</span>
-                        </div>
-                        <h3 class="project-title">Venmo</h3>
-                        <p>Contributed to one of the world's leading peer-to-peer payment platforms — helping millions send and receive money seamlessly.</p>
-                        <div class="project-links">
-                            <a href="https://venmo.com" target="_blank" rel="noopener noreferrer" class="project-link" data-magnetic><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit app</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project glass glass--card reveal" data-d="2" data-tilt data-tilt-max="6" data-hue="violet" data-focus-group="proj">
-                    <div class="project-badge glass-well tz" data-tz="40">
-                        <span class="project-mark">WHOOP</span>
-                    </div>
-                    <div class="project-body tz" data-tz="8">
-                        <div class="project-tags">
-                            <span class="chip glass glass--thin">SwiftUI</span>
-                            <span class="chip glass glass--thin">Combine</span>
-                            <span class="chip glass glass--thin">HealthKit</span>
-                        </div>
-                        <h3 class="project-title">WHOOP</h3>
-                        <p>Built iOS features for the premium fitness &amp; recovery platform athletes rely on to track performance.</p>
-                        <div class="project-links">
-                            <a href="https://www.whoop.com" target="_blank" rel="noopener noreferrer" class="project-link" data-magnetic><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit app</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project project--wide glass glass--card reveal" data-d="1" data-tilt data-tilt-max="6" data-hue="ember" data-focus-group="proj">
-                    <div class="project-badge glass-well tz" data-tz="40">
-                        <span class="project-mark">Klever</span>
-                    </div>
-                    <div class="project-body tz" data-tz="8">
-                        <div class="project-tags">
-                            <span class="chip glass glass--thin">Swift</span>
-                            <span class="chip glass glass--thin">Core Data</span>
-                            <span class="chip glass glass--thin">Clean Arch</span>
-                        </div>
-                        <h3 class="project-title">Klever</h3>
-                        <p>Built components for the crypto wallet platform — securely managing, trading and staking digital assets.</p>
-                        <div class="project-links">
-                            <a href="https://klever.io" target="_blank" rel="noopener noreferrer" class="project-link" data-magnetic><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Visit app</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Education ============ -->
-    <section class="section" id="education">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 05 — Education</p>
-                <h2 class="section-title">Always calibrating</h2>
-            </header>
-
-            <div class="constellation">
-                <svg class="constellation-links" id="constellationLinks" aria-hidden="true" preserveAspectRatio="none"></svg>
-                <div class="edu glass glass--card reveal-scale" data-d="0" data-tilt data-tilt-max="6" data-node="0">
-                    <span class="edu-icon tz" data-tz="40"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
-                    <h3 class="edu-title">Computer Science, Bachelor</h3>
-                    <p class="edu-school">Centro Universitário FMU · FIAM-FAAM</p>
-                    <p class="edu-date mono">2024 — Completed</p>
-                </div>
-                <div class="edu glass glass--card reveal-scale" data-d="1" data-tilt data-tilt-max="6" data-node="1">
-                    <span class="edu-icon tz" data-tz="40"><i class="fas fa-certificate" aria-hidden="true"></i></span>
-                    <h3 class="edu-title">Java Development</h3>
-                    <p class="edu-school">Caelum</p>
-                    <p class="edu-date mono">2017</p>
-                </div>
-                <div class="edu glass glass--card reveal-scale" data-d="2" data-tilt data-tilt-max="6" data-node="2">
-                    <span class="edu-icon tz" data-tz="40"><i class="fas fa-database" aria-hidden="true"></i></span>
-                    <h3 class="edu-title">Oracle Database 12c</h3>
-                    <p class="edu-school">Instituto Infnet</p>
-                    <p class="edu-date mono">2017</p>
-                </div>
-                <div class="edu glass glass--card reveal-scale" data-d="3" data-tilt data-tilt-max="6" data-node="3">
-                    <span class="edu-icon tz" data-tz="40"><i class="fas fa-users" aria-hidden="true"></i></span>
-                    <h3 class="edu-title">Scrum Master</h3>
-                    <p class="edu-school">Scrum.org</p>
-                    <p class="edu-date mono">2017</p>
-                </div>
-                <div class="edu glass glass--card reveal-scale" data-d="4" data-tilt data-tilt-max="6" data-node="4">
-                    <span class="edu-icon tz" data-tz="40"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
-                    <h3 class="edu-title">iOS Development</h3>
-                    <p class="edu-school">Udemy</p>
-                    <p class="edu-date mono">2017</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Certifications ============ -->
-    <section class="section" id="certifications">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 06 — Certifications</p>
-                <h2 class="section-title">Continuously sharpening the craft</h2>
-            </header>
-
-            <div class="constellation">
-                <svg class="constellation-links" id="certificationLinks" aria-hidden="true" preserveAspectRatio="none"></svg>
-                <div class="edu glass glass--card reveal-scale" data-d="0" data-tilt data-tilt-max="6">
-                    <span class="edu-icon tz" data-tz="40"><i class="fas fa-brain" aria-hidden="true"></i></span>
-                    <h3 class="edu-title">Machine Learning for iOS Developers</h3>
-                    <p class="edu-school">Udemy / Specialization</p>
-                    <p class="edu-date mono">Certified</p>
-                </div>
-                <div class="edu glass glass--card reveal-scale" data-d="1" data-tilt data-tilt-max="6">
-                    <span class="edu-icon tz" data-tz="40"><i class="fas fa-vial" aria-hidden="true"></i></span>
-                    <h3 class="edu-title">Unit Testing for iOS Developers</h3>
-                    <p class="edu-school">Udemy / Specialization</p>
-                    <p class="edu-date mono">Certified</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Writing ============ -->
-    <section class="section" id="writing">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 07 — Writing</p>
-                <h2 class="section-title">Sharing what I learn on the way</h2>
-                <p class="section-sub">Deep dives into local AI, Apple Silicon performance and Swift architecture, also published on DEV.</p>
-            </header>
-
-            <div class="articles">
-                <article class="article article--featured glass glass--thick reveal" data-d="0" data-tilt data-tilt-max="5">
-                    <div class="article-header">
-                        <span class="article-platform glass-well tz" data-tz="40"><i class="fas fa-pen-nib" aria-hidden="true"></i> Article</span>
-                        <span class="article-date mono">May 2026 · updated Aug</span>
-                    </div>
-                    <h3 class="article-title">Running a Fully-Local AI Agent on a Mac Studio — OpenClaw + Ollama + MLX</h3>
-                    <p>A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon — zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).</p>
-                    <div class="article-tags">
-                        <span class="chip glass glass--thin"><i class="fas fa-robot" aria-hidden="true"></i> Local AI</span>
-                        <span class="chip glass glass--thin"><i class="fab fa-apple" aria-hidden="true"></i> Apple Silicon</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-brain" aria-hidden="true"></i> MLX</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-comments" aria-hidden="true"></i> OpenClaw</span>
-                    </div>
-                    <a href="/writing/running-a-fully-local-ai-agent-on-a-mac-studio/" class="project-link"><i class="fas fa-arrow-right" aria-hidden="true"></i> Read article</a>
-                </article>
-
-                <article class="article glass glass--card reveal" data-d="1" data-tilt data-tilt-max="6">
-                    <div class="article-header">
-                        <span class="article-platform glass-well tz" data-tz="40"><i class="fas fa-pen-nib" aria-hidden="true"></i> Article</span>
-                        <span class="article-date mono">Feb 2026 · updated Aug</span>
-                    </div>
-                    <h3 class="article-title">Running Local LLMs as Your AI Coding Assistant on Apple Silicon</h3>
-                    <p>Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.</p>
-                    <div class="article-tags">
-                        <span class="chip glass glass--thin"><i class="fas fa-robot" aria-hidden="true"></i> AI Coding</span>
-                        <span class="chip glass glass--thin"><i class="fab fa-apple" aria-hidden="true"></i> Apple Silicon</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-code" aria-hidden="true"></i> LLM</span>
-                    </div>
-                    <a href="/writing/running-local-llms-on-apple-silicon/" class="project-link"><i class="fas fa-arrow-right" aria-hidden="true"></i> Read article</a>
-                </article>
-
-                <article class="article glass glass--card reveal" data-d="2" data-tilt data-tilt-max="6">
-                    <div class="article-header">
-                        <span class="article-platform glass-well tz" data-tz="40"><i class="fas fa-pen-nib" aria-hidden="true"></i> Article</span>
-                        <span class="article-date mono">Dec 2025</span>
-                    </div>
-                    <h3 class="article-title">Unidirectional Data Flow Architecture in SwiftUI</h3>
-                    <p>A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.</p>
-                    <div class="article-tags">
-                        <span class="chip glass glass--thin"><i class="fab fa-apple" aria-hidden="true"></i> SwiftUI</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-sitemap" aria-hidden="true"></i> Architecture</span>
-                        <span class="chip glass glass--thin"><i class="fas fa-cubes" aria-hidden="true"></i> Combine</span>
-                    </div>
-                    <a href="/writing/unidirectional-data-flow-architecture-in-swiftui/" class="project-link"><i class="fas fa-arrow-right" aria-hidden="true"></i> Read article</a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Location ============ -->
-    <section class="section" id="location">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 08 — Home planet</p>
-                <h2 class="section-title">Earth</h2>
-            </header>
-
-            <div class="location-grid">
-                <div class="location-info reveal-left">
-                    <div class="location-lead">
-                        <span class="location-pin"><i class="fas fa-globe" aria-hidden="true"></i></span>
-                        <div>
-                            <h3 class="location-city">World Citizen</h3>
-                            <p>I don't belong to a single nation. I'm a person of the world — building for everyone, everywhere on this planet.</p>
-                        </div>
-                    </div>
-                    <div class="location-feats">
-                        <div class="feat glass glass--thin"><i class="fas fa-earth-americas" aria-hidden="true"></i> <span>World Citizen</span></div>
-                        <div class="feat glass glass--thin"><i class="fas fa-house-laptop" aria-hidden="true"></i> <span>Remote-first</span></div>
-                        <div class="feat glass glass--thin"><i class="fas fa-clock" aria-hidden="true"></i> <span>Any Timezone</span></div>
-                    </div>
-                </div>
-
-                <div class="location-map reveal-right">
-                    <div class="map-window glass glass--thick" data-tilt data-tilt-max="4">
-                        <div class="map-bar">
-                            <span class="map-controls">
-                                <span class="map-dot map-dot-close"></span>
-                                <span class="map-dot map-dot-min"></span>
-                                <span class="map-dot map-dot-max"></span>
-                            </span>
-                            <span class="map-title mono">Orbit — Planet Earth</span>
-                        </div>
-                        <div class="map-frame globe-frame">
-                            <div class="globe-stage">
-                                <canvas class="globe-canvas" id="globe" role="img" aria-label="3D globe with arcs from Brazil to San Jose, New York and Boston, the cities of teams I've shipped with remotely"></canvas>
-                                <span class="globe-label mono" data-id="home">Home base · Brazil</span>
-                                <span class="globe-label mono" data-id="paypal">PayPal · San Jose</span>
-                                <span class="globe-label mono" data-id="venmo">Venmo · New York</span>
-                                <span class="globe-label mono" data-id="whoop">WHOOP · Boston</span>
-                            </div>
-                            <span class="globe-hint mono" aria-hidden="true"><i class="fas fa-hand-pointer"></i> Drag to spin</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ Contact ============ -->
-    <section class="section" id="contact">
-        <div class="container">
-            <header class="section-head reveal">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> 09 — Contact</p>
-                <h2 class="section-title">Let's build something</h2>
-                <p class="section-sub">Have a project, a role, or an AI idea? My inbox is open.</p>
-            </header>
-
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <a href="mailto:bruno.guitarpro@gmail.com" class="contact-row glass glass--thin reveal-left" data-d="0">
-                        <span class="contact-icon glass-well"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-                        <span class="contact-meta"><strong>Email</strong><span class="mono">bruno.guitarpro@gmail.com</span></span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/bruno-lopes-de-mello" target="_blank" rel="noopener" class="contact-row glass glass--thin reveal-left" data-d="1">
-                        <span class="contact-icon glass-well"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
-                        <span class="contact-meta"><strong>LinkedIn</strong><span class="mono">in/bruno-lopes-de-mello</span></span>
-                    </a>
-                    <a href="https://github.com/BrunoCerberus" target="_blank" rel="noopener" class="contact-row glass glass--thin reveal-left" data-d="2">
-                        <span class="contact-icon glass-well"><i class="fab fa-github" aria-hidden="true"></i></span>
-                        <span class="contact-meta"><strong>GitHub</strong><span class="mono">github.com/BrunoCerberus</span></span>
-                    </a>
-                    <a href="Bruno-Mello-iOS-Resume.pdf" download class="contact-row glass glass--thin reveal-left" data-d="3">
-                        <span class="contact-icon glass-well"><i class="fas fa-file-arrow-down" aria-hidden="true"></i></span>
-                        <span class="contact-meta"><strong>Resume</strong><span class="mono">PDF · 2 pages</span></span>
-                    </a>
-                </div>
-
-                <form class="contact-form glass glass--thick reveal-right" id="contactForm" novalidate>
-                    <div class="field">
-                        <label for="name">Name</label>
-                        <input class="glass-well" type="text" id="name" name="name" autocomplete="name" required>
-                    </div>
-                    <div class="field">
-                        <label for="email">Email</label>
-                        <input class="glass-well" type="email" id="email" name="email" autocomplete="email" required>
-                    </div>
-                    <div class="field">
-                        <label for="subject">Subject</label>
-                        <input class="glass-well" type="text" id="subject" name="subject" required>
-                    </div>
-                    <div class="field">
-                        <label for="message">Message</label>
-                        <textarea class="glass-well" id="message" name="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-accent btn-block" data-magnetic>
-                        <span>Send message</span>
-                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+        <section id="about" aria-labelledby="name">
+            <div class="cover">
+                <img src="./images/workstation.webp" width="2172" height="724" fetchpriority="high" alt="Illustration of a developer and a black cat at a workstation overlooking an industrial harbor at sunset">
+                <div class="cover-controls">
+                    <button id="sound" title="Ambient sound" aria-pressed="false">
+                        <svg class="icon" aria-hidden="true"><use href="#i-audio-lines"/></svg> <span>Sound off</span>
                     </button>
-                </form>
+                    <button id="expand" aria-label="Enlarge illustration" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg></button>
+                </div>
             </div>
-        </div>
-    </section>
+            <dialog aria-label="Workstation at sunset" id="viewer">
+                <img src="./images/workstation.webp" alt="Wide view of the workstation overlooking the harbor">
+                <form method="dialog"><button aria-label="Close illustration"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+            </dialog>
 
-    </main>
+            <div class="intro">
+                <div class="identity">
+                    <div>
+                        <h1 class="stencil" id="name">Bruno Mello<span aria-hidden="true">.</span></h1>
+                        <p class="role"><span class="stripes"></span> Senior iOS &amp; AI Engineer</p>
+                    </div>
+                    <div class="location">
+                        <span class="barcode" aria-hidden="true"></span>
+                        <a href="#location"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Brazil <time id="localTime"></time></a>
+                    </div>
+                </div>
+                <p>I've spent <strong>9+ years</strong> building iOS apps used by millions. I've worked on payments at <strong>PayPal</strong> and <strong>Venmo</strong>, and on fitness and recovery tracking at <strong>WHOOP</strong>.</p>
+                <p>Lately, I've been exploring <strong>on-device AI</strong>. I run local LLMs on <strong>Apple Silicon</strong>. I also built <a href="#projects">Pulse</a>, a SwiftUI news reader that summarizes articles right on your iPhone.</p>
+                <div class="actions">
+                    <a class="button primary" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Get in touch</a>
+                    <a class="button" href="https://github.com/BrunoCerberus" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a class="button" href="https://www.linkedin.com/in/bruno-lopes-de-mello" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+                <a class="button" href="Bruno-Mello-iOS-Resume.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Resume</a>
+                </div>
+            </div>
+        </section>
 
-    <!-- ============ Footer ============ -->
-    <footer class="footer">
-        <div class="footer-horizon" aria-hidden="true"></div>
-        <div class="container footer-inner">
-            <p class="footer-copy mono">© <span id="year">2026</span> Bruno Lopes de Mello · Crafted&nbsp;on&nbsp;Earth</p>
-            <a href="#hero" class="footer-top" id="backToTop" data-magnetic>
-                <i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top
+        <section class="panel" id="skills">
+            <header>
+                <span class="number" aria-hidden="true">01</span>
+                <h2 class="stencil">Tech stack</h2>
+            </header>
+            <ul class="tools">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-swift"/></svg> Swift</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg> SwiftUI</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-xcode"/></svg> Xcode</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg> Core ML</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> MLX</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> llama.cpp</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-ollama"/></svg> Ollama</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-firebase"/></svg> Firebase</li>
+            </ul>
+            <details class="more">
+                <summary><span>Show all skills</span><span>Show less</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <dl>
+                    <dt>AI &amp; Machine Learning</dt>
+                    <dd>On-device LLMs, llama.cpp, MLX, Ollama, LM Studio, Core ML, Vision, Agentic coding</dd>
+                    <dt>Languages</dt>
+                    <dd>Swift, Objective-C, Java, C/C++</dd>
+                    <dt>iOS Frameworks</dt>
+                    <dd>SwiftUI, UIKit, Combine, RxSwift, App Intents</dd>
+                    <dt>Architecture</dt>
+                    <dd>MVVM, VIPER, TCA, Clean Arch</dd>
+                    <dt>Data &amp; Backend</dt>
+                    <dd>REST APIs, gRPC, Firebase, Core Data, GRDB, CloudKit</dd>
+                    <dt>Tooling &amp; DevOps</dt>
+                    <dd>GitHub, Xcode Cloud, Buildkite, Fastlane, SPM, CocoaPods, Carthage</dd>
+                    <dt>Testing &amp; Analytics</dt>
+                    <dd>Unit Testing, UI Testing, Integration Testing, Crashlytics, Bugsnag, Firebase Analytics, Google Analytics</dd>
+                    <dt>Services &amp; APIs</dt>
+                    <dd>OneSignal Push, Deep Links / Dynamic Links, Mapbox / Google Maps, Firebase Firestore, Facebook APIs, SOAP / REST / GraphQL</dd>
+                    <dt>Design &amp; Patterns</dt>
+                    <dd>Coordinators, View Code, Design Systems, Accessibility (a11y), Modularization, Feature Flags</dd>
+                </dl>
+            </details>
+        </section>
+
+        <section class="panel" id="experience">
+            <header>
+                <span class="number" aria-hidden="true">02</span>
+                <h2 class="stencil">Experience</h2>
+            </header>
+            <details class="job">
+                <summary>
+                    <strong>PayPal</strong>
+                    <span>iOS Software Engineer</span>
+                    <span class="dates">Mar 2024 — <em>Present</em></span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                </summary>
+                <ul>
+                    <li>Built features with <strong>Swift</strong> and <strong>UIKit</strong> using View Code</li>
+                    <li>Maintained legacy <strong>Objective-C</strong> codebases alongside Swift modules</li>
+                    <li>Implemented reactive data flows with <strong>RxSwift</strong> and <strong>RxCocoa</strong></li>
+                    <li>Wrote unit and automation tests for reliability and performance</li>
+                    <li>Consumed RESTful services to power real-time app data</li>
+                    <li><strong>Firebase Remote</strong> for server-driven feature flags on/off without app updates</li>
+                    <li><strong>Crashlytics</strong> for crash triangulation and bug resolution across millions of users</li>
+                    <li><strong>Google Analytics</strong> to track usage patterns and identify UX improvements</li>
+                </ul>
+            </details>
+            <details class="job">
+                <summary>
+                    <strong>QUITTR</strong>
+                    <span>iOS Engineer</span>
+                    <span class="dates">Oct 2025 — Dec 2025</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                </summary>
+                <ul>
+                    <li>Built features for QUITTR, a subscription self-improvement app</li>
+                    <li>Added an <strong>on-device AI</strong> feature using Apple's <strong>Foundation Models</strong></li>
+                    <li>Added <strong>analytics</strong> for user properties and engagement</li>
+                    <li>Removed an old onboarding <strong>A/B test</strong> and retired unused features to simplify the app</li>
+                </ul>
+            </details>
+            <details class="job">
+                <summary>
+                    <strong>Glance Networks</strong>
+                    <span>iOS Developer (SDK)</span>
+                    <span class="dates">Oct 2023 — May 2025</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                </summary>
+                <ul>
+                    <li>Worked on Glance's <strong>iOS SDK</strong>, which companies embed so support agents can see and guide the customer's screen</li>
+                    <li>Helped move the SDK to an <strong>event-driven API</strong> so each app builds its own UI</li>
+                    <li>Rewrote the presence <strong>WebSocket</strong> with <strong>Swift actors</strong></li>
+                    <li>Shipped the SDK as an <strong>xcframework</strong> through <strong>Swift Package Manager</strong></li>
+                    <li>Added logging and <strong>dSYM</strong> build scripts</li>
+                    <li>Wrote the migration guides for apps moving to the new SDK</li>
+                    <li>Worked across a mixed <strong>Objective-C</strong> and <strong>Swift</strong> codebase</li>
+                </ul>
+            </details>
+            <details class="job">
+                <summary>
+                    <strong>WHOOP</strong>
+                    <span>iOS Software Engineer</span>
+                    <span class="dates">Feb 2023 — Feb 2024</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                </summary>
+                <ul>
+                    <li>Built features with <strong>SwiftUI</strong> and <strong>UIKit</strong></li>
+                    <li>Maintained legacy code written in <strong>Objective-C</strong></li>
+                    <li>Leveraged the <strong>Combine</strong> framework for reactive event handling and data binding</li>
+                    <li>Wrote unit and UI tests to ensure app quality and stability</li>
+                    <li>Consumed RESTful services for seamless data synchronization</li>
+                    <li><strong>Firebase Remote</strong> for server-driven feature flag management</li>
+                    <li><strong>Crashlytics</strong> for crash analytics and bug triage across high-traffic usage</li>
+                    <li><strong>Google Analytics</strong> to monitor engagement and inform product decisions</li>
+                </ul>
+            </details>
+            <details class="more">
+                <summary><span>Show all roles</span><span>Show less</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <details class="job">
+                    <summary>
+                        <strong>Klever</strong>
+                        <span>iOS Software Engineer</span>
+                        <span class="dates">Apr 2021 — Jun 2023</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Developed apps with <strong>SwiftUI 3.0</strong>, <strong>Combine</strong> and iOS 15, improving performance</li>
+                        <li>Implemented <strong>gRPC</strong> via Protocol Buffers for efficient data communication</li>
+                        <li>Adopted <strong>TCA (The Composable Architecture)</strong> for testable, reusable modules</li>
+                        <li>Gained hands-on experience with <strong>blockchain technology</strong> and crypto wallets</li>
+                        <li>Built data layer with <strong>GRDB</strong>, CoreData, UserDefaults and FileManager</li>
+                        <li><strong>Firebase</strong> for real-time data sync and user authentication</li>
+                        <li><strong>Bugsnag + Crashlytics</strong> for error tracking — significantly reduced crash rates</li>
+                        <li><strong>Xcode Cloud CI/CD</strong> for faster deployment cycles and version control with GitHub</li>
+                        <li><strong>OneSignal push notifications</strong> boosting user engagement; <strong>Deep Links</strong> for navigation</li>
+                    </ul>
+                </details>
+                <details class="job">
+                    <summary>
+                        <strong>Venmo</strong>
+                        <span>iOS Software Engineer</span>
+                        <span class="dates">May 2022 — Feb 2023</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Built features with <strong>Swift</strong>, <strong>UIKit</strong> and View Code</li>
+                        <li>Built reactive programming model with <strong>RxSwift</strong>, <strong>RxCocoa</strong> and RxTests</li>
+                        <li>Managed dependencies using <strong>CocoaPods</strong>, <strong>Carthage</strong> and <strong>SPM</strong></li>
+                        <li>Implemented <strong>MVVM</strong> design pattern and Coordinators for maintainable architecture</li>
+                        <li>Led app <strong>Modularization</strong>, implemented Deep Links and Dynamic Links</li>
+                        <li>CI/CD with <strong>Buildkite</strong>; wrote and ran unit, regression and UI tests</li>
+                        <li>Ensured all products met <strong>accessibility standards</strong> for inclusive experiences</li>
+                        <li><strong>Jira</strong> task management, analytics and Crashlytics for performance monitoring</li>
+                    </ul>
+                </details>
+                <details class="job">
+                    <summary>
+                        <strong>SKY Brasil</strong>
+                        <span>iOS Software Engineer</span>
+                        <span class="dates">Aug 2020 — Aug 2021</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Led implementation of new features, enhancing app functionality and UX</li>
+                        <li>Designed components aligned to the company's <strong>Design System</strong></li>
+                        <li>Used View Code and Coordinators for clean, modular code organization</li>
+                        <li>Optimized algorithms for faster execution and improved performance</li>
+                        <li>Rigorous testing: unit, performance and interface tests for quality assurance</li>
+                        <li>Maintained legacy code ensuring continuous app functionality and risk mitigation</li>
+                        <li><strong>Firebase Analytics</strong> for in-depth error analysis, reducing bug occurrence</li>
+                    </ul>
+                </details>
+                <details class="job">
+                    <summary>
+                        <strong>ModalMais Home Broker</strong>
+                        <span>iOS Software Engineer</span>
+                        <span class="dates">Mar 2020 — Aug 2020</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Spearheaded innovative feature implementations driving app enhancements</li>
+                        <li>Crafted components aligned to the company's <strong>Design System</strong></li>
+                        <li>Used Xibs and Coordinators for efficient, modular code structure</li>
+                        <li>Built reactive functionality with <strong>RxSwift</strong> and RxCocoa</li>
+                        <li>Optimized existing algorithms for improved execution times</li>
+                        <li>Meticulous testing: unit, performance and interface tests for quality assurance</li>
+                        <li>Maintained legacy code reducing system vulnerabilities and ensuring continuity</li>
+                        <li><strong>Fabric + Firebase Analytics</strong> for detailed error analysis and rapid bug resolution</li>
+                    </ul>
+                </details>
+                <details class="job">
+                    <summary>
+                        <strong>PagSeguro PagBank</strong>
+                        <span>iOS Software Engineer</span>
+                        <span class="dates">Jul 2019 — Mar 2020</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Built new features using Xibs and Coordinators for clean architecture</li>
+                        <li>Maintained legacy code optimizing performance, speed and stability</li>
+                        <li>Implemented accessibility support ensuring inclusive experiences for all users</li>
+                        <li>Rigorous testing: unit, performance and interface tests for app stability</li>
+                        <li>Managed legacy code reducing vulnerabilities and ensuring continuous performance</li>
+                        <li><strong>Fabric + Firebase Analytics</strong> for in-depth error analysis and rapid remediation</li>
+                    </ul>
+                </details>
+                <details class="job">
+                    <summary>
+                        <strong>Megaleios Mobile</strong>
+                        <span>Lead iOS Developer</span>
+                        <span class="dates">Jan 2019 — Jul 2019</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Maintained and developed features in Objective-C and Swift, improving app stability</li>
+                        <li>Built new features using Storyboards and Xibs with Coordinators for better UX</li>
+                        <li>Deployed numerous apps to the App Store with full distribution management</li>
+                        <li>Analyzed app analytics via Fabric and Firebase to drive feature development decisions</li>
+                        <li>Integrated Firebase and Cloud Firestore for real-time data synchronization</li>
+                        <li>Implemented geolocation with Google Maps, Mapbox and MapKit</li>
+                        <li>Managed internal testing via TestFlight and Installr, reducing post-release bugs</li>
+                        <li>Integrated SOAP, REST and JSON/XML services for robust data communication</li>
+                        <li>Managed App Store Connect, Ad Hoc and Enterprise certificates for distribution readiness</li>
+                        <li>Integrated Facebook APIs expanding social networking capabilities</li>
+                        <li><strong>OneSignal push notifications</strong> boosting user engagement</li>
+                    </ul>
+                </details>
+                <details class="job">
+                    <summary>
+                        <strong>Mobile Saúde</strong>
+                        <span>iOS Developer</span>
+                        <span class="dates">Jan 2018 — Jan 2019</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Maintained Objective-C legacy codebase and developed new Swift features</li>
+                        <li>Built UI using Storyboards and Xibs for polished user experiences</li>
+                        <li>Used fastlane for continuous app updates, fixes and App Store releases</li>
+                        <li>Managed TestFlight internal testing reducing post-release bugs</li>
+                        <li>Firebase integration for real-time data updates and user authentication</li>
+                        <li>Integrated REST/JSON services for app communication layer</li>
+                        <li><strong>Fabric + Firebase Analytics</strong> tracking usage patterns and engagement metrics</li>
+                    </ul>
+                </details>
+                <details class="job">
+                    <summary>
+                        <strong>Pag!</strong>
+                        <span>iOS Jr Developer / Trainee</span>
+                        <span class="dates">Jan 2017 — Jan 2018</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Maintained and developed features in Swift, improving performance</li>
+                        <li>Built UI with Storyboards and Xibs for responsive interfaces</li>
+                        <li>Firebase integration for real-time database synchronization</li>
+                        <li>Google Maps and MapKit for geolocation features</li>
+                        <li>Managed TestFlight internal testing cycles</li>
+                        <li>Interactive REST/JSON service integrations for data flow</li>
+                        <li><strong>Fabric + Firebase Analytics</strong> tracking user engagement patterns</li>
+                    </ul>
+                </details>
+            </details>
+        </section>
+
+        <section class="panel" id="projects">
+            <header>
+                <span class="number" aria-hidden="true">03</span>
+                <h2 class="stencil">Selected work</h2>
+            </header>
+            <div class="projects">
+                <article>
+                    <a href="https://github.com/BrunoCerberus/Pulse" target="_blank" rel="noopener">
+                        <div class="project-name"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><h3>Pulse</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
+                        <p>I built a news reader that runs Gemma 3 1B on the iPhone with llama.cpp. It creates daily digests locally and uses CloudKit for sync.</p>
+                        <span class="tags">On-device AI · llama.cpp · SwiftUI · Combine</span>
+                    </a>
+                </article>
+                <article>
+                    <a href="https://venmo.com" target="_blank" rel="noopener">
+                        <div class="project-name"><svg class="icon" aria-hidden="true"><use href="#i-venmo"/></svg><h3>Venmo</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
+                        <p>I led the work to split the iOS app into modules and added deep links so people could jump straight to the right screen.</p>
+                        <span class="tags">Swift · UIKit · MVVM</span>
+                    </a>
+                </article>
+                <article>
+                    <a href="https://www.whoop.com" target="_blank" rel="noopener">
+                        <div class="project-name"><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg><h3>WHOOP</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
+                        <p>I used SwiftUI and UIKit to build features for athletes tracking their performance and recovery, while maintaining older Objective-C code.</p>
+                        <span class="tags">SwiftUI · Combine · HealthKit</span>
+                    </a>
+                </article>
+                <article>
+                    <a href="https://klever.io" target="_blank" rel="noopener">
+                        <div class="project-name"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg><h3>Klever</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></div>
+                        <p>I built the data layer for a crypto wallet using GRDB and Core Data, and connected the app to backend services with gRPC.</p>
+                        <span class="tags">Swift · Core Data · Clean Arch</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" id="writing">
+            <header>
+                <span class="number" aria-hidden="true">04</span>
+                <h2 class="stencil">Writing</h2>
+            </header>
+            <a class="post" href="./writing/running-a-fully-local-ai-agent-on-a-mac-studio/">
+                <span class="dates">May 2026</span>
+                <h3>Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX</h3>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
             </a>
-        </div>
-    </footer>
+            <a class="post" href="./writing/running-local-llms-on-apple-silicon/">
+                <span class="dates">Feb 2026</span>
+                <h3>Running Local LLMs as Your AI Coding Assistant on Apple Silicon</h3>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <a class="post" href="./writing/unidirectional-data-flow-architecture-in-swiftui/">
+                <span class="dates">Dec 2025</span>
+                <h3>Unidirectional Data Flow Architecture in SwiftUI</h3>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+        </section>
 
+        <section class="panel" id="education">
+            <header>
+                <span class="number" aria-hidden="true">05</span>
+                <h2 class="stencil">Education</h2>
+            </header>
+            <div class="degree">
+                <strong>Computer Science, Bachelor</strong>
+                <span>Centro Universitário FMU · FIAM-FAAM</span>
+                <span class="dates">2024</span>
+            </div>
+            <div class="degree">
+                <strong>Java Development</strong>
+                <span>Caelum</span>
+                <span class="dates">2017</span>
+            </div>
+            <div class="degree">
+                <strong>Oracle Database 12c</strong>
+                <span>Instituto Infnet</span>
+                <span class="dates">2017</span>
+            </div>
+            <div class="degree">
+                <strong>Scrum Master</strong>
+                <span>Scrum.org</span>
+                <span class="dates">2017</span>
+            </div>
+            <div class="degree">
+                <strong>iOS Development</strong>
+                <span>Udemy</span>
+                <span class="dates">2017</span>
+            </div>
+            <h3 class="subhead" id="certifications">Certifications</h3>
+            <div class="degree">
+                <strong>Machine Learning for iOS Developers</strong>
+                <span>Udemy / Specialization</span>
+                <span class="dates">Certified</span>
+            </div>
+            <div class="degree">
+                <strong>Unit Testing for iOS Developers</strong>
+                <span>Udemy / Specialization</span>
+                <span class="dates">Certified</span>
+            </div>
+        </section>
+
+        <section class="panel" id="location">
+            <header>
+                <span class="number" aria-hidden="true">06</span>
+                <h2 class="stencil">Location</h2>
+            </header>
+            <div class="remote">
+                <div>
+                    <h3>Based in Brazil</h3>
+                    <p>I work remotely across time zones. My teams have included PayPal in San Jose, Venmo in New York, and WHOOP in Boston.</p>
+                </div>
+                <div class="globe-frame">
+                    <div class="globe-stage">
+                        <canvas class="globe-canvas" id="globe" role="img" aria-label="3D globe with arcs from Brazil to San Jose, New York and Boston, the cities of teams I've shipped with remotely"></canvas>
+                        <span class="globe-label" data-id="home">Brazil</span>
+                        <span class="globe-label" data-id="paypal">PayPal</span>
+                        <span class="globe-label" data-id="venmo">Venmo</span>
+                        <span class="globe-label" data-id="whoop">WHOOP</span>
+                    </div>
+                    <span class="hint">Drag to spin</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="contact">
+            <header>
+                <span class="number" aria-hidden="true">07</span>
+                <h2 class="stencil">Get in touch</h2>
+            </header>
+            <a class="email" href="mailto:bruno.guitarpro@gmail.com">bruno.guitarpro@gmail.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            <div class="actions">
+                <button id="copyEmail" class="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> <span aria-live="polite">Copy email</span></button>
+                <a class="button" href="https://github.com/BrunoCerberus" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                <a class="button" href="https://www.linkedin.com/in/bruno-lopes-de-mello" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+                <a class="button" href="Bruno-Mello-iOS-Resume.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Resume</a>
+            </div>
+            <details class="compose">
+                <summary>Write a message <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                <form id="contactForm" action="mailto:bruno.guitarpro@gmail.com" method="post" enctype="text/plain">
+                    <label>Name<input name="name" autocomplete="name" required></label>
+                    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                    <label>Subject<input name="subject" required></label>
+                    <label>Message<textarea name="message" rows="5" required></textarea></label>
+                    <button type="submit" class="button primary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Open in email app</button>
+                    <p role="status">Review and send your draft in your email app.</p>
+                </form>
+            </details>
+        </section>
+    </main>
+    <footer>
+        <span>© <span id="year">2026</span> Bruno Mello</span>
+        <a href="#hero">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </footer>
     <script src="./js/main.js"></script>
 </body>
 </html>
