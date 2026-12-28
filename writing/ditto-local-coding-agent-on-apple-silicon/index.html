@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio | Bruno Mello</title>
+    <meta name="description" content="How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.">
+    <meta name="author" content="Bruno Mello">
+    <meta name="theme-color" content="#101112">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio">
+    <meta property="og:description" content="How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.">
+    <meta property="og:url" content="https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/">
+    <meta property="og:site_name" content="Bruno Mello">
+    <meta property="og:image" content="https://brunomello.dev/images/writing/ditto.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A Mac Studio between two oscilloscopes overlooking a harbor at dusk.">
+    <meta property="article:published_time" content="2026-12-28T00:07:26-03:00">
+    <meta property="article:modified_time" content="2026-12-28T00:07:26-03:00">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio">
+    <meta name="twitter:description" content="How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.">
+    <meta name="twitter:image" content="https://brunomello.dev/images/writing/ditto.jpg">
+    <meta name="twitter:image:alt" content="A Mac Studio between two oscilloscopes overlooking a harbor at dusk.">
+    <link rel="alternate" type="application/rss+xml" title="Bruno Mello — Writing" href="/feed.xml">
+    <link rel="icon" href="/images/avatar-72.png?v=2">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio",
+    "description": "How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.",
+    "datePublished": "2026-12-28T00:07:26-03:00",
+    "dateModified": "2026-12-28T00:07:26-03:00",
+    "url": "https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/",
+    "mainEntityOfPage": "https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/",
+    "image": "https://brunomello.dev/images/writing/ditto.jpg",
+    "keywords": [
+        "AI Coding",
+        "Apple Silicon",
+        "LLM",
+        "llama.cpp",
+        "OpenCode",
+        "Qwen4"
+    ],
+    "inLanguage": "en",
+    "author": {
+        "@type": "Person",
+        "@id": "https://brunomello.dev/#bruno",
+        "name": "Bruno Mello",
+        "url": "https://brunomello.dev/"
+    },
+    "publisher": {
+        "@type": "Person",
+        "@id": "https://brunomello.dev/#bruno",
+        "name": "Bruno Mello"
+    }
+}
+    </script>
+    <!-- Set theme + js flag before paint (avoids FOUC and JS-off blank page) -->
+    <script>
+        (function () {
+            var r = document.documentElement;
+            r.classList.add('js');
+            try {
+                r.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preload" href="/fonts/mello-stencil.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/article.css?v=2">
+    <script defer src="/js/theme.js"></script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="bar">
+        <a class="bar-brand" href="/"><img src="/images/avatar-72.png?v=2" alt="" width="32" height="32"> Bruno Mello</a>
+        <a class="bar-link" href="/writing/">All writing</a>
+        <button id="themeToggle" type="button" hidden aria-label="Light theme" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+        </button>
+    </header>
+
+    <main id="main" class="post">
+        <header class="post-head">
+            <p class="post-meta"><time datetime="2026-12-28T00:07:26-03:00">Dec 2026</time> · 6 min read</p>
+            <h1>How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio</h1>
+            <p class="post-lede">How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.</p>
+            <ul class="post-tags"><li>AI Coding</li><li>Apple Silicon</li><li>LLM</li><li>llama.cpp</li><li>OpenCode</li><li>Qwen4</li></ul>
+            <img class="post-cover" src="/images/writing/ditto.jpg" alt="" width="1200" height="630" fetchpriority="high">
+        </header>
+
+        <article class="post-body">
+<section class="post-answer" aria-labelledby="short-answer">
+<h2 id="short-answer">Short answer</h2>
+<p>I added a 50 MB coding adapter to my local model and watched the speed drop from <strong>96.5 to 88.6 tokens per second</strong>. I kept it.</p>
+<p>Two open-ended coding tasks took 248 seconds without the adapter and 171 seconds with it. Both runs finished all six items on each task. I got <strong>77 seconds</strong> back. The clue was how much less the model had to say.</p>
+<p>I call the server <strong>Ditto</strong>. It runs Qwen4-35B-A3B on my Mac Studio M3 Ultra with 96 GB of unified memory. OpenCode is the client, and <code>coder</code> is the agent I use to work on a repository. I can change what the server does for a coding request and leave my regular chat alone.</p>
+</section>
+<h2 id="why-i-moved-this-workload-to-llama-cpp">Why I moved this workload to llama.cpp</h2>
+<p>In <a href="/writing/running-local-llms-on-apple-silicon/">my earlier post about coding on Apple Silicon</a>, I ran an MLX server behind OpenCode. When I switched models, I ran the same bug fixes through two setups on the same Mac.</p>
+<p>The MLX 4-bit build took 57 to 428 seconds per fix. With llama.cpp on Metal, the UD-Q4_K_XL quantization and Qwen’s updated multi-token prediction draft, the range was 16 to 38 seconds.</p>
+<p>The part I wanted to understand was in the server logs. Across those fixes, the MLX setup generated 10,900 tokens. The llama.cpp setup generated 4,800. I used the same sampling settings and chat history, but several things changed together. I couldn’t tell you which one caused the difference in output length.</p>
+<p>So for the next experiment I left the server running and changed one thing per request.</p>
+<h2 id="the-50-mb-experiment">The 50 MB experiment</h2>
+<p>I loaded <a href="https://huggingface.co/wolfiesch/Qwen4-35B-A3B-omp-v3-lora">omp-v3</a>, a LoRA trained for coding. A LoRA is a small set of adjustments you can apply to a model without loading a second copy of the whole thing.</p>
+<p>I loaded the adapter at scale zero. For one group of requests I left it there. For the other I turned it on. Same server process, same draft weights, same sampling settings. I kept temperature at 1.0, <code>top_p</code> at 0.95 and <code>top_k</code> at 20, the settings I actually used in OpenCode.</p>
+<p>Here’s what I measured on December 9. Times are totals for each group.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align:right">Base</th>
+<th style="text-align:right">With omp-v3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 coding exercises over the API</td>
+<td style="text-align:right">113 s</td>
+<td style="text-align:right">98 s</td>
+</tr>
+<tr>
+<td>4 bug fixes in OpenCode</td>
+<td style="text-align:right">131 s</td>
+<td style="text-align:right">116 s</td>
+</tr>
+<tr>
+<td>2 open-ended tasks in OpenCode</td>
+<td style="text-align:right">248 s</td>
+<td style="text-align:right">171 s</td>
+</tr>
+<tr>
+<td>Total generated tokens</td>
+<td style="text-align:right">63,100</td>
+<td style="text-align:right">42,500</td>
+</tr>
+<tr>
+<td>Decode speed</td>
+<td style="text-align:right">96.5 tok/s</td>
+<td style="text-align:right">88.6 tok/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both configurations passed all four bug fixes and completed both open-ended tasks. On the ten smaller exercises the base model passed nine and the adapter passed ten. These were fairly easy tasks. I wouldn't pick a winner on code quality from a single missed exercise.</p>
+<p>The useful difference was <strong>33% fewer generated tokens</strong>. Most of that came from shorter reasoning. Elapsed time fell by 12% to 31% across the three groups.</p>
+<p>I also tried asking for a design document. That got shorter too, including parts of the document I actually wanted to read. That's why I enable the adapter for coding requests and leave it off for chat.</p>
+<p>The adapter ID follows load order. In a server with just the coding adapter, this is the extra field I’d send in the request body.</p>
+<pre><code class="language-json">{
+  &quot;lora&quot;: [{ &quot;id&quot;: 0, &quot;scale&quot;: 1.0 }]
+}
+</code></pre>
+<p>On Ditto the coding adapter is the second one loaded, so its ID is 1. Check <code>GET /lora-adapters</code> on your own server before copying that example.</p>
+<h2 id="where-five-minutes-went">Where five minutes went</h2>
+<p>How long should it take to ask a follow-up question?</p>
+<p>In one long-context test I put a fact 60% of the way through a 380,000-token prompt. The server found it. Reading the prompt from scratch took <strong>328 seconds</strong>. A follow-up with the prompt still cached took <strong>half a second</strong>.</p>
+<p>Now imagine asking a short question from a second session in between.</p>
+<p>At the time I had one slot. To serve the second request, llama.cpp had to put the first conversation’s state somewhere. At that length it needed about 10.9 GB. My prompt cache was set to 8,192 MiB. The state didn’t fit, so the next turn had to read the whole thing again.</p>
+<p>I went back through 329 requests over two days. Just 20 rereads of conversations between 100k and 185k tokens accounted for about <strong>21% of all server time</strong>.</p>
+<p>I raised the RAM cache to 16,384 MiB. In the same single-slot test, with another request in the middle, I got back to the 380k conversation in about two seconds.</p>
+<p>Today I split the context between two sessions because I use Ditto from two Macs. These are the relevant flags from my current setup.</p>
+<pre><code class="language-text">-c 409600 -np 2 --cache-ram 16384
+</code></pre>
+<p>That gives each session 204,800 tokens. The 380k test was on the earlier single-slot setup. It would exceed either slot today, even with the other one idle.</p>
+<p>I also use a custom llama.cpp build that saves prompt state separately for each adapter profile. After a restart, my December 27 test reused 48,701 of 48,705 coding prompt tokens. The cache files contain readable prompt tokens, so I’d leave disk caching off for anything I couldn’t store locally in that form.</p>
+<h2 id="the-day-a-simulator-image-broke-my-test-reminder">The day a simulator image broke my test reminder</h2>
+<p>On one cleanup task the agent ran the Go and Deno tests, skipped a linter that CI runs and stopped. The linter wasn’t installed. I had to go looking for the missing check myself.</p>
+<p>I wrote a small OpenCode plugin called <code>verify-gate.js</code>. It takes a snapshot of the working tree when the first tool runs and again after a check. If the agent tries to finish with code changes since its last check, it gets one reminder. A search for the text <code>npm test</code> doesn’t count as running the tests.</p>
+<p>Then an 8.3 GB simulator image landed in the repository as an untracked file. Suddenly even <code>echo hello</code> could take about two minutes.</p>
+<p>The first tool call triggered my snapshot. Git was busy reading a simulator image so I could find out whether a source file had changed.</p>
+<p>I capped the Git calls at ten seconds and skipped untracked files over 20 MB. With an 8 GB dummy file in the repo, the first call then took 55 milliseconds. Changes to a skipped file won’t trigger the reminder. And a reminder can’t tell me whether the agent picked the right test. I still want to see the exact commands, their results and whatever it skipped.</p>
+<h2 id="what-id-measure-on-your-mac">What I’d measure on your Mac</h2>
+<p>Pick a bug you’ve already fixed and keep the failing test. Start each run from the same commit, with the same prompt and a fresh session. Decide up front which checks have to pass.</p>
+<ol>
+<li>Time the run from the first prompt until the checks finish. Record failures and early stops too.</li>
+<li>Pull generated token counts and decode speed from the server log. Include the tool calls and reasoning in the run.</li>
+<li>Repeat with one change. Then try a second session between turns and see how much of your prompt gets read again.</li>
+</ol>
+<p>For a quick example, take the <a href="/writing/unidirectional-data-flow-architecture-in-swiftui/#testing-the-reducer-pure-function">empty-state reducer test in my SwiftUI article</a>. Break the empty-state branch, confirm the test fails and give the agent the failure. You can tell whether it fixed the bug, whether it ran the test and how much time you spent waiting.</p>
+<p>I put the <a href="https://gist.github.com/BrunoCerberus/8ec1f9ab2ff34cce16f77eac83e6d665">setup, benchmark notes, OpenCode plugins and cache patch in this gist</a>. Sections 9 and 10 cover the adapter and the verification reminder. Section 18 covers the custom disk cache.</p>
+<p>If you only try one thing, look at the token count for two runs that both passed. That’s where I found those 77 seconds.</p>
+        </article>
+
+        <footer class="post-foot">
+            <p>Written by <a href="/">Bruno Mello</a>, Senior iOS &amp; AI Engineer.</p>
+            <a class="post-back" href="/writing/">&larr; All writing</a>
+            <a class="post-back" href="/feed.xml">RSS feed</a>
+        </footer>
+    </main>
+</body>
+</html>
