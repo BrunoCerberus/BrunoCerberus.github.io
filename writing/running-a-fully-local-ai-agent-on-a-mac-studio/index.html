@@ -31,7 +31,7 @@
     "headline": "Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX",
     "description": "A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon, with zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).",
     "datePublished": "2026-05-22T06:18:31Z",
-    "dateModified": "2026-08-28T04:45:46Z",
+    "dateModified": "2026-12-28T02:13:00Z",
     "url": "https://brunomello.dev/writing/running-a-fully-local-ai-agent-on-a-mac-studio/",
     "mainEntityOfPage": "https://brunomello.dev/writing/running-a-fully-local-ai-agent-on-a-mac-studio/",
     "image": "https://brunomello.dev/images/writing/local-ai-agent-cover.jpg",
@@ -78,7 +78,7 @@
 
     <main id="main" class="post">
         <header class="post-head">
-            <p class="post-meta"><time datetime="2026-05-22T06:18:31Z">May 2026</time> · updated Aug 2026 · 18 min read</p>
+            <p class="post-meta"><time datetime="2026-05-22T06:18:31Z">May 2026</time> · updated Dec 2026 · 18 min read</p>
             <h1>Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX</h1>
             <p class="post-lede">A real-world guide to running a personal WhatsApp AI agent entirely on-device with Apple Silicon, with zero per-token API billing. Includes benchmarking MLX vs Ollama across quantized models on an M3 Ultra (96 GB).</p>
             <ul class="post-tags"><li>Local AI</li><li>Apple Silicon</li><li>MLX</li><li>Ollama</li><li>OpenClaw</li></ul>
@@ -86,6 +86,23 @@
         </header>
 
         <article class="post-body">
+<section class="post-answer" aria-labelledby="short-answer">
+<h2 id="short-answer">Short answer</h2>
+<p>Yes, a personal AI agent can run entirely on a Mac Studio, with no cloud API. Gemma 4 26B-A4B in 4-bit on MLX decodes at about <strong>83 tokens per second</strong> on an M3 Ultra, using about 15 to 17 GB of memory. With reasoning off, it answered a real WhatsApp message in <strong>0.73 seconds</strong>. If you keep it running 24/7, turn off MLX's wired memory limit first, because it can <a href="#6b-2026-the-kernel-panic-that-will-reboot-your-mac">kernel panic the whole Mac</a>.</p>
+<h3 id="key-numbers">Key numbers</h3>
+<p>Measured on a Mac Studio M3 Ultra with 96 GB, running Gemma 4 26B-A4B.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setup</th><th>Speed</th><th>Memory</th></tr></thead>
+<tbody>
+<tr><td>MLX, QAT 4-bit (current)</td><td>~83 tok/s</td><td>~15 to 17 GB</td></tr>
+<tr><td>MLX, OptiQ 4-bit</td><td>~73 tok/s</td><td>~17 GB</td></tr>
+<tr><td>Ollama, Q8_0 (8-bit)</td><td>~60 tok/s</td><td>~33 GB</td></tr>
+<tr><td>MLX with a second model loaded</td><td>~30 to 36 tok/s</td><td>contended</td></tr>
+</tbody>
+</table></div>
+<p>The Ollama build is 8-bit and the MLX builds are 4-bit, so this compares two setups, not two engines. Turning reasoning on took the same reply from 0.73 to 6.42 seconds.</p>
+</section>
+
 <p>A real-world, copy-paste guide to running a personal WhatsApp AI agent <strong>entirely on-device</strong> on Apple Silicon, with <strong>zero per-token API billing</strong>. Two agents from one config (a full-access <em>private</em> assistant and a sandboxed <em>public</em> one), swappable local LLM backends (Ollama <strong>and</strong> MLX), local voice (TTS + STT), and LaunchAgents so everything survives reboots.</p>
 
 <blockquote>

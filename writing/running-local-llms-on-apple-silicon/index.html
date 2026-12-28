@@ -31,7 +31,7 @@
     "headline": "Running Local LLMs as Your AI Coding Assistant on Apple Silicon",
     "description": "Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.",
     "datePublished": "2026-02-07T04:25:48Z",
-    "dateModified": "2026-08-28T04:34:27Z",
+    "dateModified": "2026-12-28T02:13:00Z",
     "url": "https://brunomello.dev/writing/running-local-llms-on-apple-silicon/",
     "mainEntityOfPage": "https://brunomello.dev/writing/running-local-llms-on-apple-silicon/",
     "image": "https://brunomello.dev/images/social.jpg",
@@ -77,7 +77,7 @@
 
     <main id="main" class="post">
         <header class="post-head">
-            <p class="post-meta"><time datetime="2026-02-07T04:25:48Z">Feb 2026</time> · updated Aug 2026 · 14 min read</p>
+            <p class="post-meta"><time datetime="2026-02-07T04:25:48Z">Feb 2026</time> · updated Dec 2026 · 14 min read</p>
             <h1>Running Local LLMs as Your AI Coding Assistant on Apple Silicon</h1>
             <p class="post-lede">Eighteen months of running a local LLM as my daily coding partner: the MLX + OpenCode setup, the model hunt, and the Apple GPU kernel panic nobody warns you about.</p>
             <ul class="post-tags"><li>AI Coding</li><li>Apple Silicon</li><li>LLM</li><li>MLX</li></ul>
@@ -85,6 +85,23 @@
         </header>
 
         <article class="post-body">
+<section class="post-answer" aria-labelledby="short-answer">
+<h2 id="short-answer">Short answer</h2>
+<p>The best way I've found to run a local LLM for coding on a Mac is <code>mlx_lm.server</code> with OpenCode on top. My current model is Qwen3.8-27B in 4-bit, which uses about 15 GB of memory and decodes at about <strong>34 tokens per second</strong> on an M3 Ultra. LM Studio is just as fast and easier for trying out models, but it gives you no way to turn off the wired memory limit that can <a href="#2026-the-bug-nobody-warns-you-about-kernel-panics-from-raw-setwiredlimit-endraw-">kernel panic your Mac</a>.</p>
+<h3 id="key-numbers">Key numbers</h3>
+<p>Measured on a Mac Studio M3 Ultra with 96 GB.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Qwen3.8-27B 4-bit, dense, for coding</td><td>~34 tok/s</td></tr>
+<tr><td>Gemma 4 26B-A4B, MoE, for chat</td><td>~83 tok/s</td></tr>
+<tr><td>Same agentic task on <code>mlx_lm.server</code></td><td>63.7 s</td></tr>
+<tr><td>Same agentic task on LM Studio</td><td>65.1 s</td></tr>
+<tr><td>Longest prefill with the wired limit off</td><td>146,838 tokens, no crashes in 324 requests</td></tr>
+</tbody>
+</table></div>
+</section>
+
 <blockquote>
 <p><strong>Updated August 2026.</strong> The original version of this post ran Qwen3-Coder-30B on <code>mlx_lm.server</code> under mlx-lm 0.30.6. Eighteen months of daily use later, the architecture still holds, but almost everything I learned since then is about the things that only show up after you run this setup <em>continuously</em>: a still-unfixed Apple GPU driver bug, why your Mac gets slower as context fills, why benchmarks lie to you, and why the "easy" GUI option is not actually faster. Original content is preserved below; new material is marked <strong>[2026]</strong>.</p>
 </blockquote>

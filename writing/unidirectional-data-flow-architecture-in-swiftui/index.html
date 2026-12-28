@@ -31,7 +31,7 @@
     "headline": "Unidirectional Data Flow Architecture in SwiftUI",
     "description": "A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.",
     "datePublished": "2025-12-26T00:57:42Z",
-    "dateModified": "2026-07-10T05:28:19Z",
+    "dateModified": "2026-12-28T02:13:00Z",
     "url": "https://brunomello.dev/writing/unidirectional-data-flow-architecture-in-swiftui/",
     "mainEntityOfPage": "https://brunomello.dev/writing/unidirectional-data-flow-architecture-in-swiftui/",
     "image": "https://brunomello.dev/images/social.jpg",
@@ -77,7 +77,7 @@
 
     <main id="main" class="post">
         <header class="post-head">
-            <p class="post-meta"><time datetime="2025-12-26T00:57:42Z">Dec 2025</time> · updated Jul 2026 · 6 min read</p>
+            <p class="post-meta"><time datetime="2025-12-26T00:57:42Z">Dec 2025</time> · updated Dec 2026 · 6 min read</p>
             <h1>Unidirectional Data Flow Architecture in SwiftUI</h1>
             <p class="post-lede">A practical guide to building clean, testable SwiftUI apps using unidirectional data flow: one @Published view state, pure reducers and Combine interactors, each layer tested on its own.</p>
             <ul class="post-tags"><li>SwiftUI</li><li>Architecture</li><li>Combine</li><li>iOS</li></ul>
@@ -85,7 +85,12 @@
         </header>
 
         <article class="post-body">
-<p><img src="/images/writing/udf-architecture.jpg" alt=" " width="1000" height="1195" loading="lazy" decoding="async"></p>
+<section class="post-answer" aria-labelledby="short-answer">
+<h2 id="short-answer">Short answer</h2>
+<p>Unidirectional data flow in SwiftUI means every user action takes the same path: event, action, state change, view update. Keep a single <code>@Published</code> view state per screen, put business logic in an interactor, and use a pure function to turn domain state into view state. It takes more setup per feature, but the view never shows a half-updated state and each layer can be tested on its own.</p>
+</section>
+
+<p><img src="/images/writing/udf-architecture.jpg" alt="Unidirectional data flow in SwiftUI: actions go down from the view to the view model, the domain interactor, the service layer and the network and storage layer, and state flows back up to the view." width="1000" height="1195" loading="lazy" decoding="async"></p>
 
 <p>Building scalable SwiftUI applications requires a predictable state management pattern. This article presents a <strong>Unidirectional Data Flow (UDF)</strong> architecture that enforces a single direction for data: <strong>User Action → Event → Action → State Change → View Update</strong>.</p>
 

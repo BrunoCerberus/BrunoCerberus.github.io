@@ -121,6 +121,15 @@ a:hover { color: var(--accent-strong); }
 }
 .post-body blockquote > :last-child { margin-bottom: 0; }
 
+.post-answer {
+    padding: 20px 24px; margin-bottom: 2em; border-radius: 6px;
+    background: var(--plane); border: 1px solid var(--border);
+}
+.post-answer h2, .post-answer h3 { margin: 0 0 .5em; font-size: 1.2rem; }
+.post-answer h3 { margin-top: 1.2em; font-size: 1.05rem; }
+.post-answer p { margin: 0 0 .9em; }
+.post-answer > :last-child { margin-bottom: 0; }
+
 .post-body code {
     font: 500 .88em/1.5 'Geist Mono', ui-monospace, monospace;
     padding: .12em .38em; border-radius: 6px; background: var(--plane-raised); border: 1px solid var(--border);
