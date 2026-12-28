@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio | Bruno Mello</title>
-    <meta name="description" content="How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.">
+    <title>How to Set Up Ditto, My Local AI Coding Server on Apple Silicon | Bruno Mello</title>
+    <meta name="description" content="Set up Qwen4 with llama.cpp, connect OpenCode, add a coding adapter and verify a real bug fix on a Mac Studio.">
     <meta name="author" content="Bruno Mello">
     <meta name="theme-color" content="#101112">
     <meta name="color-scheme" content="dark light">
     <link rel="canonical" href="https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio">
-    <meta property="og:description" content="How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.">
+    <meta property="og:title" content="How to Set Up Ditto, My Local AI Coding Server on Apple Silicon">
+    <meta property="og:description" content="Set up Qwen4 with llama.cpp, connect OpenCode, add a coding adapter and verify a real bug fix on a Mac Studio.">
     <meta property="og:url" content="https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/">
     <meta property="og:site_name" content="Bruno Mello">
     <meta property="og:image" content="https://brunomello.dev/images/writing/ditto.jpg">
@@ -20,10 +20,10 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="A Mac Studio between two oscilloscopes overlooking a harbor at dusk.">
     <meta property="article:published_time" content="2026-12-28T00:07:26-03:00">
-    <meta property="article:modified_time" content="2026-12-28T00:07:26-03:00">
+    <meta property="article:modified_time" content="2026-12-28T11:04:25-03:00">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio">
-    <meta name="twitter:description" content="How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.">
+    <meta name="twitter:title" content="How to Set Up Ditto, My Local AI Coding Server on Apple Silicon">
+    <meta name="twitter:description" content="Set up Qwen4 with llama.cpp, connect OpenCode, add a coding adapter and verify a real bug fix on a Mac Studio.">
     <meta name="twitter:image" content="https://brunomello.dev/images/writing/ditto.jpg">
     <meta name="twitter:image:alt" content="A Mac Studio between two oscilloscopes overlooking a harbor at dusk.">
     <link rel="alternate" type="application/rss+xml" title="Bruno Mello — Writing" href="/feed.xml">
@@ -32,10 +32,10 @@
 {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio",
-    "description": "How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.",
+    "headline": "How to Set Up Ditto, My Local AI Coding Server on Apple Silicon",
+    "description": "Set up Qwen4 with llama.cpp, connect OpenCode, add a coding adapter and verify a real bug fix on a Mac Studio.",
     "datePublished": "2026-12-28T00:07:26-03:00",
-    "dateModified": "2026-12-28T00:07:26-03:00",
+    "dateModified": "2026-12-28T11:04:25-03:00",
     "url": "https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/",
     "mainEntityOfPage": "https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/",
     "image": "https://brunomello.dev/images/writing/ditto.jpg",
@@ -54,6 +54,7 @@
         "name": "Bruno Mello",
         "url": "https://brunomello.dev/"
     },
+    "sameAs": "https://dev.to/brunocerberus/how-ditto-finished-two-coding-tasks-77-seconds-faster-on-my-mac-studio-4775",
     "publisher": {
         "@type": "Person",
         "@id": "https://brunomello.dev/#bruno",
@@ -91,106 +92,258 @@
 
     <main id="main" class="post">
         <header class="post-head">
-            <p class="post-meta"><time datetime="2026-12-28T00:07:26-03:00">Dec 2026</time> · 6 min read</p>
-            <h1>How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio</h1>
-            <p class="post-lede">How I run Qwen4 on a Mac Studio with llama.cpp and OpenCode, and why I kept a coding adapter that made decoding 8% slower.</p>
+            <p class="post-meta"><time datetime="2026-12-28T00:07:26-03:00">Dec 2026</time> · 11 min read</p>
+            <h1>How to Set Up Ditto, My Local AI Coding Server on Apple Silicon</h1>
+            <p class="post-lede">Set up Qwen4 with llama.cpp, connect OpenCode, add a coding adapter and verify a real bug fix on a Mac Studio.</p>
             <ul class="post-tags"><li>AI Coding</li><li>Apple Silicon</li><li>LLM</li><li>llama.cpp</li><li>OpenCode</li><li>Qwen4</li></ul>
             <img class="post-cover" src="/images/writing/ditto.jpg" alt="" width="1200" height="630" fetchpriority="high">
         </header>
 
         <article class="post-body">
-<section class="post-answer" aria-labelledby="short-answer">
-<h2 id="short-answer">Short answer</h2>
-<p>I added a 50 MB coding adapter to my local model and watched the speed drop from <strong>96.5 to 88.6 tokens per second</strong>. I kept it.</p>
-<p>Two open-ended coding tasks took 248 seconds without the adapter and 171 seconds with it. Both runs finished all six items on each task. I got <strong>77 seconds</strong> back. The clue was how much less the model had to say.</p>
-<p>I call the server <strong>Ditto</strong>. It runs Qwen4-35B-A3B on my Mac Studio M3 Ultra with 96 GB of unified memory. OpenCode is the client, and <code>coder</code> is the agent I use to work on a repository. I can change what the server does for a coding request and leave my regular chat alone.</p>
+<section class="post-answer" aria-labelledby="what-were-building">
+<h2 id="what-were-building">What we’re building</h2>
+<p>In <a href="/writing/running-local-llms-on-apple-silicon/">my previous setup</a> I used MLX. These days I run llama.cpp on the same Mac. I call my local model server <strong>Ditto</strong>. If you sit down at my Mac and open a repository, the app you’ll see is OpenCode. When I ask it to fix a bug, OpenCode reads the files, sends the relevant context to Ditto, applies the edit and runs the tests. The model runs on the Mac.</p>
+<p>By the end of this guide you’ll have two agents. <code>coder</code> can work on a project using a coding adapter. <code>chat</code> uses the same model with the adapter off and no tools in this example. We’ll try both in a throwaway Git repo before pointing them at any real code.</p>
+<p><a href="/writing/ditto-local-coding-agent-on-apple-silicon/ditto-starter.zip">Download the starter files</a> if you’d rather follow along with the files open. The ZIP includes <code>serve.sh</code>, <code>opencode.json</code> and <code>login.sh</code>. I’ve included their contents below too. You’ll download the weights separately.</p>
 </section>
-<h2 id="why-i-moved-this-workload-to-llama-cpp">Why I moved this workload to llama.cpp</h2>
-<p>In <a href="/writing/running-local-llms-on-apple-silicon/">my earlier post about coding on Apple Silicon</a>, I ran an MLX server behind OpenCode. When I switched models, I ran the same bug fixes through two setups on the same Mac.</p>
-<p>The MLX 4-bit build took 57 to 428 seconds per fix. With llama.cpp on Metal, the UD-Q4_K_XL quantization and Qwen’s updated multi-token prediction draft, the range was 16 to 38 seconds.</p>
-<p>The part I wanted to understand was in the server logs. Across those fixes, the MLX setup generated 10,900 tokens. The llama.cpp setup generated 4,800. I used the same sampling settings and chat history, but several things changed together. I couldn’t tell you which one caused the difference in output length.</p>
-<p>So for the next experiment I left the server running and changed one thing per request.</p>
-<h2 id="the-50-mb-experiment">The 50 MB experiment</h2>
-<p>I loaded <a href="https://huggingface.co/wolfiesch/Qwen4-35B-A3B-omp-v3-lora">omp-v3</a>, a LoRA trained for coding. A LoRA is a small set of adjustments you can apply to a model without loading a second copy of the whole thing.</p>
-<p>I loaded the adapter at scale zero. For one group of requests I left it there. For the other I turned it on. Same server process, same draft weights, same sampling settings. I kept temperature at 1.0, <code>top_p</code> at 0.95 and <code>top_k</code> at 20, the settings I actually used in OpenCode.</p>
-<p>Here’s what I measured on December 9. Times are totals for each group.</p>
+<h2 id="1-check-your-mac-and-install-the-tools">1. Check your Mac and install the tools</h2>
+<p>I’m using a Mac Studio M3 Ultra with 96 GB of unified memory. This setup downloads about <strong>38 GB</strong> of weights. Leave room for the tools, temporary files and your projects. On my machine the full configuration uses roughly 52 GB of wired memory, plus up to 16 GiB for saved prompts. That’s before Xcode gets a say.</p>
+<p>Open Terminal. Check that you’re running on Apple Silicon, look at your memory and free disk space, and see if something already owns port 8081.</p>
+<pre><code class="language-bash">uname -m
+sysctl -n hw.memsize
+df -h &quot;$HOME&quot;
+lsof -nP -iTCP:8081 -sTCP:LISTEN
+</code></pre>
+<p>You want <code>arm64</code>. The memory number is in bytes. If the last command prints a listener, choose a free port and use it everywhere below. On a smaller Mac you can reduce the context and cache in step 3. The weights still have to fit.</p>
+<p>I use <a href="https://brew.sh/">Homebrew</a> for llama.cpp and a Python virtual environment for the Hugging Face CLI. For <a href="https://opencode.ai/docs/">OpenCode</a> I’ve pinned the version I used for the agent configuration. Skip the install for tools you already have.</p>
+<pre><code class="language-bash">brew install llama.cpp python node
+npm install -g @opencode/cli@2.6.7
+mkdir -p &quot;$HOME/ditto&quot;
+python3 -m venv &quot;$HOME/ditto/hf-env&quot;
+&quot;$HOME/ditto/hf-env/bin/python&quot; -m pip install -U huggingface_hub
+llama-server --version
+opencode --version
+llama-server --help 2&gt;&amp;1 | grep -E 'draft-mtp|spec-draft-n-max|lazy-mode|lora-scaled'
+</code></pre>
+<p>My original stock llama.cpp build was b12977. Check for the options above before downloading anything. If they’re missing, check <code>which llama-server</code> for an older copy on your path. I’ll cover my patched build at the end. You can get the coding setup working with the stock server.</p>
+<h2 id="2-download-the-model-draft-and-coding-adapter">2. Download the model, draft and coding adapter</h2>
+<p>I run <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">Qwen4-35B-A3B</a> in the UD-Q4_K_XL quantization. The small draft predicts up to three tokens ahead and the main model checks them. The <a href="https://huggingface.co/wolfiesch/Qwen4-35B-A3B-omp-v3-lora">omp-v3 adapter</a> changes how the model responds to coding requests. You can turn it on and off per request.</p>
+<pre><code class="language-bash">HF=&quot;$HOME/ditto/hf-env/bin/hf&quot;
+MODEL=&quot;$HOME/models/qwen4&quot;
+REPO=&quot;unsloth/Qwen4-35B-A3B-GGUF&quot;
+
+&quot;$HF&quot; download &quot;$REPO&quot; --include 'UD-Q4_K_XL/*' --local-dir &quot;$MODEL&quot;
+&quot;$HF&quot; download &quot;$REPO&quot; MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf --local-dir &quot;$MODEL&quot;
+&quot;$HF&quot; download wolfiesch/Qwen4-35B-A3B-omp-v3-lora \
+  Qwen4-35B-A3B-omp-v3-lora-f16.gguf \
+  --revision 7079525d3918ce64ebb35188ea295fc2638b8804 \
+  --local-dir &quot;$HOME/models/qwen4-omp-v3-lora&quot;
+
+ls -lh &quot;$MODEL&quot;/UD-Q4_K_XL/*.gguf &quot;$MODEL&quot;/MTP/*.gguf \
+  &quot;$HOME&quot;/models/qwen4-omp-v3-lora/*.gguf
+</code></pre>
+<p>Check for <strong>four files</strong>. The two model shards are about 24.7 GB and 11.5 GB. The second contains an embedding table. Keep both in the same directory even though the server command only names the first. The draft is about 2 GB and the adapter is about 50 MB.</p>
+<h2 id="3-start-ditto-in-the-foreground">3. Start Ditto in the foreground</h2>
+<p>Save this as <code>~/ditto/serve.sh</code>. If you downloaded the starter files, copy <code>serve.sh</code> into that directory. I use the same script in Terminal and at login so I only have one copy of the flags to maintain.</p>
+<pre><code class="language-bash">#!/bin/sh
+set -eu
+export PATH=&quot;/opt/homebrew/bin:/usr/local/bin:$PATH&quot;
+model=&quot;$HOME/models/qwen4&quot;
+adapter=&quot;$HOME/models/qwen4-omp-v3-lora/Qwen4-35B-A3B-omp-v3-lora-f16.gguf&quot;
+
+exec llama-server \
+  -m &quot;$model/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf&quot; \
+  -md &quot;$model/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf&quot; \
+  --alias qwen4-35b-a3b \
+  --host 127.0.0.1 --port 8081 \
+  -c 409600 -np 2 --cache-ram 16384 \
+  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+  --spec-type draft-mtp --spec-draft-n-max 3 \
+  -ub 2048 -b 2048 \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
+  --lora-scaled &quot;$adapter:0&quot;
+</code></pre>
+<p>Run it and leave that Terminal window open.</p>
+<pre><code class="language-bash">sh &quot;$HOME/ditto/serve.sh&quot;
+</code></pre>
+<p>A few choices here make a big difference on my Mac.</p>
+<ul>
+<li><strong>Two sessions.</strong> <code>-c 409600 -np 2</code> gives me two slots of 204,800 tokens each. I use one from the Studio and another from a laptop. One session can't borrow the other slot’s unused space.</li>
+<li><strong>Prompt reuse.</strong> <code>--cache-ram 16384</code> gives saved prompt states a shared 16 GiB budget. A cache miss once cost me more than five minutes of rereading a long conversation.</li>
+<li><strong>Memory.</strong> The memory mapping, lazy loading and CPU override let the server read the embedding table from disk as needed. For a lighter first run try <code>-c 65536 -np 1 --cache-ram 4096</code> and set both OpenCode context limits to <code>64000</code> in step 5. Check memory pressure in Activity Monitor.</li>
+<li><strong>Adapter off by default.</strong> The <code>:0</code> at the end is the initial scale. That lets regular chat use the base model.</li>
+</ul>
+<h2 id="4-make-the-server-answer-before-opening-opencode">4. Make the server answer before opening OpenCode</h2>
+<p>Open a <strong>second Terminal window</strong>. While the weights load, the health check may return a loading response. Once ready, you should see <code>{&quot;status&quot;:&quot;ok&quot;}</code>.</p>
+<pre><code class="language-bash">BASE=http://127.0.0.1:8081
+curl -fsS &quot;$BASE/health&quot;
+curl -fsS &quot;$BASE/v1/models&quot;
+curl -fsS &quot;$BASE/lora-adapters&quot;
+</code></pre>
+<p>Look for <code>qwen4-35b-a3b</code> in the model list and the omp-v3 file at scale zero in the adapter list. Send a short request straight to the server.</p>
+<pre><code class="language-bash">curl -fsS &quot;$BASE/v1/chat/completions&quot; \
+  -H 'Content-Type: application/json' \
+  -d '{
+    &quot;model&quot;: &quot;qwen4-35b-a3b&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Reply with only the word ready.&quot;}],
+    &quot;chat_template_kwargs&quot;: {&quot;enable_thinking&quot;: false},
+    &quot;max_tokens&quot;: 32
+  }'
+</code></pre>
+<p>Check <code>choices[0].message.content</code> for a reply. If this fails, look at the first Terminal window. At this point OpenCode hasn’t touched anything, so you’ve already narrowed the problem down to the server, its flags or the files.</p>
+<h2 id="5-connect-opencode-to-ditto">5. Connect OpenCode to Ditto</h2>
+<p>I’d start with a <a href="https://opencode.ai/docs/config/">project configuration</a> so you can try this without changing your existing defaults. Make an empty workspace.</p>
+<pre><code class="language-bash">mkdir -p &quot;$HOME/ditto&quot;
+demo=$(mktemp -d &quot;$HOME/ditto/demo.XXXXXX&quot;)
+cd &quot;$demo&quot; || exit 1
+git init -q
+pwd
+</code></pre>
+<p>Save the following as <code>opencode.json</code> in the new directory printed by <code>pwd</code>. Stay in this directory for the next step.</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;model&quot;: &quot;local/qwen4-omp&quot;,
+  &quot;default_agent&quot;: &quot;coder&quot;,
+  &quot;compaction&quot;: { &quot;background&quot;: false },
+  &quot;provider&quot;: {
+    &quot;local&quot;: {
+      &quot;name&quot;: &quot;Ditto&quot;,
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;options&quot;: { &quot;baseURL&quot;: &quot;http://127.0.0.1:8081/v1&quot; },
+      &quot;models&quot;: {
+        &quot;qwen4-35b-a3b&quot;: {
+          &quot;name&quot;: &quot;Qwen4 base&quot;,
+          &quot;modalities&quot;: { &quot;input&quot;: [&quot;text&quot;], &quot;output&quot;: [&quot;text&quot;] },
+          &quot;limit&quot;: { &quot;context&quot;: 200000, &quot;output&quot;: 32768 }
+        },
+        &quot;qwen4-omp&quot;: {
+          &quot;name&quot;: &quot;Qwen4 with omp-v3&quot;,
+          &quot;modalities&quot;: { &quot;input&quot;: [&quot;text&quot;], &quot;output&quot;: [&quot;text&quot;] },
+          &quot;limit&quot;: { &quot;context&quot;: 200000, &quot;output&quot;: 32768 },
+          &quot;options&quot;: {
+            &quot;temperature&quot;: 1.0, &quot;top_p&quot;: 0.95, &quot;top_k&quot;: 20, &quot;min_p&quot;: 0.0,
+            &quot;extraBody&quot;: { &quot;lora&quot;: [{ &quot;id&quot;: 0, &quot;scale&quot;: 1.0 }] }
+          }
+        }
+      }
+    }
+  },
+  &quot;agents&quot;: {
+    &quot;coder&quot;: {
+      &quot;mode&quot;: &quot;primary&quot;,
+      &quot;description&quot;: &quot;Edit and test code locally&quot;,
+      &quot;model&quot;: &quot;local/qwen4-omp&quot;
+    },
+    &quot;chat&quot;: {
+      &quot;mode&quot;: &quot;primary&quot;,
+      &quot;description&quot;: &quot;Talk to the base model without tools&quot;,
+      &quot;model&quot;: &quot;local/qwen4-35b-a3b&quot;,
+      &quot;permissions&quot;: [{ &quot;action&quot;: &quot;*&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; }]
+    }
+  }
+}
+</code></pre>
+<p>The two model entries point at <strong>one server</strong>. The base entry uses the server alias. The coding entry adds a <code>lora</code> field to the request. In this example the only adapter is ID <code>0</code>, requested at scale <code>1.0</code>. ID and scale mean different things. On my Studio I load another adapter first, so the coding adapter is ID <code>1</code>. Always check <code>/lora-adapters</code> before copying someone else’s ID.</p>
+<p>I disable background compaction because I once watched a summary reread 122k tokens in the other slot while the answer I was waiting for dropped to 7.5 tokens per second. OpenCode can still summarize when it needs to.</p>
+<pre><code class="language-bash">opencode debug agents
+opencode run --standalone --agent chat &quot;What does Python's sum([]) return?&quot;
+</code></pre>
+<p>Look for <code>coder</code> on <code>local/qwen4-omp</code> and <code>chat</code> on <code>local/qwen4-35b-a3b</code>. The reply should explain that an empty sum returns zero. Watch the first Terminal window for the request. That’s how I check that the answer came from the server I just started.</p>
+<h2 id="6-give-the-coding-agent-a-real-failing-test">6. Give the coding agent a real failing test</h2>
+<p>Still in the demo repo, create a tiny shopping cart. The bug is deliberate.</p>
+<pre><code class="language-bash">printf 'def total(prices):\n    return len(prices)\n' &gt; cart.py
+cat &gt; test_cart.py &lt;&lt;'PY'
+import unittest
+from cart import total
+
+class CartTests(unittest.TestCase):
+    def test_prices(self):
+        self.assertEqual(total([10, 15]), 25)
+
+    def test_empty(self):
+        self.assertEqual(total([]), 0)
+PY
+git add cart.py test_cart.py
+python3 -B -m unittest -v
+</code></pre>
+<p>The empty cart passes. The other test fails with <code>AssertionError: 2 != 25</code>. The function is counting prices. Now run <code>opencode</code> in the same directory, select <strong>coder</strong> if needed, and give it this task.</p>
+<blockquote>
+<p>Run python3 -B -m unittest -v and reproduce the failure. Fix only cart.py. Leave the tests alone. Run the same command again and show me the diff and the test result. Don’t commit anything.</p>
+</blockquote>
+<p>Review the file edits and command prompts as they come up. When it finishes, exit OpenCode and check the result yourself.</p>
+<pre><code class="language-bash">git diff -- cart.py test_cart.py
+python3 -B -m unittest -v
+curl -fsS http://127.0.0.1:8081/slots
+</code></pre>
+<p>You should see <code>return sum(prices)</code>, an unchanged test file and two passing tests. In the slot that handled the coding request, check the adapter ID and scale. If chat works but the coding request runs with no adapter, check the model selection and <code>extraBody</code> first.</p>
+<h2 id="7-make-it-behave-like-my-everyday-setup">7. Make it behave like my everyday setup</h2>
+<p>Once the demo works, merge the provider, agents and model settings into <code>~/.config/opencode/opencode.json</code> if you want them available everywhere. Back up any existing configuration first. Check the top-level compaction setting too, since it affects your other models.</p>
+<p>My <a href="https://gist.github.com/BrunoCerberus/8ec1f9ab2ff34cce16f77eac83e6d665">public Ditto gist</a> includes three OpenCode plugins. Open each file, read it, then save the ones you want in <code>~/.config/opencode/plugins/</code>. Create the folder with <code>mkdir -p &quot;$HOME/.config/opencode/plugins&quot;</code> if it doesn’t exist. These plugins are optional and apply across projects.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Workload</th>
-<th style="text-align:right">Base</th>
-<th style="text-align:right">With omp-v3</th>
+<th>File</th>
+<th>What I use it for</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>10 coding exercises over the API</td>
-<td style="text-align:right">113 s</td>
-<td style="text-align:right">98 s</td>
+<td><code>verify-gate.js</code></td>
+<td>Remind the agent once if it edited code after the last check. Change the sample’s <code>new Set([&quot;build&quot;])</code> to <code>new Set([&quot;coder&quot;])</code>.</td>
 </tr>
 <tr>
-<td>4 bug fixes in OpenCode</td>
-<td style="text-align:right">131 s</td>
-<td style="text-align:right">116 s</td>
+<td><code>completion-wait.js</code></td>
+<td>Let a foreground build or test return when it finishes instead of waiting through a fixed sleep. It already targets <code>coder</code>.</td>
 </tr>
 <tr>
-<td>2 open-ended tasks in OpenCode</td>
-<td style="text-align:right">248 s</td>
-<td style="text-align:right">171 s</td>
-</tr>
-<tr>
-<td>Total generated tokens</td>
-<td style="text-align:right">63,100</td>
-<td style="text-align:right">42,500</td>
-</tr>
-<tr>
-<td>Decode speed</td>
-<td style="text-align:right">96.5 tok/s</td>
-<td style="text-align:right">88.6 tok/s</td>
+<td><code>suggest-next-steps.js</code></td>
+<td>End a review with a choice of follow-up tasks. I pick one before it starts editing.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Both configurations passed all four bug fixes and completed both open-ended tasks. On the ten smaller exercises the base model passed nine and the adapter passed ten. These were fairly easy tasks. I wouldn't pick a winner on code quality from a single missed exercise.</p>
-<p>The useful difference was <strong>33% fewer generated tokens</strong>. Most of that came from shorter reasoning. Elapsed time fell by 12% to 31% across the three groups.</p>
-<p>I also tried asking for a design document. That got shorter too, including parts of the document I actually wanted to read. That's why I enable the adapter for coding requests and leave it off for chat.</p>
-<p>The adapter ID follows load order. In a server with just the coding adapter, this is the extra field I’d send in the request body.</p>
-<pre><code class="language-json">{
-  &quot;lora&quot;: [{ &quot;id&quot;: 0, &quot;scale&quot;: 1.0 }]
-}
+<p>Read the install rules in the verification plugin before enabling it. They tell the agent to install missing check tools. A reminder can still miss a skipped test. I ask for the commands and results in the final answer.</p>
+<p>Run <code>opencode reload</code> after editing the configuration. Start a fresh session and try the cart exercise again in a new demo directory. If a desktop tab inherits the wrong model, section 10 of the gist includes my model-picker fix.</p>
+<h2 id="8-start-ditto-when-you-log-in">8. Start Ditto when you log in</h2>
+<p>Only do this after the foreground setup works. Stop the manual server with <strong>Control-C</strong> in the first window. Check that port 8081 is free again. Save this as <code>~/ditto/login.sh</code> and run it once with <code>sh &quot;$HOME/ditto/login.sh&quot;</code>.</p>
+<pre><code class="language-bash">#!/bin/sh
+set -eu
+plist=&quot;$HOME/Library/LaunchAgents/dev.brunomello.ditto.plist&quot;
+mkdir -p &quot;$HOME/Library/LaunchAgents&quot; &quot;$HOME/Library/Logs&quot;
+test -f &quot;$HOME/ditto/serve.sh&quot; || { echo &quot;Missing ~/ditto/serve.sh&quot;; exit 1; }
+if [ -e &quot;$plist&quot; ]; then
+  echo &quot;Already exists: $plist&quot;
+  exit 1
+fi
+cat &gt; &quot;$plist&quot; &lt;&lt;PLIST
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;plist version=&quot;1.0&quot;&gt;&lt;dict&gt;
+  &lt;key&gt;Label&lt;/key&gt;&lt;string&gt;dev.brunomello.ditto&lt;/string&gt;
+  &lt;key&gt;ProgramArguments&lt;/key&gt;
+  &lt;array&gt;&lt;string&gt;/bin/sh&lt;/string&gt;&lt;string&gt;$HOME/ditto/serve.sh&lt;/string&gt;&lt;/array&gt;
+  &lt;key&gt;RunAtLoad&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;KeepAlive&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;ExitTimeOut&lt;/key&gt;&lt;integer&gt;30&lt;/integer&gt;
+  &lt;key&gt;StandardOutPath&lt;/key&gt;&lt;string&gt;$HOME/Library/Logs/ditto.log&lt;/string&gt;
+  &lt;key&gt;StandardErrorPath&lt;/key&gt;&lt;string&gt;$HOME/Library/Logs/ditto.log&lt;/string&gt;
+&lt;/dict&gt;&lt;/plist&gt;
+PLIST
+plutil -lint &quot;$plist&quot;
+launchctl bootstrap &quot;gui/$(id -u)&quot; &quot;$plist&quot;
 </code></pre>
-<p>On Ditto the coding adapter is the second one loaded, so its ID is 1. Check <code>GET /lora-adapters</code> on your own server before copying that example.</p>
-<h2 id="where-five-minutes-went">Where five minutes went</h2>
-<p>How long should it take to ask a follow-up question?</p>
-<p>In one long-context test I put a fact 60% of the way through a 380,000-token prompt. The server found it. Reading the prompt from scratch took <strong>328 seconds</strong>. A follow-up with the prompt still cached took <strong>half a second</strong>.</p>
-<p>Now imagine asking a short question from a second session in between.</p>
-<p>At the time I had one slot. To serve the second request, llama.cpp had to put the first conversation’s state somewhere. At that length it needed about 10.9 GB. My prompt cache was set to 8,192 MiB. The state didn’t fit, so the next turn had to read the whole thing again.</p>
-<p>I went back through 329 requests over two days. Just 20 rereads of conversations between 100k and 185k tokens accounted for about <strong>21% of all server time</strong>.</p>
-<p>I raised the RAM cache to 16,384 MiB. In the same single-slot test, with another request in the middle, I got back to the 380k conversation in about two seconds.</p>
-<p>Today I split the context between two sessions because I use Ditto from two Macs. These are the relevant flags from my current setup.</p>
-<pre><code class="language-text">-c 409600 -np 2 --cache-ram 16384
+<p>This starts the server when you log in and restarts it if it exits. Check the log and wait for the health endpoint to come back.</p>
+<pre><code class="language-bash">tail -n 40 &quot;$HOME/Library/Logs/ditto.log&quot;
+curl -fsS http://127.0.0.1:8081/health
 </code></pre>
-<p>That gives each session 204,800 tokens. The 380k test was on the earlier single-slot setup. It would exceed either slot today, even with the other one idle.</p>
-<p>I also use a custom llama.cpp build that saves prompt state separately for each adapter profile. After a restart, my December 27 test reused 48,701 of 48,705 coding prompt tokens. The cache files contain readable prompt tokens, so I’d leave disk caching off for anything I couldn’t store locally in that form.</p>
-<h2 id="the-day-a-simulator-image-broke-my-test-reminder">The day a simulator image broke my test reminder</h2>
-<p>On one cleanup task the agent ran the Go and Deno tests, skipped a linter that CI runs and stopped. The linter wasn’t installed. I had to go looking for the missing check myself.</p>
-<p>I wrote a small OpenCode plugin called <code>verify-gate.js</code>. It takes a snapshot of the working tree when the first tool runs and again after a check. If the agent tries to finish with code changes since its last check, it gets one reminder. A search for the text <code>npm test</code> doesn’t count as running the tests.</p>
-<p>Then an 8.3 GB simulator image landed in the repository as an untracked file. Suddenly even <code>echo hello</code> could take about two minutes.</p>
-<p>The first tool call triggered my snapshot. Git was busy reading a simulator image so I could find out whether a source file had changed.</p>
-<p>I capped the Git calls at ten seconds and skipped untracked files over 20 MB. With an 8 GB dummy file in the repo, the first call then took 55 milliseconds. Changes to a skipped file won’t trigger the reminder. And a reminder can’t tell me whether the agent picked the right test. I still want to see the exact commands, their results and whatever it skipped.</p>
-<h2 id="what-id-measure-on-your-mac">What I’d measure on your Mac</h2>
-<p>Pick a bug you’ve already fixed and keep the failing test. Start each run from the same commit, with the same prompt and a fresh session. Decide up front which checks have to pass.</p>
-<ol>
-<li>Time the run from the first prompt until the checks finish. Record failures and early stops too.</li>
-<li>Pull generated token counts and decode speed from the server log. Include the tool calls and reasoning in the run.</li>
-<li>Repeat with one change. Then try a second session between turns and see how much of your prompt gets read again.</li>
-</ol>
-<p>For a quick example, take the <a href="/writing/unidirectional-data-flow-architecture-in-swiftui/#testing-the-reducer-pure-function">empty-state reducer test in my SwiftUI article</a>. Break the empty-state branch, confirm the test fails and give the agent the failure. You can tell whether it fixed the bug, whether it ran the test and how much time you spent waiting.</p>
-<p>I put the <a href="https://gist.github.com/BrunoCerberus/8ec1f9ab2ff34cce16f77eac83e6d665">setup, benchmark notes, OpenCode plugins and cache patch in this gist</a>. Sections 9 and 10 cover the adapter and the verification reminder. Section 18 covers the custom disk cache.</p>
-<p>If you only try one thing, look at the token count for two runs that both passed. That’s where I found those 77 seconds.</p>
+<p>To stop the service, run <code>launchctl bootout &quot;gui/$(id -u)/dev.brunomello.ditto&quot;</code>. Move the plist out of <code>~/Library/LaunchAgents</code> if you want it to stay off at the next login. To restart after editing the script, wait for the old process to exit and run <code>launchctl bootstrap &quot;gui/$(id -u)&quot; &quot;$HOME/Library/LaunchAgents/dev.brunomello.ditto.plist&quot;</code>.</p>
+<h2 id="what-i-added-after-the-basics-worked">What I added after the basics worked</h2>
+<p><strong>A second Mac.</strong> The tutorial keeps the server on loopback. If you already have SSH access to the Studio, run <code>ssh -N -L 18081:127.0.0.1:8081 your-user@your-studio</code> on the laptop, substituting your own login and host. Leave it running. Use <code>http://127.0.0.1:18081/v1</code> in the laptop’s OpenCode config. The Studio handles inference. OpenCode works on the laptop’s files. Keep the Studio awake. I also use Tailscale for private access from my phone.</p>
+<p><strong>Disk caching.</strong> My current server is a patched b13735 build. I keep a 32 GiB coding cache and separate 16 GiB pools for the base model and a second adapter. These files contain readable prompt tokens. I’d skip this on a machine where I wouldn’t want that data stored. If you want the same persistence, follow sections 16 through 18 of the <a href="https://gist.github.com/BrunoCerberus/8ec1f9ab2ff34cce16f77eac83e6d665">build notes</a>. The custom disk flags require the matching patch. Leave them out of the stock command above.</p>
+<p><strong>Why I kept the coding adapter.</strong> In my small A/B test, decode speed fell from 96.5 to 88.6 tokens per second. Across ten coding exercises, four bug fixes and two longer tasks, the model generated roughly a third fewer tokens. Both configurations passed all four bug fixes. The two longer tasks took 248 seconds in total without the adapter and 171 with it. Your own repository is the next test I’d run.</p>
+<p>I’d start with a bug you’ve already fixed. Keep the failing test, give the same task to the base model and the adapter with the same coding tools enabled, and time how long it takes to get a passing test and a diff you’d actually merge.</p>
         </article>
 
         <footer class="post-foot">
-            <p>Written by <a href="/">Bruno Mello</a>, Senior iOS &amp; AI Engineer.</p>
+            <p>Written by <a href="/">Bruno Mello</a>, Senior iOS &amp; AI Engineer. Also published on <a href="https://dev.to/brunocerberus/how-ditto-finished-two-coding-tasks-77-seconds-faster-on-my-mac-studio-4775">DEV</a>.</p>
             <a class="post-back" href="/writing/">&larr; All writing</a>
             <a class="post-back" href="/feed.xml">RSS feed</a>
         </footer>

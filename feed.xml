@@ -6,14 +6,14 @@
     <atom:link href="https://brunomello.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides to local AI on Apple Silicon, SwiftUI architecture and testing by Bruno Mello.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:07:26 -0300</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 11:04:25 -0300</lastBuildDate>
     <item>
-      <title>How Ditto Finished Two Coding Tasks 77 Seconds Faster on My Mac Studio</title>
+      <title>How to Set Up Ditto, My Local AI Coding Server on Apple Silicon</title>
       <link>https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/</link>
       <guid isPermaLink="true">https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/</guid>
       <pubDate>Mon, 28 Dec 2026 00:07:26 -0300</pubDate>
       <category>Local AI</category>
-      <description>I timed the same coding tasks with and without a 50 MB adapter, tracked down five minutes of repeated work and taught OpenCode to check its changes.</description>
+      <description>Build my local coding setup from scratch, run a failing test through OpenCode and start the server automatically when you log in.</description>
     </item>
     <item>
       <title>Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX</title>
