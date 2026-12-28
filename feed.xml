@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bruno Mello — Writing</title>
+    <link>https://brunomello.dev/writing/</link>
+    <atom:link href="https://brunomello.dev/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical guides to local AI on Apple Silicon, SwiftUI architecture and testing by Bruno Mello.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 23:56:11 -0300</lastBuildDate>
+    <item>
+      <title>Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX</title>
+      <link>https://brunomello.dev/writing/running-a-fully-local-ai-agent-on-a-mac-studio/</link>
+      <guid isPermaLink="true">https://brunomello.dev/writing/running-a-fully-local-ai-agent-on-a-mac-studio/</guid>
+      <pubDate>Fri, 22 May 2026 06:18:31 GMT</pubDate>
+      <category>Local AI</category>
+      <description>I connected a WhatsApp assistant to OpenClaw on my Mac Studio, then measured how fast Ollama and MLX could answer a real message.</description>
+    </item>
+    <item>
+      <title>Running Local LLMs as Your AI Coding Assistant on Apple Silicon</title>
+      <link>https://brunomello.dev/writing/running-local-llms-on-apple-silicon/</link>
+      <guid isPermaLink="true">https://brunomello.dev/writing/running-local-llms-on-apple-silicon/</guid>
+      <pubDate>Sat, 07 Feb 2026 04:25:48 GMT</pubDate>
+      <category>Local AI</category>
+      <description>How I chose a model for OpenCode, ran it with MLX and tracked down a GPU crash after months of daily coding on Apple Silicon.</description>
+    </item>
+    <item>
+      <title>Unidirectional Data Flow Architecture in SwiftUI</title>
+      <link>https://brunomello.dev/writing/unidirectional-data-flow-architecture-in-swiftui/</link>
+      <guid isPermaLink="true">https://brunomello.dev/writing/unidirectional-data-flow-architecture-in-swiftui/</guid>
+      <pubDate>Fri, 26 Dec 2025 00:57:42 GMT</pubDate>
+      <category>iOS</category>
+      <description>Follow one action through a SwiftUI user list, from the first tap to a new view state, and test each step with Swift Testing.</description>
+    </item>
+  </channel>
+</rss>

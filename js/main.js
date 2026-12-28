@@ -6,27 +6,11 @@
     const $ = selector => doc.querySelector(selector);
 
     $('#year').textContent = new Date().getFullYear();
-    setupTheme();
     setupNav();
     setupClock();
     setupViewer();
     setupSound();
     setupContact();
-
-    function setupTheme() {
-        const toggle = $('#themeToggle');
-        function sync() {
-            const light = root.dataset.theme === 'light';
-            toggle.setAttribute('aria-pressed', String(light));
-            $('meta[name="theme-color"]').content = light ? '#f2f1ed' : '#101112';
-        }
-        sync();
-        toggle.addEventListener('click', () => {
-            root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-            try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-            sync();
-        });
-    }
 
     function setupNav() {
         const nav = $('nav');

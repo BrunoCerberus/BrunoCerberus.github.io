@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Writing on Local AI and iOS | Bruno Mello</title>
+    <meta name="description" content="Practical guides to local AI on Apple Silicon, SwiftUI architecture and testing by Bruno Mello.">
+    <meta name="author" content="Bruno Mello">
+    <meta name="theme-color" content="#101112">
+    <meta name="color-scheme" content="dark light">
+    <link rel="canonical" href="https://brunomello.dev/writing/">
+    <link rel="alternate" type="application/rss+xml" title="Bruno Mello — Writing" href="/feed.xml">
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bruno Mello">
+    <meta property="og:title" content="Writing on Local AI and iOS | Bruno Mello">
+    <meta property="og:description" content="Practical guides to local AI on Apple Silicon, SwiftUI architecture and testing by Bruno Mello.">
+    <meta property="og:url" content="https://brunomello.dev/writing/">
+    <meta property="og:image" content="https://brunomello.dev/images/workstation-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Bruno and his dog at a workstation overlooking a harbor.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://brunomello.dev/images/workstation-social.jpg">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Writing by Bruno Mello",
+    "url": "https://brunomello.dev/writing/",
+    "description": "Practical guides to local AI on Apple Silicon, SwiftUI architecture and testing by Bruno Mello.",
+    "dateModified": "2026-12-27T23:56:11-03:00",
+    "author": {
+        "@type": "Person",
+        "@id": "https://brunomello.dev/#bruno",
+        "name": "Bruno Mello"
+    },
+    "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX",
+                "url": "https://brunomello.dev/writing/running-a-fully-local-ai-agent-on-a-mac-studio/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Running Local LLMs as Your AI Coding Assistant on Apple Silicon",
+                "url": "https://brunomello.dev/writing/running-local-llms-on-apple-silicon/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Unidirectional Data Flow Architecture in SwiftUI",
+                "url": "https://brunomello.dev/writing/unidirectional-data-flow-architecture-in-swiftui/"
+            }
+        ]
+    }
+}
+    </script>
+    <!-- Set theme + js flag before paint (avoids FOUC and JS-off blank page) -->
+    <script>
+        (function () {
+            var r = document.documentElement;
+            r.classList.add('js');
+            try {
+                r.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preload" href="/fonts/mello-stencil.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/article.css?v=2">
+    <script defer src="/js/theme.js"></script>
+    <script defer src="/js/writing.js"></script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="bar">
+        <a class="bar-brand" href="/"><img src="/images/avatar-72.png?v=2" alt="" width="32" height="32"> Bruno Mello</a>
+        <a class="bar-link" href="/">Portfolio</a>
+        <button id="themeToggle" type="button" hidden aria-label="Light theme" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+        </button>
+    </header>
+    <main id="main" class="archive">
+        <header class="archive-head">
+            <h1>Writing</h1>
+            <a class="rss" href="/feed.xml">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>
+                RSS feed
+            </a>
+        </header>
+        <div class="filters" role="group" aria-label="Filter by topic" hidden>
+            <button type="button" aria-pressed="true" data-filter="">All</button>
+            <button type="button" aria-pressed="false" data-filter="Local AI">Local AI</button>
+            <button type="button" aria-pressed="false" data-filter="iOS">iOS</button>
+            <span role="status"></span>
+        </div>
+        <div class="stories">
+            <article data-category="Local AI">
+                <a class="story" href="/writing/running-a-fully-local-ai-agent-on-a-mac-studio/">
+                    <img src="/images/writing/mac-studio.jpg" alt="" width="1200" height="630">
+                    <div>
+                        <p class="story-meta"><strong>Local AI</strong> <time datetime="2026-05-22T06:18:31Z">May 2026</time> <span>18 min read</span></p>
+                        <h2>Running a Fully-Local AI Agent on a Mac Studio, OpenClaw + Ollama + MLX</h2>
+                        <p>I connected a WhatsApp assistant to OpenClaw on my Mac Studio, then measured how fast Ollama and MLX could answer a real message.</p>
+                    </div>
+                </a>
+            </article>
+            <article data-category="Local AI">
+                <a class="story" href="/writing/running-local-llms-on-apple-silicon/">
+                    <img src="/images/writing/local-llms.jpg" alt="" width="1200" height="630">
+                    <div>
+                        <p class="story-meta"><strong>Local AI</strong> <time datetime="2026-02-07T04:25:48Z">Feb 2026</time> <span>14 min read</span></p>
+                        <h2>Running Local LLMs as Your AI Coding Assistant on Apple Silicon</h2>
+                        <p>How I chose a model for OpenCode, ran it with MLX and tracked down a GPU crash after months of daily coding on Apple Silicon.</p>
+                    </div>
+                </a>
+            </article>
+            <article data-category="iOS">
+                <a class="story" href="/writing/unidirectional-data-flow-architecture-in-swiftui/">
+                    <img src="/images/writing/swiftui-flow.jpg" alt="" width="1200" height="630">
+                    <div>
+                        <p class="story-meta"><strong>iOS</strong> <time datetime="2025-12-26T00:57:42Z">Dec 2025</time> <span>6 min read</span></p>
+                        <h2>Unidirectional Data Flow Architecture in SwiftUI</h2>
+                        <p>Follow one action through a SwiftUI user list, from the first tap to a new view state, and test each step with Swift Testing.</p>
+                    </div>
+                </a>
+            </article>
+        </div>
+        <footer class="post-foot"><a class="post-back" href="/#writing">&larr; Back to portfolio</a></footer>
+    </main>
+</body>
+</html>

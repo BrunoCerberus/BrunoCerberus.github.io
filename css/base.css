@@ -1,0 +1,57 @@
+/* Mello Stencil is a custom caps-only face. Use it for short headings. */
+@font-face {
+    font-family: 'Mello Stencil';
+    src: url('../fonts/mello-stencil.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Hanken Grotesk';
+    src: url('../fonts/hanken-grotesk.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Geist Mono';
+    src: url('../fonts/geist-mono.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow Condensed';
+    src: url('../fonts/barlow-condensed.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --canvas: #101112;
+    --plane: #1a1b1d;
+    --raised: #242528;
+    --line: #303134;
+    --edge: #242527;
+    --text-primary: #f0efeb;
+    --text-muted: #b6b7ba;
+    --label: #a3a5a8;
+    --accent: #7fb2ff;
+    --ember: #ffb37a;
+    --mono: 'Geist Mono', monospace;
+    --measure: 920px;
+    --gutter: clamp(24px, 4vw, 48px);
+    --nav: 76px;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --canvas: #f2f1ed;
+    --plane: #e9e8e4;
+    --raised: #e1e0dc;
+    --line: #c8c7c3;
+    --edge: #dad9d4;
+    --text-primary: #191a1c;
+    --text-muted: #424548;
+    --label: #585a5d;
+    --accent: #2a5bc9;
+    --ember: #a64b13;
+}
