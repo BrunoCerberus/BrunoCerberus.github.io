@@ -20,7 +20,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="A Mac Studio between two oscilloscopes overlooking a harbor at dusk.">
     <meta property="article:published_time" content="2026-12-28T00:07:26-03:00">
-    <meta property="article:modified_time" content="2026-12-28T11:04:25-03:00">
+    <meta property="article:modified_time" content="2026-12-29T10:23:09-03:00">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How to Set Up Ditto, My Local AI Coding Server on Apple Silicon">
     <meta name="twitter:description" content="Set up Qwen4 with llama.cpp, connect OpenCode, add a coding adapter and verify a real bug fix on a Mac Studio.">
@@ -35,7 +35,7 @@
     "headline": "How to Set Up Ditto, My Local AI Coding Server on Apple Silicon",
     "description": "Set up Qwen4 with llama.cpp, connect OpenCode, add a coding adapter and verify a real bug fix on a Mac Studio.",
     "datePublished": "2026-12-28T00:07:26-03:00",
-    "dateModified": "2026-12-28T11:04:25-03:00",
+    "dateModified": "2026-12-29T10:23:09-03:00",
     "url": "https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/",
     "mainEntityOfPage": "https://brunomello.dev/writing/ditto-local-coding-agent-on-apple-silicon/",
     "image": "https://brunomello.dev/images/writing/ditto.jpg",
@@ -278,6 +278,7 @@ curl -fsS http://127.0.0.1:8081/slots
 <p>You should see <code>return sum(prices)</code>, an unchanged test file and two passing tests. In the slot that handled the coding request, check the adapter ID and scale. If chat works but the coding request runs with no adapter, check the model selection and <code>extraBody</code> first.</p>
 <h2 id="7-make-it-behave-like-my-everyday-setup">7. Make it behave like my everyday setup</h2>
 <p>Once the demo works, merge the provider, agents and model settings into <code>~/.config/opencode/opencode.json</code> if you want them available everywhere. Back up any existing configuration first. Check the top-level compaction setting too, since it affects your other models.</p>
+<p><strong>The demo uses the adapter so you can see it work.</strong> For everyday coding I now use base Qwen4 with high reasoning. To try that with the starter files, set both <code>model</code> and <code>agents.coder.model</code> to <code>local/qwen4-35b-a3b</code>. Keep the <code>local/qwen4-omp</code> entry so you can switch back. You don’t need to restart Ditto.</p>
 <p>My <a href="https://gist.github.com/BrunoCerberus/8ec1f9ab2ff34cce16f77eac83e6d665">public Ditto gist</a> includes three OpenCode plugins. Open each file, read it, then save the ones you want in <code>~/.config/opencode/plugins/</code>. Create the folder with <code>mkdir -p &quot;$HOME/.config/opencode/plugins&quot;</code> if it doesn’t exist. These plugins are optional and apply across projects.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -337,8 +338,10 @@ curl -fsS http://127.0.0.1:8081/health
 <p>To stop the service, run <code>launchctl bootout &quot;gui/$(id -u)/dev.brunomello.ditto&quot;</code>. Move the plist out of <code>~/Library/LaunchAgents</code> if you want it to stay off at the next login. To restart after editing the script, wait for the old process to exit and run <code>launchctl bootstrap &quot;gui/$(id -u)&quot; &quot;$HOME/Library/LaunchAgents/dev.brunomello.ditto.plist&quot;</code>.</p>
 <h2 id="what-i-added-after-the-basics-worked">What I added after the basics worked</h2>
 <p><strong>A second Mac.</strong> The tutorial keeps the server on loopback. If you already have SSH access to the Studio, run <code>ssh -N -L 18081:127.0.0.1:8081 your-user@your-studio</code> on the laptop, substituting your own login and host. Leave it running. Use <code>http://127.0.0.1:18081/v1</code> in the laptop’s OpenCode config. The Studio handles inference. OpenCode works on the laptop’s files. Keep the Studio awake. I also use Tailscale for private access from my phone.</p>
-<p><strong>Disk caching.</strong> My current server is a patched b13735 build. I keep a 32 GiB coding cache and separate 16 GiB pools for the base model and a second adapter. These files contain readable prompt tokens. I’d skip this on a machine where I wouldn’t want that data stored. If you want the same persistence, follow sections 16 through 18 of the <a href="https://gist.github.com/BrunoCerberus/8ec1f9ab2ff34cce16f77eac83e6d665">build notes</a>. The custom disk flags require the matching patch. Leave them out of the stock command above.</p>
-<p><strong>Why I kept the coding adapter.</strong> In my small A/B test, decode speed fell from 96.5 to 88.6 tokens per second. Across ten coding exercises, four bug fixes and two longer tasks, the model generated roughly a third fewer tokens. Both configurations passed all four bug fixes. The two longer tasks took 248 seconds in total without the adapter and 171 with it. Your own repository is the next test I’d run.</p>
+<p><strong>Switching between conversations.</strong> I upgraded Ditto from llama.cpp b13735 to b13800 after timing a simple test. I opened two chats with the same system prompt but different histories, then went back and forth between them. Across four return visits, the average wait for the same short reply fell from <strong>2.30 seconds to 0.33 seconds</strong>. Ditto had to process about 26 prompt tokens again instead of 3,138. Both builds generated about 80 tokens per second on short prompts. The time I saved was in rereading the conversation. I also tried an extra Metal patch, but it didn’t speed up generation even at 128k tokens. I left it out.</p>
+<p><strong>Disk caching.</strong> That test kept the server running. To reuse prompts after a restart, I keep separate disk caches: 16 GiB for base Qwen4, 16 GiB for Cyber and 32 GiB for the optional coding adapter. My b13800 build includes the same two patches as before, one for memory allocation and one for those separate caches. These files contain readable prompt tokens. I’d skip this on a machine where I wouldn’t want that data stored. Sections 16 through 18 of my <a href="https://gist.github.com/BrunoCerberus/8ec1f9ab2ff34cce16f77eac83e6d665">build notes</a> cover both patches and the benchmarks. Leave the custom disk flags out of the stock command above.</p>
+<p><strong>Why I kept the adapter but changed the default.</strong> In my first test, two longer coding tasks took 248 seconds on base Qwen4 and 171 with the adapter. That’s 77 seconds saved, even though the adapter generated fewer tokens per second. It needed fewer tokens to finish.</p>
+<p>Then I timed four small edits in OpenCode on b13735. All four passed with both setups, but base Qwen4 finished in 47 seconds total versus 59 with the adapter. Most of the gap came from the first run. That’s a small sample, so I kept both options.</p>
 <p>I’d start with a bug you’ve already fixed. Keep the failing test, give the same task to the base model and the adapter with the same coding tools enabled, and time how long it takes to get a passing test and a diff you’d actually merge.</p>
         </article>
 
