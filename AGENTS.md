@@ -4,106 +4,103 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## Project Overview
 
-This is a personal portfolio website for Bruno Mello, a Senior iOS & AI Engineer (on-device AI, local LLMs on Apple Silicon). It's a static site hosted on GitHub Pages at `brunomello.dev` (custom domain set by the `CNAME` file; `brunocerberus.github.io` redirects there). The design language is **GRAPHITE AURORA** — a dark-first visionOS / Spatial-Glass aesthetic.
+This is a personal portfolio website for Bruno Mello, a Senior iOS & AI Engineer (on-device AI, local LLMs on Apple Silicon). It's a static site hosted on GitHub Pages at `brunomello.dev` (custom domain set by the `CNAME` file; `brunocerberus.github.io` redirects there). The design language is **GRAPHITE INDUSTRIAL**: dark graphite, stencil headings, mono labels and hairline grids, with illustrated industrial artwork.
 
 ## Tech Stack
 
-- **HTML5** - Single page (`index.html`)
-- **CSS3** - Custom styles with CSS variables for theming (`css/style.css`)
-- **Vanilla JavaScript** - Interactive features and the motion engine (`js/main.js`)
-- **No build system** - Static files served directly
-- **Fonts (Google Fonts):** Bricolage Grotesque (display), Hanken Grotesk (body), Geist Mono (mono). Do NOT reintroduce Inter/Roboto/system display fonts.
-- **Font Awesome 6** (CDN) for icons.
+- **HTML5**: the homepage (`index.html`), the article archive (`writing/index.html`) and one page per article.
+- **CSS3**: `css/base.css` (fonts and color tokens, used by every page), `css/style.css` (homepage), `css/article.css` (archive and articles).
+- **Vanilla JavaScript**: `js/theme.js` (theme toggle, shared), `js/main.js` (homepage), `js/writing.js` (archive filters).
+- **No build system and no CDN**: files are served as they are. Fonts live in `fonts/`; homepage icons are an inline SVG sprite at the top of `index.html` (licenses in `images/icons-LICENSE.txt`).
 
 ## Development
 
-Open `index.html` directly in a browser or use any local server:
+Serve the root with any local server. Article pages use root-relative paths (`/css/...`), so opening them as files won't load their styles.
 
 ```bash
-# Python
-python -m http.server 8000
-
-# Node.js
-npx serve
+python3 -m http.server 8000
 ```
 
 ## Deployment
 
-Push to `master` branch - GitHub Pages auto-deploys from the root directory.
+Push to the `master` branch. GitHub Pages deploys from the root directory. When `css/style.css`, `css/article.css` or `js/main.js` changes, bump its `?v=` in every page that loads it.
 
 ## Architecture
 
-### Design System: GRAPHITE AURORA
+### Design System: GRAPHITE INDUSTRIAL
 
-A graphite void lit by one slow "breathing" aurora, with content floating as sheets of frosted glass.
+A mix of industrial brutalism, military stencil, technical minimalism, industrial sci-fi and wayfinding signs. Surfaces are flat and opaque. Don't bring back the old GRAPHITE AURORA look (glass, blur, glow, gradients, tilt, scroll reveals).
 
-**Color law (do not violate):** exactly ONE cold accent (`--accent` #7FB2FF) + ONE warm ember (`--ember` #FFB37A). Saturated color is reserved for glow / strokes / focus rings / display numerals only — never reading copy. Ember is rationed to ~5% of surface (current-role beacon, the single `.stat--ember` tile, primary CTA, footer). Reading text uses `--text-primary` / `--text-muted` (WCAG-AA verified over glass); `--text-faint` is decorative-only (hairlines, inactive icons).
+**Color tokens** (`css/base.css`, dark is the default, light in `[data-theme="light"]`):
 
-### Theming System
-- Two themes: **dark is the default** (`:root, [data-theme="dark"]`), **light is a porcelain twin** (`[data-theme="light"]`). Never pure white.
-- Theme is set **before paint** by an inline `<head>` script (also adds the `js` class), persisted via `localStorage`, and toggled in `js/main.js` (updates `aria-pressed` + `<meta name="theme-color">`).
-- Depth is a 5-rung z-ladder of opaque planes: `--void-floor` → `--canvas` → `--plane-mid` → `--plane-raised` → `--plane-near`. Every glass pane sits over a named plane so contrast holds even if `backdrop-filter` fails.
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--canvas` | `#101112` | `#f2f1ed` | Page background (Graphite) |
+| `--plane` / `--raised` | `#1a1b1d` / `#242528` | `#e9e8e4` / `#e1e0dc` | Cards and inputs / hover |
+| `--line` / `--edge` | `#303134` / `#242527` | `#c8c7c3` / `#dad9d4` | Rules and borders |
+| `--text-primary` / `--text-muted` / `--label` | `#f0efeb` / `#b6b7ba` / `#a3a5a8` | `#191a1c` / `#424548` / `#585a5d` | Headings / body / mono labels |
+| `--ember` | `#ffb37a` | `#a64b13` | Signature accent |
+| `--accent` | `#7fb2ff` | `#2a5bc9` | Secondary accent (Steel Blue): focus rings and article links |
 
-### Key CSS Patterns
-- **Glass material:** base `.glass` (specular bevel via inset shadows) + three blur tiers `.glass--thin` / `.glass--card` / `.glass--thick`. `.glass-well` is a recessed inset surface (logos, form inputs). An `@supports not (backdrop-filter)` block provides solid fallbacks.
-- **Spatial environment:** a single fixed `.env` layer behind everything — `.env-void` gradient, `.env-aurora` orbs, `.env-stars`, `.env-grain`, `.env-vignette`, and a `.cursor-light` orb that refracts through the glass.
-- **Continuous-corner radii** (`--r-chip` … `--r-hero`) and an 8pt spacing scale (`--s1` … `--s11`).
-- **Named easings:** `--ease-glass`, `--ease-emphatic`, `--spring-soft`, etc.
-- **Responsive breakpoints:** 1024px, 768px, 480px.
+Ember stays rationed: stripes, section numbers, the period after the name, the current-role dot, small arrows and the single primary button. Body text never uses it.
 
-### JavaScript Features (`js/main.js`, single IIFE)
-- **Dirty-driven rAF loop** — idles when nothing moves; re-kicked by scroll / pointermove / resize / visibility. Keep layout reads (`getBoundingClientRect`, the timeline pour, `scrollHeight`) inside the scroll-gated branch, never every frame.
-- **Cursor-as-light-source:** a lerped `.cursor-light` orb + `.cursor-halo` ring (fine pointers only).
-- **Pointer tilt with internal depth:** `[data-tilt]` cards tilt toward the cursor; `.tz` children (`data-tz`) lift via `translateZ`.
-- **Magnetic CTAs** (`[data-magnetic]`), **rack-focus** (`data-focus-group` → hovered sharpens, siblings get `.is-dimmed`).
-- **Scroll-linked timeline pour:** `#timelineFill` height + `.tl-item.lit`; current role is `.is-now` (ember beacon).
-- **Reveal on scroll:** `.reveal` / `.reveal-left` / `.reveal-right` / `.reveal-scale` → `.is-in` via `IntersectionObserver` (staggered by `data-d`).
-- **Constellation links** — `drawConstellation()` loops over all `.constellation` containers (Education, Certifications), not a single hardcoded ID.
-- **Role typewriter** — cycles through roles in `#roleText` (Senior iOS & AI Engineer, on-device AI, local LLMs). The reduced-motion fallback string in `main.js` must match the first role.
-- Stats counter, FLIP nav pill, "Lens Calibration" loader, contact-form validation.
-- **Globe** (`setupGlobe`) — lazy-loads [cobe](https://github.com/shuding/cobe) 2.0.1 from jsDelivr via dynamic `import()` when `#globe` nears the viewport. It runs its own rAF only while on screen and the tab is visible (not the shared dirty loop), auto-rotates unless reduced motion, spins on horizontal drag with inertia (`touch-action: pan-y` keeps vertical page scroll), and re-colors on `data-theme` changes via a MutationObserver. Arcs go from Brazil to San Jose (PayPal), New York (Venmo) and Boston (WHOOP).
+**Typography** (self-hosted, don't add Inter, Roboto or system display fonts):
+- **Mello Stencil**: custom caps-only face for the name, the logo and short headings (`.stencil`). It covers A to Z, 0 to 9 and little punctuation: `%`, `?`, `!` and apostrophes fall back to Barlow Condensed.
+- **Hanken Grotesk**: body text, card titles and article titles.
+- **Geist Mono** (`--mono`): labels, dates, tags and numbers, mostly uppercase with `.045em` letter spacing.
+- **Barlow Condensed**: the role line, and the fallback for Mello Stencil.
 
-### Page Sections (01–09)
-Order in HTML: Hero → About → Experience → Skills → Selected Work → Education → Certifications → Writing → Location → Contact.
-- **Hero** — eyebrow, animated name, role typewriter, description, CTAs (Get in touch, View experience, Resume download), code panel (`SummaryView.swift`, an illustrative on-device LLM streaming snippet).
-- **About** — bio copy + 3 stat cards with animated counters.
-- **Experience** — vertical timeline (`#timeline` + `#timelineFill`), 12 roles, ember beacon on current role. Bullets are enriched (~7-11 per role).
-- **Skills** — 9 categories of chips, AI & ML first (AI & ML, Languages, iOS Frameworks, Architecture, Data & Backend, Tooling & DevOps, Testing & Analytics, Services & APIs, Design & Patterns). `data-d` staggers 0,1,2 per row.
-- **Selected Work** — 4 project cards: Pulse featured (on-device LLM side project, links to GitHub), Venmo and WHOOP side by side, Klever full width (`.project--wide` reuses the featured row layout), glass-morphism, tilt.
-- **Education** — 5 items in constellation grid (SVG dashed lines connect nodes).
-- **Certifications** — 2 cards, reuse of `.constellation` / `.edu` classes.
-- **Writing** — 3 article cards (1 featured spans full width), `.articles` grid matching project card pattern, linking to the article pages under `writing/<slug>/`.
-- **Article pages** (`writing/<slug>/index.html`) — static copies of the dev.to posts with their own canonical URL, `BlogPosting` JSON-LD and the lightweight `css/article.css` (no motion engine). The dev.to posts point their canonical URL back here, so add new posts the same way and list each in `sitemap.xml`.
-- **Location** — "World Citizen" copy + a glass window holding the 3D globe (`.globe-frame` / `.globe-stage` / `#globe`), with labels pinned by CSS anchor positioning.
-- **Contact** — info rows (Email, LinkedIn, GitHub, Resume PDF) + validated form.
+**Signature elements:**
+- `.stripes`: three skewed Ember bars, next to the `BM` logo and the role line. Same shape as `images/mark.svg`.
+- `.number`: the Ember section number (`01` to `07`) followed by a slanted rule.
+- `.barcode`: decorative, hidden on phones.
+- Registration marks: the small crosshairs where section rules meet the frame, drawn with `.panel::before` / `::after` and `.cover::before` / `::after`. Hidden below 940px, where the frame goes away.
+- One framed column, `--measure` (920px) wide, over a fine dot grid. Corners are 3 to 6px.
+- Artwork: illustrated workstations and harbors at dusk, orange light against blue. New covers should match `images/writing/`.
 
-### Accessibility & graceful degradation
-- A pre-paint **`js` class** on `<html>` gates hidden-by-default states (reveal/loader/hero lines) so the page is fully readable with JS disabled.
-- `cursor: none` is gated behind `.pointer-active` (added on first real pointer move), so the native cursor survives JS failure, the pre-move state, and reduced motion.
-- `prefers-reduced-motion` disables ALL ambient motion (orbs, breathing, timeline pour, typewriter, parallax, cursor) and restores the native cursor; counters jump to final values.
-- `@media (hover: none)` / coarse pointers disable the custom cursor, tilt, and magnetic pull.
-- WCAG-AA contrast, `:focus-visible` rings, a skip link, real `<nav>` with `aria-current="page"`, and labeled form fields with `aria-invalid` on error.
+### Theming
+- An inline `<head>` script sets the theme and the `js` class before paint. `js/theme.js` handles the toggle, `aria-pressed`, `<meta name="theme-color">` and `localStorage`.
+- Every new page needs that inline script, `css/base.css` and `js/theme.js`.
 
-### Mobile Considerations
-- `overflow-x: hidden` on both `html` and `body` is a backstop, not a fix — iOS Safari can still pan to off-viewport content. The real safeguard is to keep nothing wider than the viewport (see the reveal-transform gotchas). Safe-area insets respected on the fixed nav/footer.
-- Navigation collapses to a hamburger menu at 768px (frosted dropdown; Escape closes and restores focus to the toggle).
-- Backdrop-filter de-escalation on mobile: thick/card blur reduced, and small `.chip` surfaces drop `backdrop-filter` entirely to save GPU/battery.
+### Homepage sections
+Order in `index.html`: intro (`#about`) → 01 Tech stack (`#skills`) → 02 Experience → 03 Selected work (`#projects`) → 04 Writing → 05 Education (includes Certifications) → 06 Location → 07 Get in touch (`#contact`).
+- **Intro**: the workstation illustration with sound and enlarge buttons, name, role, short bio, buttons, and the local time in Brazil.
+- **Tech stack**: 8 tools, and the full list of 9 categories inside `<details>`.
+- **Experience**: 12 roles as `<details class="job">`. The current one is marked with `<em>`, which adds the Ember dot.
+- **Selected work**: 4 cards (Pulse, Venmo, WHOOP, Klever).
+- **Writing**: one `.post` row per article, plus a link to the archive.
+- **Location**: a static SVG route map over `images/americas.svg`. The coordinate formula is in a comment above the SVG.
+- **Contact**: email with a copy button, links, and a form that opens a draft in the visitor's email app. There is no backend.
 
-## Gotchas
-- **Gradient-clipped text** (`background-clip: text`): override the gradient with `background-image:`, NOT the `background` shorthand — the shorthand silently resets `background-clip` to `border-box` and the text renders as a solid block.
-- **`[data-tilt]` cards must keep `overflow: visible`** — any non-visible overflow collapses `transform-style: preserve-3d` and kills the internal `translateZ` depth.
-- **Reveal `.is-in` must out-specify the hidden states.** The hidden states are `.js .reveal*` (specificity 0,2,0); a bare `.is-in` (0,1,0) loses, so the `transform` never resets and elements stay frozen at their initial offset. Reset with a matching-specificity selector (`.js .reveal*.is-in`), **not `!important`** — the pointer-tilt engine writes inline transforms on `[data-tilt]` reveal cards (stats/skills/projects/edu/certs) and an `!important` rule would clobber them.
-- **`.reveal-left` / `.reveal-right` translate horizontally** (`translateX(±48px)`), which overflows the viewport once the container padding is smaller than the offset. They're verticalized to `translateY` at ≤1024px (where the location/contact grids stack). If you add a horizontal reveal to a near-full-width element, verticalize it on mobile too.
-- **Grid items need `min-width: 0` to shrink below content.** A `1fr` track is `minmax(auto, 1fr)`; its `auto` floor is the item's min-content, so an item with an unbreakable row (e.g. icon + email) forces the track wider than the viewport on narrow screens. Set `min-width: 0` on the grid item (see `.contact-info`).
-- **Anything moving behind glass re-blurs every pane above it, every frame.** The aurora orbs, stars and cursor light never stop, so `backdrop-filter` cost scales with the number and area of on-screen glass surfaces. Keep chips (`.chip.glass`) free of their own blur (they sit on blurred cards), never animate `filter` on the 90px-blurred orbs (animate `transform`/`opacity` only), and measure the Skills section at a large viewport (2560×1440) after adding glass.
-- **The globe stage must not be sized by its canvas.** cobe resizes the canvas to the stage on every ResizeObserver tick, so a content-sized stage (e.g. a grid item with `place-items: center`) feeds back and the canvas grows without bound. `.globe-stage` gets a definite `width: min(100%, 440px)`, `aspect-ratio: 1` and `contain: size`.
-- **cobe's label visibility vars are boolean-ish.** cobe 2.0.1 writes `--cobe-visible-<id>: N` on `:root` while a point faces the camera and removes it otherwise. `N` is not a number, so `opacity: var(--vis, 0)` resolves to the initial value (1) when visible and to the fallback 0 when hidden. Labels only render under `@supports (anchor-name: --a)`.
+### JavaScript (`js/main.js`, single IIFE)
+- `setupNav`: mobile menu (Escape and outside clicks close it) and the active link, with one layout read per scroll frame.
+- `setupClock`: São Paulo time, updated every minute.
+- `setupViewer`: the illustration in a native `<dialog>`.
+- `setupSound`: optional ambient chords with Web Audio, created only after a click and paused when the tab is hidden.
+- `setupContact`: email copy with a fallback, form validation and the `mailto:` draft.
+
+### Adding an article
+1. Create `writing/<slug>/index.html` from an existing article: canonical URL, Open Graph tags, `BlogPosting` JSON-LD, and a 1200x630 cover in `images/writing/`.
+2. Add it to `writing/index.html` (an `<article data-category="Local AI">` or `"iOS"`, plus the JSON-LD list), the homepage Writing section, `feed.xml` and `sitemap.xml`.
+3. If it is also on dev.to, point that post's canonical URL here.
+
+### Accessibility and graceful degradation
+- The site is fully readable without JavaScript. Controls that need it stay hidden until the `js` class is set or the script runs.
+- Use native elements first: `<details>`, `<dialog>`, `<nav>` and labeled inputs.
+- Keep WCAG AA contrast in both themes, visible `:focus-visible` outlines, the skip link and `aria-invalid` on form errors.
+- `prefers-reduced-motion` turns off transitions and smooth scrolling.
+
+### Responsive breakpoints
+- Homepage: 940px (frame removed), 768px (menu button, single-column layouts), 600px (phones), with small fixes at 415, 380 and 375px.
+- Articles: 768, 600 and 400px.
 
 ## SEO
 - `<head>` carries a JSON-LD `ProfilePage` + `Person` block (job title, `knowsAbout`, `sameAs` profiles), canonical URL, Open Graph and Twitter card tags. Keep them in sync with the visible copy (title, years, skills) whenever those change.
 - `robots.txt` blocks `CLAUDE.md` / `AGENTS.md` from crawling and points to `sitemap.xml`. Bump the sitemap `<lastmod>` and the JSON-LD `dateModified` when content changes.
-- `images/social.jpg` (600px JPEG of the avatar) is the link-preview image. Don't point `og:image` at the 3 MB `avatar.png`. The nav and article bar use `images/avatar-72.png`; `avatar.png` is only the source.
+- Link previews: `images/social.jpg` (600px portrait) for the homepage, `images/workstation-social.jpg` for the archive, and each article's own cover. Don't point `og:image` at the 2 MB `avatar.png`, which is only the source for the smaller versions.
 
 ## Content source of truth
 - Copy must agree with Bruno's resume (years of experience, roles, skills). Don't add skills or claims the resume doesn't support.
-- `Bruno-Mello-iOS-Resume.pdf` at the root is the public download: Bruno's English resume rendered without his phone number. Replace it whenever the resume changes, and keep the filename so the hero and Contact links keep working.
+- `Bruno-Mello-iOS-Resume.pdf` at the root is the public download: Bruno's English resume rendered without his phone number. Replace it whenever the resume changes, and keep the filename so the intro and Contact links keep working.
+
+`CLAUDE.md` and `AGENTS.md` hold the same guidance. Update both together.
